@@ -42,6 +42,7 @@ import {
   enrichExplorationMoveCell,
   focusedMovePathIndex,
   explorationPathEquals,
+  isIdleMainlineExplorationTip,
   moveCellsFromVariationChoices,
   rowHasFocus,
   shouldSubstituteVariationChoicesAtCell,
@@ -277,7 +278,7 @@ function GameMoves(props) {
     let numRows = 0;
     let showMoveTreeLegend = false;
     if (exploration !== null) {
-      if (!game.gameOver) {
+      if (isIdleMainlineExplorationTip(focus, exploration, game.gameOver)) {
         for (let i = 1; i < exploration.length; i++) {
           const movePath = { moveNumber: i, exPath: [] };
           const className = buildMoveCellClass({
