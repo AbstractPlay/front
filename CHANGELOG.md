@@ -17,6 +17,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Fixed
 
+- **Live play move list:** in-progress exploration with branches at the tip again uses the full move-tree path (idle mainline tip only uses the compact list), fixing missing plies and wrong highlight (e.g. Akimbo).
 - **Input Mode picker:** opening board options keeps the selected mode stable.
 - **Dashboard ladders:** “Your ladders” table shows pagination and page-size controls when you belong to more than 10 ladders (full list still comes from `me_dashboard`; only the first page was visible before).
 - **Playground / Go:** komi entry works in default single-line move entry (Complete move uses the live draft; random move is hidden when there are no legal clicks); fixes console `validateMove` errors during the komi phase.
