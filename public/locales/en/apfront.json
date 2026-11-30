@@ -2311,6 +2311,9 @@
       "moveTableDensityAuto": "Compact move rows (click for one row per move)",
       "moveTableDensitySparse": "One row per move (click for compact rows)"
     },
+    "explore": {
+      "resetShort": "Back"
+    },
     "moveTree": {
       "legendMainline": "Played moves",
       "legendExploration": "Exploration"

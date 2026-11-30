@@ -17,6 +17,7 @@ function ExplorationToolbar({
   gameOverNonLeafNode,
   handlers,
   className = "game-move-dock-entry__explore-tools game-move-explore-mark-tools submitOrMark",
+  omitReset = false,
 }) {
   const {
     handleMark,
@@ -90,7 +91,7 @@ function ExplorationToolbar({
           </span>
         </div>
       ) : null}
-      {focus.exPath.length > 0 ? (
+      {focus.exPath.length > 0 && !omitReset ? (
         <div
           className="winningColorButton tooltipped"
           onClick={() => handleReset()}

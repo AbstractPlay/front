@@ -26,6 +26,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Dashboard ladders:** “Your ladders” table shows pagination and page-size controls when you belong to more than 10 ladders (full list still comes from `me_dashboard`; only the first page was visible before).
 - **Playground / Go:** komi entry works in default single-line move entry (Complete move uses the live draft; random move is hidden when there are no legal clicks); fixes console `validateMove` errors during the komi phase.
 - **Hub list tables:** game lists, ratings, recent games, players, challenges, tournaments, and explore list view tables span the same width as their pagination/search controls (`is-fullwidth` instead of shrink-to-fit centered tables).
+- **Strip dock (mobile):** pending submit and exploration back sit side by side in the sticky dock instead of stacked, with a separated exploration tool row below.
 
 ## [1.0.0-ci] - 2026-11-22
 
