@@ -19,6 +19,13 @@ export function collectWatchGames(globalMe, pathname) {
     keys.set(`${meta}#${id}`, { meta, id });
   }
 
+  const arenaTableMatch = pathname.match(/^\/arena\/table\/([^/]+)\/([^/]+)/);
+  if (arenaTableMatch) {
+    const meta = decodeURIComponent(arenaTableMatch[1]);
+    const id = decodeURIComponent(arenaTableMatch[2]);
+    keys.set(`${meta}#${id}`, { meta, id });
+  }
+
   const arenaPlayMatch = pathname.match(/^\/arena\/play\/([^/]+)\/([^/]+)/);
   if (arenaPlayMatch) {
     const meta = decodeURIComponent(arenaPlayMatch[1]);

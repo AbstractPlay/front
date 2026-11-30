@@ -26,6 +26,7 @@ Backend flow: [WebSockets](/backend/subsystems/websockets/).
 
 - Active games from `globalMe.activeGames` (`me_profile`)
 - The current game page (`/move/:metaGame/:cbits/:gameID`)
+- Arena lobby (`/arena/table/:metaGame/:tableId`), play (`/arena/play/…`), and watch (`/arena/watch/…`) routes — `tableId` matches live `GAME.id` after launch; lobby presence keeps unstarted tables alive on the server
 
 When the set changes, the client sends `watchGames` with the full desired list. The server only delivers `game` events to matching subscribers.
 
