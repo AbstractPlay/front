@@ -2311,6 +2311,9 @@
       "moveTableDensityAuto": "Lignes de coups compactes (cliquer pour une ligne par coup)",
       "moveTableDensitySparse": "Une ligne par coup (cliquer pour des lignes compactes)"
     },
+    "explore": {
+      "resetShort": "Retour"
+    },
     "moveTree": {
       "legendMainline": "Coups joués",
       "legendExploration": "Exploration"
