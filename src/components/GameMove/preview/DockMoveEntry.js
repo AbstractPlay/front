@@ -87,6 +87,48 @@ function DockMoveEntry(props) {
     !suppressMainlineExplore &&
     ((focus.exPath.length > 0 && game.canExplore) || uiState !== 0);
 
+  const pendingSubmitKind =
+    moveToSubmit !== null && !submitting
+      ? focus.exPath.length === 1
+        ? "submit"
+        : focus.exPath.length > 1
+          ? "tosubmit"
+          : null
+      : null;
+
+  const showCommitBarSplit =
+    pinExplorationToolbar &&
+    focus.exPath.length > 0 &&
+    pendingSubmitKind !== null &&
+    !teachingReview;
+
+  const submitButton =
+    pendingSubmitKind === "submit" ? (
+      <button
+        type="button"
+        className={`button is-small apButton tooltipped${
+          showCommitBarSplit ? " game-move-dock-entry__commit-submit" : ""
+        }`}
+        onClick={() => handlers.handleSubmit(drawoffer ? "drawoffer" : "")}
+      >
+        {t("Submit")}
+        <span className="tooltiptext">
+          {t("SubmitMove", { move: moveToSubmit })}
+        </span>
+      </button>
+    ) : pendingSubmitKind === "tosubmit" ? (
+      <button
+        type="button"
+        className={`button is-small apButton tooltipped${
+          showCommitBarSplit ? " game-move-dock-entry__commit-submit" : ""
+        }`}
+        onClick={handlers.handleToSubmit}
+      >
+        {t("ToSubmit")}
+        <span className="tooltiptext">{t("ToSubmitMove")}</span>
+      </button>
+    ) : null;
+
   const explorationToolbar = showExplorationToolbar ? (
     <ExplorationToolbar
       t={t}
@@ -95,6 +137,7 @@ function DockMoveEntry(props) {
       exploration={exploration}
       gameOverNonLeafNode={gameOverNonLeafNode}
       handlers={handlers}
+      omitReset={showCommitBarSplit}
       className={
         pinExplorationToolbar
           ? "game-move-dock-entry__explore-tools game-move-dock-entry__explore-tools--pinned game-move-explore-mark-tools submitOrMark"
@@ -306,31 +349,30 @@ function DockMoveEntry(props) {
 
         {teachingReview ? null : (
         <div className="game-move-dock-entry__actions submitOrMark">
-          {moveToSubmit !== null && focus.exPath.length === 1 && !submitting ? (
-            <button
-              type="button"
-              className="button is-small apButton tooltipped"
-              onClick={() =>
-                handlers.handleSubmit(drawoffer ? "drawoffer" : "")
-              }
-            >
-              {t("Submit")}
-              <span className="tooltiptext">
-                {t("SubmitMove", { move: moveToSubmit })}
-              </span>
-            </button>
-          ) : moveToSubmit !== null &&
-            focus.exPath.length > 1 &&
-            !submitting ? (
-            <button
-              type="button"
-              className="button is-small apButton tooltipped"
-              onClick={handlers.handleToSubmit}
-            >
-              {t("ToSubmit")}
-              <span className="tooltiptext">{t("ToSubmitMove")}</span>
-            </button>
-          ) : null}
+          {showCommitBarSplit && submitButton ? (
+            <div className="game-move-dock-entry__commit-bar">
+              {submitButton}
+              <button
+                type="button"
+                className="button is-small apButtonNeutral game-move-dock-entry__reset tooltipped"
+                onClick={() => handlers.handleReset()}
+                aria-label={t("ResetExploration")}
+              >
+                <span
+                  className="game-move-dock-entry__reset-icon"
+                  aria-hidden="true"
+                >
+                  {"\u21A9"}
+                </span>
+                <span className="game-move-dock-entry__reset-label">
+                  {t("gameMove.explore.resetShort")}
+                </span>
+                <span className="tooltiptext">{t("ResetExploration")}</span>
+              </button>
+            </div>
+          ) : (
+            submitButton
+          )}
           {uiState === 0 && game.canSubmit && !submitting ? (
             canDraw ? (
               <button
