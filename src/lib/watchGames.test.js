@@ -6,12 +6,21 @@ describe("collectWatchGames", () => {
     expect(games).toEqual([{ meta: "chess", id: "abc123" }]);
   });
 
-  it("includes arena play and watch routes (not on me_dashboard)", () => {
+  it("includes arena table, play, and watch routes (not on me_dashboard)", () => {
+    expect(collectWatchGames(null, "/arena/table/abande/table-uuid")).toEqual([
+      { meta: "abande", id: "table-uuid" },
+    ]);
     expect(collectWatchGames(null, "/arena/play/abande/table-uuid")).toEqual([
       { meta: "abande", id: "table-uuid" },
     ]);
     expect(collectWatchGames(null, "/arena/watch/abande/table-uuid")).toEqual([
       { meta: "abande", id: "table-uuid" },
+    ]);
+  });
+
+  it("decodes encoded metaGame on arena table route", () => {
+    expect(collectWatchGames(null, "/arena/table/foo%2Fbar/table-id")).toEqual([
+      { meta: "foo/bar", id: "table-id" },
     ]);
   });
 
