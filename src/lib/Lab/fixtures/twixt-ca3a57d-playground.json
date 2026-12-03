@@ -1,0 +1,446 @@
+{
+  "format": "abstractplay-playground",
+  "version": 1,
+  "metaGame": "twixt",
+  "state": "{\"game\":\"twixt\",\"numplayers\":2,\"variants\":[],\"gameover\":false,\"winner\":[],\"stack\":[{\"_version\":\"20240220\",\"_results\":[],\"_timestamp\":\"2026-11-28T17:55:50.670Z\",\"currplayer\":1,\"board\":{\"dataType\":\"Map\",\"value\":[]},\"links\":{\"dataType\":\"Map\",\"value\":[]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"l12\"}],\"_timestamp\":\"2026-11-28T17:56:36.082Z\",\"currplayer\":2,\"lastmove\":\"l12\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"l8\"}],\"_timestamp\":\"2026-11-28T17:56:42.754Z\",\"currplayer\":1,\"lastmove\":\"l8\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"m9\"}],\"_timestamp\":\"2026-11-28T17:56:50.233Z\",\"currplayer\":2,\"lastmove\":\"m9\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"n9\"},{\"type\":\"add\",\"where\":\"\\\\m8' (l8-n9)\"}],\"_timestamp\":\"2026-11-28T17:56:56.786Z\",\"currplayer\":1,\"lastmove\":\"n9\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"r9\"}],\"_timestamp\":\"2026-11-28T17:57:09.454Z\",\"currplayer\":2,\"lastmove\":\"r9\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"q12\"}],\"_timestamp\":\"2026-11-28T17:57:23.059Z\",\"currplayer\":1,\"lastmove\":\"q12\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"u12\"}],\"_timestamp\":\"2026-11-28T17:57:34.701Z\",\"currplayer\":2,\"lastmove\":\"u12\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"t13\"}],\"_timestamp\":\"2026-11-28T17:57:48.396Z\",\"currplayer\":1,\"lastmove\":\"t13\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"s11\"},{\"type\":\"add\",\"where\":\"\\\\r'10 (r9-s11)\"},{\"type\":\"add\",\"where\":\"\\\\t11' (s11-u12)\"}],\"_timestamp\":\"2026-11-28T17:58:01.405Z\",\"currplayer\":2,\"lastmove\":\"s11\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"v12\"},{\"type\":\"add\",\"where\":\"/u12' (t13-v12)\"}],\"_timestamp\":\"2026-11-28T17:58:12.726Z\",\"currplayer\":1,\"lastmove\":\"v12\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"r14\"}],\"_timestamp\":\"2026-11-28T17:58:37.174Z\",\"currplayer\":2,\"lastmove\":\"r14\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"r12\"},{\"type\":\"add\",\"where\":\"\\\\s12' (r12-t13)\"}],\"_timestamp\":\"2026-11-28T17:58:58.216Z\",\"currplayer\":1,\"lastmove\":\"r12\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"q11\"},{\"type\":\"add\",\"where\":\"/q'10 (q11-r9)\"}],\"_timestamp\":\"2026-11-28T17:59:10.393Z\",\"currplayer\":2,\"lastmove\":\"q11\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2],[\"q11\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2],[\"/q'10\",1]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"p13\"},{\"type\":\"add\",\"where\":\"/q12' (p13-r12)\"}],\"_timestamp\":\"2026-11-28T17:59:23.721Z\",\"currplayer\":1,\"lastmove\":\"p13\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2],[\"q11\",1],[\"p13\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2],[\"/q'10\",1],[\"/q12'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"o10\"},{\"type\":\"add\",\"where\":\"\\\\n9' (m9-o10)\"},{\"type\":\"add\",\"where\":\"\\\\p10' (o10-q11)\"}],\"_timestamp\":\"2026-11-28T17:59:35.186Z\",\"currplayer\":2,\"lastmove\":\"o10\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2],[\"q11\",1],[\"p13\",2],[\"o10\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2],[\"/q'10\",1],[\"/q12'\",2],[\"\\\\n9'\",1],[\"\\\\p10'\",1]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"m16\"}],\"_timestamp\":\"2026-11-28T17:59:56.356Z\",\"currplayer\":1,\"lastmove\":\"m16\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2],[\"q11\",1],[\"p13\",2],[\"o10\",1],[\"m16\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2],[\"/q'10\",1],[\"/q12'\",2],[\"\\\\n9'\",1],[\"\\\\p10'\",1]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"k15\"}],\"_timestamp\":\"2026-11-28T18:00:48.733Z\",\"currplayer\":2,\"lastmove\":\"k15\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2],[\"q11\",1],[\"p13\",2],[\"o10\",1],[\"m16\",2],[\"k15\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2],[\"/q'10\",1],[\"/q12'\",2],[\"\\\\n9'\",1],[\"\\\\p10'\",1]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"k17\"},{\"type\":\"add\",\"where\":\"/l16' (k17-m16)\"}],\"_timestamp\":\"2026-11-28T18:01:03.551Z\",\"currplayer\":1,\"lastmove\":\"k17\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2],[\"q11\",1],[\"p13\",2],[\"o10\",1],[\"m16\",2],[\"k15\",1],[\"k17\",2]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2],[\"/q'10\",1],[\"/q12'\",2],[\"\\\\n9'\",1],[\"\\\\p10'\",1],[\"/l16'\",2]]},\"connPath\":[]},{\"_version\":\"20240220\",\"_results\":[{\"type\":\"place\",\"where\":\"i16\"},{\"type\":\"add\",\"where\":\"/j15' (i16-k15)\"}],\"_timestamp\":\"2026-11-28T18:01:25.792Z\",\"currplayer\":2,\"lastmove\":\"i16\",\"board\":{\"dataType\":\"Map\",\"value\":[[\"l12\",1],[\"l8\",2],[\"m9\",1],[\"n9\",2],[\"r9\",1],[\"q12\",2],[\"u12\",1],[\"t13\",2],[\"s11\",1],[\"v12\",2],[\"r14\",1],[\"r12\",2],[\"q11\",1],[\"p13\",2],[\"o10\",1],[\"m16\",2],[\"k15\",1],[\"k17\",2],[\"i16\",1]]},\"links\":{\"dataType\":\"Map\",\"value\":[[\"\\\\m8'\",2],[\"\\\\r'10\",1],[\"\\\\t11'\",1],[\"/u12'\",2],[\"\\\\s12'\",2],[\"/q'10\",1],[\"/q12'\",2],[\"\\\\n9'\",1],[\"\\\\p10'\",1],[\"/l16'\",2],[\"/j15'\",1]]},\"connPath\":[]}]}",
+  "variants": [],
+  "playerCount": 2,
+  "focus": {
+    "moveNumber": 18,
+    "exPath": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      4,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "exploration": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+      {
+        "move": "j17",
+        "children": [
+          {
+            "move": "i18",
+            "children": [
+              {
+                "move": "h18",
+                "children": []
+              },
+              {
+                "move": "d18",
+                "children": [
+                  {
+                    "move": "g17",
+                    "children": [
+                      {
+                        "move": "e16",
+                        "children": [
+                          {
+                            "move": "f21",
+                            "children": [
+                              {
+                                "move": "d22",
+                                "children": [
+                                  {
+                                    "move": "c22",
+                                    "children": [
+                                      {
+                                        "move": "e20",
+                                        "children": [
+                                          {
+                                            "move": "e23",
+                                            "children": [
+                                              {
+                                                "move": "g19",
+                                                "children": []
+                                              },
+                                              {
+                                                "move": "g21",
+                                                "children": [
+                                                  {
+                                                    "move": "h20",
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "move": "e12",
+                                                    "children": [
+                                                      {
+                                                        "move": "g15",
+                                                        "children": [
+                                                          {
+                                                            "move": "m12",
+                                                            "children": [
+                                                              {
+                                                                "move": "k10",
+                                                                "children": [
+                                                                  {
+                                                                    "move": "k13",
+                                                                    "children": [
+                                                                      {
+                                                                        "move": "j13",
+                                                                        "children": []
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  {
+                                                                    "move": "r4",
+                                                                    "children": [
+                                                                      {
+                                                                        "move": "u6",
+                                                                        "children": [
+                                                                          {
+                                                                            "move": "t3",
+                                                                            "children": [
+                                                                              {
+                                                                                "move": "v4",
+                                                                                "children": [
+                                                                                  {
+                                                                                    "move": "v2",
+                                                                                    "children": []
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "move": "u3",
+                                                                            "children": [
+                                                                              {
+                                                                                "move": "v4",
+                                                                                "children": [
+                                                                                  {
+                                                                                    "move": "w4",
+                                                                                    "children": [
+                                                                                      {
+                                                                                        "move": "t3",
+                                                                                        "children": [
+                                                                                          {
+                                                                                            "move": "s2",
+                                                                                            "children": []
+                                                                                          }
+                                                                                        ]
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                ]
+                                                                              },
+                                                                              {
+                                                                                "move": "o6",
+                                                                                "children": [
+                                                                                  {
+                                                                                    "move": "p5",
+                                                                                    "children": [
+                                                                                      {
+                                                                                        "move": "q7",
+                                                                                        "children": [
+                                                                                          {
+                                                                                            "move": "n6",
+                                                                                            "children": [
+                                                                                              {
+                                                                                                "move": "m7",
+                                                                                                "children": [
+                                                                                                  {
+                                                                                                    "move": "l7",
+                                                                                                    "children": []
+                                                                                                  }
+                                                                                                ]
+                                                                                              },
+                                                                                              {
+                                                                                                "move": "j6",
+                                                                                                "children": [
+                                                                                                  {
+                                                                                                    "move": "j7",
+                                                                                                    "children": [
+                                                                                                      {
+                                                                                                        "move": "i8",
+                                                                                                        "children": [
+                                                                                                          {
+                                                                                                            "move": "i9",
+                                                                                                            "children": [
+                                                                                                              {
+                                                                                                                "move": "h10",
+                                                                                                                "children": [
+                                                                                                                  {
+                                                                                                                    "move": "h11",
+                                                                                                                    "children": [
+                                                                                                                      {
+                                                                                                                        "move": "g12",
+                                                                                                                        "children": [
+                                                                                                                          {
+                                                                                                                            "move": "g13",
+                                                                                                                            "children": []
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      }
+                                                                                                                    ]
+                                                                                                                  }
+                                                                                                                ]
+                                                                                                              }
+                                                                                                            ]
+                                                                                                          }
+                                                                                                        ]
+                                                                                                      },
+                                                                                                      {
+                                                                                                        "move": "l7",
+                                                                                                        "children": [
+                                                                                                          {
+                                                                                                            "move": "m6",
+                                                                                                            "children": [
+                                                                                                              {
+                                                                                                                "move": "m5",
+                                                                                                                "children": [
+                                                                                                                  {
+                                                                                                                    "move": "n4",
+                                                                                                                    "children": []
+                                                                                                                  }
+                                                                                                                ]
+                                                                                                              }
+                                                                                                            ]
+                                                                                                          }
+                                                                                                        ]
+                                                                                                      },
+                                                                                                      {
+                                                                                                        "move": "m7",
+                                                                                                        "children": [
+                                                                                                          {
+                                                                                                            "move": "m6",
+                                                                                                            "children": [
+                                                                                                              {
+                                                                                                                "move": "n5",
+                                                                                                                "children": [
+                                                                                                                  {
+                                                                                                                    "move": "n4",
+                                                                                                                    "children": []
+                                                                                                                  }
+                                                                                                                ]
+                                                                                                              },
+                                                                                                              {
+                                                                                                                "move": "n4",
+                                                                                                                "children": [
+                                                                                                                  {
+                                                                                                                    "move": "o5",
+                                                                                                                    "children": [
+                                                                                                                      {
+                                                                                                                        "move": "q4",
+                                                                                                                        "children": [
+                                                                                                                          {
+                                                                                                                            "move": "p3",
+                                                                                                                            "children": []
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                        "move": "p3",
+                                                                                                                        "children": [
+                                                                                                                          {
+                                                                                                                            "move": "q4",
+                                                                                                                            "children": [
+                                                                                                                              {
+                                                                                                                                "move": "s3",
+                                                                                                                                "children": [
+                                                                                                                                  {
+                                                                                                                                    "move": "r2",
+                                                                                                                                    "children": [
+                                                                                                                                      {
+                                                                                                                                        "move": "t3",
+                                                                                                                                        "children": [
+                                                                                                                                          {
+                                                                                                                                            "move": "s4",
+                                                                                                                                            "children": []
+                                                                                                                                          }
+                                                                                                                                        ]
+                                                                                                                                      }
+                                                                                                                                    ]
+                                                                                                                                  }
+                                                                                                                                ]
+                                                                                                                              }
+                                                                                                                            ]
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                        "move": "i8",
+                                                                                                                        "children": []
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                        "move": "i9",
+                                                                                                                        "children": [
+                                                                                                                          {
+                                                                                                                            "move": "h8",
+                                                                                                                            "children": [
+                                                                                                                              {
+                                                                                                                                "move": "f7",
+                                                                                                                                "children": []
+                                                                                                                              }
+                                                                                                                            ]
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                        "move": "f7",
+                                                                                                                        "children": [
+                                                                                                                          {
+                                                                                                                            "move": "g9",
+                                                                                                                            "children": [
+                                                                                                                              {
+                                                                                                                                "move": "i8",
+                                                                                                                                "children": []
+                                                                                                                              }
+                                                                                                                            ]
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                            "move": "i9",
+                                                                                                                            "children": [
+                                                                                                                              {
+                                                                                                                                "move": "f10",
+                                                                                                                                "children": [
+                                                                                                                                  {
+                                                                                                                                    "move": "g10",
+                                                                                                                                    "children": [
+                                                                                                                                      {
+                                                                                                                                        "move": "h11",
+                                                                                                                                        "children": [
+                                                                                                                                          {
+                                                                                                                                            "move": "e9",
+                                                                                                                                            "children": []
+                                                                                                                                          }
+                                                                                                                                        ]
+                                                                                                                                      },
+                                                                                                                                      {
+                                                                                                                                        "move": "c10",
+                                                                                                                                        "children": [
+                                                                                                                                          {
+                                                                                                                                            "move": "f12",
+                                                                                                                                            "children": [
+                                                                                                                                              {
+                                                                                                                                                "move": "e11",
+                                                                                                                                                "children": [
+                                                                                                                                                  {
+                                                                                                                                                    "move": "d13",
+                                                                                                                                                    "children": []
+                                                                                                                                                  }
+                                                                                                                                                ]
+                                                                                                                                              }
+                                                                                                                                            ]
+                                                                                                                                          }
+                                                                                                                                        ]
+                                                                                                                                      }
+                                                                                                                                    ]
+                                                                                                                                  }
+                                                                                                                                ]
+                                                                                                                              }
+                                                                                                                            ]
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      }
+                                                                                                                    ]
+                                                                                                                  }
+                                                                                                                ]
+                                                                                                              }
+                                                                                                            ]
+                                                                                                          }
+                                                                                                        ]
+                                                                                                      }
+                                                                                                    ]
+                                                                                                  }
+                                                                                                ]
+                                                                                              }
+                                                                                            ]
+                                                                                          }
+                                                                                        ]
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    null
+  ],
+  "moveAnnotations": null
+}

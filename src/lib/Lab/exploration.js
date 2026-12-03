@@ -227,9 +227,61 @@ export function sanitizeFocus(nodes, focus) {
   return { moveNumber, exPath };
 }
 
+/**
+ * Replay moves along focus.exPath so each branch node has an engine snapshot (Lab only).
+ * @returns {boolean} whether the full sanitized path is materialized
+ */
+export function materializeFocusPathStates(exploration, game, focus) {
+  if (!exploration?.length || !focus || !game?.metaGame) {
+    return false;
+  }
+  const { moveNumber, exPath } = sanitizeFocus(exploration, focus);
+  let cur = getExplorationNode(exploration, game, moveNumber);
+  if (cur?.state == null) {
+    return false;
+  }
+  let engine = GameFactory(game.metaGame, cur.state);
+  for (const idx of exPath) {
+    const child = cur.children?.[idx];
+    if (!child?.move) {
+      return false;
+    }
+    if (child.state == null || child.state === "") {
+      try {
+        applyExplorationMove(engine, child.move, {
+          emulation: true,
+          metaGame: game.metaGame,
+        });
+      } catch (err) {
+        console.warn(
+          `Lab: could not materialize exploration ply ${child.move}`,
+          err
+        );
+        return false;
+      }
+      child.state = engine.cheapSerialize();
+      child.toMove = engine.gameover ? "" : engine.currplayer - 1;
+      if (
+        engine.gameover &&
+        engine.winner?.length === 1 &&
+        !game.simultaneous
+      ) {
+        child.SetOutcome(engine.winner[0] - 1);
+      }
+    } else {
+      engine = GameFactory(game.metaGame, child.state);
+    }
+    cur = child;
+  }
+  return true;
+}
+
 export function getFocusNode(exp, game, foc) {
   if (!exp?.length || !foc) return undefined;
   if (foc.moveNumber < 0 || foc.moveNumber >= exp.length) return undefined;
+  if (game?.metaGame) {
+    materializeFocusPathStates(exp, game, foc);
+  }
   let curNode = getExplorationNode(exp, game, foc.moveNumber);
   if (!curNode) return undefined;
   for (const p of foc.exPath) {
