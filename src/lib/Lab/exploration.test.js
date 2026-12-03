@@ -11,6 +11,7 @@ import {
   recalculateLabOutcomes,
   restoreSessionExploration,
   materializeMainLineSpineStates,
+  materializeFocusPathStates,
   getFocusNode,
 } from "./exploration";
 
@@ -33,11 +34,13 @@ vi.mock("@abstractplay/gameslib", () => {
     const stack = [...(parsed.stack ?? [{}])];
     return {
       sameMove: (a, b) => a === b,
-      move: () => {},
       validateMove: () => ({ valid: true, complete: 1 }),
       moves: () => [],
       stack,
       load: () => {},
+      move(m) {
+        this.stack.push({ lastmove: m });
+      },
       gameover: isTerminal,
       winner: isTerminal ? [1] : [],
       currplayer: 1,
@@ -117,6 +120,26 @@ describe("getMainLineTipState", () => {
     };
     nodes[1].state = JSON.stringify({ stack: [{}, {}] });
     expect(getMainLineTipState(nodes, game)).toBe(nodes[1].state);
+  });
+});
+
+describe("materializeFocusPathStates", () => {
+  it("replays branch plies when snapshots are missing along exPath", () => {
+    const nodes = makeSpine(["m1"]);
+    nodes[1].state = JSON.stringify({
+      stack: [{ depth: 0 }, { depth: 1, lastmove: "m1" }],
+    });
+    const branch = new GameNode(nodes[1], "v1", null, 0);
+    const leaf = new GameNode(branch, "v2", null, 1);
+    branch.children.push(leaf);
+    nodes[1].children.push(branch);
+    const game = { metaGame: "tictactoe", state: nodes[1].state, simultaneous: false };
+    const focus = { moveNumber: 1, exPath: [0, 0] };
+    expect(materializeFocusPathStates(nodes, game, focus)).toBe(true);
+    expect(branch.state).toBeTruthy();
+    expect(leaf.state).toBeTruthy();
+    const node = getFocusNode(nodes, game, focus);
+    expect(node?.state).toContain("v2");
   });
 });
 

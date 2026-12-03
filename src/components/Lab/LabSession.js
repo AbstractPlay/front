@@ -48,6 +48,7 @@ import {
   recalculateLabOutcomes,
   canExploreMove,
   sanitizeFocus,
+  materializeFocusPathStates,
   setLabSessionPersistCallback,
   saveLabExploration,
   serializeSessionExploration,
@@ -598,6 +599,7 @@ function LabSession({
     pendingFocusRestore.current = false;
     const nodes = explorationRef.current.nodes;
     const safeFocus = sanitizeFocus(nodes, focus);
+    materializeFocusPathStates(nodes, gameRef.current, safeFocus);
     const node = getFocusNode(nodes, gameRef.current, safeFocus);
     if (!node) {
       clearLastSession();
@@ -763,7 +765,9 @@ function LabSession({
     }
 
     if (focus.moveNumber > 0) {
-      const { focus: newFocus } = deleteSpineEntry(nodes, focus.moveNumber);
+      const { focus: rawFocus } = deleteSpineEntry(nodes, focus.moveNumber);
+      const newFocus = sanitizeFocus(nodes, rawFocus);
+      materializeFocusPathStates(nodes, gameRef.current, newFocus);
       newFocus.canExplore = canExploreMove(gameRef.current, nodes, newFocus);
       recalculateLabOutcomes(nodes, gameRef.current, newFocus.moveNumber);
       const focusNode = getFocusNode(nodes, gameRef.current, newFocus);
