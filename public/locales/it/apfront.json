@@ -2311,6 +2311,9 @@
       "moveTableDensityAuto": "Righe delle mosse compatte (clicca per una riga per mossa)",
       "moveTableDensitySparse": "Una riga per mossa (clicca per righe compatte)"
     },
+    "explore": {
+      "resetShort": "Indietro"
+    },
     "moveTree": {
       "legendMainline": "Mosse giocate",
       "legendExploration": "Esplorazione"

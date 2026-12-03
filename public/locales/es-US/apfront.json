@@ -2311,6 +2311,9 @@
       "moveTableDensityAuto": "Filas de jugadas compactas (haz clic para ver una fila por jugada)",
       "moveTableDensitySparse": "Una fila por jugada (haz clic para ver filas compactas)"
     },
+    "explore": {
+      "resetShort": "Volver"
+    },
     "moveTree": {
       "legendMainline": "Jugadas realizadas",
       "legendExploration": "Exploración"

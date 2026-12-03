@@ -6327,6 +6327,10 @@
     "src": "exploration disabled",
     "out": "esplorazione disabilitata"
   },
+  "gameMove.explore.resetShort": {
+    "src": "Back",
+    "out": "Indietro"
+  },
   "gameMove.ladderLink": {
     "src": "ladder",
     "out": "scala"

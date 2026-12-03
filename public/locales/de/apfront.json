@@ -2311,6 +2311,9 @@
       "moveTableDensityAuto": "Kompakte Zugzeilen (Klick für eine Zeile pro Zug)",
       "moveTableDensitySparse": "Eine Zeile pro Zug (Klick für kompakte Zeilen)"
     },
+    "explore": {
+      "resetShort": "Zurück"
+    },
     "moveTree": {
       "legendMainline": "Gespielte Züge",
       "legendExploration": "Erkundung"
