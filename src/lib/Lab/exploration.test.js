@@ -124,6 +124,16 @@ describe("getMainLineTipState", () => {
 });
 
 describe("materializeFocusPathStates", () => {
+  it("does not throw when focus points past missing children or invalid anchor state", () => {
+    const nodes = [{ state: "tip", children: [] }];
+    const game = { metaGame: "saltire" };
+    const focus = { moveNumber: 0, exPath: [0] };
+    expect(() =>
+      materializeFocusPathStates(nodes, game, focus)
+    ).not.toThrow();
+    expect(getFocusNode(nodes, game, focus)).toBeUndefined();
+  });
+
   it("replays branch plies when snapshots are missing along exPath", () => {
     const nodes = makeSpine(["m1"]);
     nodes[1].state = JSON.stringify({
