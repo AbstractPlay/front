@@ -236,11 +236,21 @@ export function materializeFocusPathStates(exploration, game, focus) {
     return false;
   }
   const { moveNumber, exPath } = sanitizeFocus(exploration, focus);
+  const rawPath = Array.isArray(focus.exPath) ? focus.exPath : [];
+  if (exPath.length < rawPath.length) {
+    return false;
+  }
   let cur = getExplorationNode(exploration, game, moveNumber);
   if (cur?.state == null) {
     return false;
   }
-  let engine = GameFactory(game.metaGame, cur.state);
+  let engine;
+  try {
+    engine = GameFactory(game.metaGame, cur.state);
+  } catch (err) {
+    console.warn("Lab: could not parse focus anchor state for materialize", err);
+    return false;
+  }
   for (const idx of exPath) {
     const child = cur.children?.[idx];
     if (!child?.move) {
@@ -269,7 +279,15 @@ export function materializeFocusPathStates(exploration, game, focus) {
         child.SetOutcome(engine.winner[0] - 1);
       }
     } else {
-      engine = GameFactory(game.metaGame, child.state);
+      try {
+        engine = GameFactory(game.metaGame, child.state);
+      } catch (err) {
+        console.warn(
+          "Lab: could not parse materialized branch state",
+          err
+        );
+        return false;
+      }
     }
     cur = child;
   }
