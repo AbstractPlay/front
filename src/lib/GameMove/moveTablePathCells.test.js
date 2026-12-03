@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  explorationMoveActorSeat,
   filterPathCellsForSeat,
   moveActorSeatForPathIndex,
   pathRowHasExplorationBranch,
@@ -353,6 +354,28 @@ describe("sequential_2p_tip_multi_cell_branch_row_hex_like", () => {
   it("moveActorSeatForPathIndex alternates plies", () => {
     expect(moveActorSeatForPathIndex(21, 2)).toBe(1);
     expect(moveActorSeatForPathIndex(22, 2)).toBe(0);
+  });
+
+  it("routes branch-only exploration by ply actor, not live toMove (akimbo g4 blank)", () => {
+    const exploreRow = [
+      { move: "g4", path: { moveNumber: 33, exPath: [0] } },
+      { move: "h4", path: { moveNumber: 33, exPath: [1] } },
+    ];
+    expect(explorationMoveActorSeat(exploreRow[0], 2)).toBe(1);
+    const ctx = {
+      movenum: 40,
+      layout,
+      playerSeat: 0,
+      toMoveSeat: 0,
+    };
+    expect(
+      filterPathCellsForSeat(exploreRow, { ...ctx, seatIdx: 0 }),
+    ).toHaveLength(0);
+    expect(
+      filterPathCellsForSeat(exploreRow, { ...ctx, seatIdx: 1 })
+        .map((c) => c.move)
+        .sort(),
+    ).toEqual(["g4", "h4"]);
   });
 
   it("splits actual mainline and opponent branches on one path row (post-fix b058)", () => {

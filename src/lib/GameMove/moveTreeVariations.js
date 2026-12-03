@@ -182,6 +182,23 @@ export function moveCellsFromVariationChoices(
       path: choice,
     });
   }
+  if (
+    focus &&
+    !cells.some((cell) => explorationPathEquals(cell.path, focus))
+  ) {
+    const focusNode = nodeForExplorationPath(exploration, focus);
+    if (focusNode) {
+      cells.push({
+        class: buildClass({ movePath: focus, isFocus: true }),
+        outcome: focusNode.outcome ?? -1,
+        move: focusNode.move ?? "",
+        path: {
+          moveNumber: focus.moveNumber,
+          exPath: [...(focus.exPath ?? [])],
+        },
+      });
+    }
+  }
   return cells;
 }
 
