@@ -11,6 +11,8 @@ import { resolveMoveTableLayout } from "./moveTableLayout";
 import { isIdleMainlineExplorationTip } from "./moveTreeVariations";
 import { assertGameMoveReplayBundle } from "./replay/bundleFormat";
 import hexB058 from "./fixtures/replays/hex-b058.json";
+import akimboCa3a57d from "./fixtures/replays/akimbo-ca3a57d.json";
+import { GAMEMOVE_REPLAY_SLUGS } from "./fixtures/replays/registry";
 
 function buildMainLineGameNodes(metaGame, stateStr) {
   const tmpEngine = GameFactory(metaGame, stateStr);
@@ -143,5 +145,14 @@ describe("gamemove replay bundle hex-b058", () => {
     const bundle = assertGameMoveReplayBundle(hexB058);
     const engine = GameFactory(bundle.game.metaGame, bundle.game.state);
     expect(bundle.explorationRows[0]?.move).toBe(engine.stack.length);
+  });
+});
+
+describe("gamemove replay bundle akimbo-ca3a57d", () => {
+  it("is registered and matches feedback game", () => {
+    expect(GAMEMOVE_REPLAY_SLUGS).toContain("akimbo-ca3a57d");
+    const bundle = assertGameMoveReplayBundle(akimboCa3a57d);
+    expect(bundle.game.numMoves).toBe(83);
+    expect(bundle.privateExploration.length).toBe(16);
   });
 });
