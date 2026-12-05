@@ -11,6 +11,10 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ## [1.0.0-ci] - 2026-12-05
 
+### Added
+
+- **Challenges:** New challenge modal shows a dismissible banner with joinable open-challenge counts for the selected game and variants (`open_challenge_counts`); links to the game’s open-challenges list.
+
 ### Changed
 
 - **Ladder hub:** intro copy matches platform tuning — inactivity decay after **45** days without an active ladder game at **0.4%** of points per day (English; translations follow Weblate).

@@ -37,6 +37,8 @@ import {
   resolveVariantUidsForStartPosition,
 } from "../lib/challengeStartPosition";
 import ChallengePositionPreview from "./Me/ChallengePositionPreview";
+import OpenChallengesMatchBanner from "./NewChallenge/OpenChallengesMatchBanner";
+import { useOpenChallengeCounts } from "../hooks/useOpenChallengeCounts";
 
 const NewChallengeModal = React.memo(function NewChallengeModal(props) {
   const handleNewChallengeClose = props.handleClose;
@@ -92,6 +94,8 @@ const NewChallengeModal = React.memo(function NewChallengeModal(props) {
   const { variantsValid, onValidityChange, resetVariantValidity } =
     useVariantSelectionValidity();
   const [comment, commentSetter] = useState("");
+  const [openChallengesBannerDismissed, setOpenChallengesBannerDismissed] =
+    useState(false);
   const globalMe = useStore((state) => state.globalMe);
   const allUsers = useStore((state) => state.users);
   const summary = useStore((state) => state.summary);
@@ -380,6 +384,9 @@ const NewChallengeModal = React.memo(function NewChallengeModal(props) {
     if (justOpened || targetChangedWhileOpen) {
       initializeForOpen();
     }
+    if (justOpened) {
+      setOpenChallengesBannerDismissed(false);
+    }
   }, [
     show,
     opponent?.id,
@@ -607,6 +614,20 @@ const NewChallengeModal = React.memo(function NewChallengeModal(props) {
     playerCount !== -1 &&
     shouldHandoffToSolo(metaGame, playerCount);
 
+  const openCountsEnabled =
+    show &&
+    metaGame !== null &&
+    playerCount !== -1 &&
+    variantsValid &&
+    !soloHandoffPath;
+
+  const { counts: openChallengeCounts } = useOpenChallengeCounts({
+    metaGame,
+    numPlayers: playerCount !== -1 ? playerCount : undefined,
+    variants: selectedVariants,
+    enabled: openCountsEnabled,
+  });
+
   const startPositionEligible =
     !lockTeachingFromPosition ||
     !initialStartPosition ||
@@ -640,6 +661,22 @@ const NewChallengeModal = React.memo(function NewChallengeModal(props) {
         { label: t("Close"), action: handleNewChallengeClose },
       ]}
     >
+      <div className="new-challenge-modal-layout">
+        {!openChallengesBannerDismissed &&
+        openChallengeCounts?.metaGameCount > 0 &&
+        !soloHandoffPath &&
+        metaGame !== null ? (
+          <div className="new-challenge-modal-pin">
+            <OpenChallengesMatchBanner
+              metaGame={metaGame}
+              gameDisplayName={getGameDisplayName(metaGame)}
+              metaGameCount={openChallengeCounts.metaGameCount}
+              variantCount={openChallengeCounts.variantCount ?? 0}
+              onDismiss={() => setOpenChallengesBannerDismissed(true)}
+            />
+          </div>
+        ) : null}
+        <div className="new-challenge-modal-scroll">
       <div className="container" data-move-tree-keyboard-skip>
         {fixedMetaGame ? (
           <p>
@@ -1105,6 +1142,8 @@ const NewChallengeModal = React.memo(function NewChallengeModal(props) {
           {error}
         </div>
       )}
+        </div>
+      </div>
     </Modal>
   );
 });

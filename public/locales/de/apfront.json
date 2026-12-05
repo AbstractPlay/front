@@ -211,7 +211,13 @@
     "opponentActivityAll": "Alle Gegner",
     "opponentActivity7Days": "Aktiv in den letzten 7 Tagen",
     "opponentActivity30Days": "Aktiv in den letzten 30 Tagen",
-    "matchFilterHelp": "Gegner nach erwarteter Gewinnchance für dieses Spiel und Varianten (Glicko-2) einschränken, unabhängig davon, ob die Herausforderung als gewertet markiert ist."
+    "matchFilterHelp": "Gegner nach erwarteter Gewinnchance für dieses Spiel und Varianten (Glicko-2) einschränken, unabhängig davon, ob die Herausforderung als gewertet markiert ist.",
+    "openChallengesDismiss": "Ausblenden",
+    "openChallengesLink": "Offene Herausforderungen anzeigen",
+    "openChallengesBannerMeta_one": "{{count}} offene Herausforderung für {{gameName}}, der du beitreten kannst.",
+    "openChallengesBannerMeta_other": "{{count}} offene Herausforderungen für {{gameName}}, denen du beitreten kannst.",
+    "openChallengesBannerVariant_one": "{{count}} entspricht deiner gewählten Spieleranzahl und deinen Varianten.",
+    "openChallengesBannerVariant_other": "{{count}} entsprechen deiner gewählten Spieleranzahl und deinen Varianten."
   },
   "ChooseRated": "Gewertet?",
   "Claim": "Beanspruchen",
