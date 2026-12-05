@@ -16,6 +16,8 @@ In the site-wide list, the game name links to the game page (`/games/:metaGame`)
 
 Open query `standing_challenges` with `metaGame` parameter returns active challenges. Authenticated actions (create, accept, cancel) use auth queries via `callAuthApi`.
 
+The **New challenge** modal (`NewChallengeModal`) calls auth `open_challenge_counts` when a game and player count are selected; a dismissible banner at the top links to `/challenges/:metaGame` when joinable challenges exist.
+
 ## Dashboard integration
 
 The `me` query returns the user's standing challenges. The dashboard table links to game pages when a challenge is accepted and a game is created.

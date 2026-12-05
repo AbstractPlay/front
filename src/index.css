@@ -1005,6 +1005,42 @@ strong {
     background-color: var(--main-bg-color);
 }
 
+/* New challenge modal: pinned matchmaking banner + scrolling form */
+.modal-card-body:has(.new-challenge-modal-layout) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+}
+
+.new-challenge-modal-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.new-challenge-modal-pin {
+    flex-shrink: 0;
+    padding: 1.25rem 2rem 0;
+    background-color: var(--main-bg-color);
+    box-shadow: 0 0.25em 0.5em -0.125em var(--dropshadow-target-start);
+    z-index: 1;
+}
+
+.new-challenge-modal-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.25rem 2rem 2rem;
+    background-color: var(--main-bg-color);
+}
+
+.new-challenge-open-banner {
+    margin-bottom: 1rem;
+}
+
 .modal-card-body h2 {
     color: var(--main-font-color);
 }

@@ -211,7 +211,13 @@
     "opponentActivityAll": "Tutti gli avversari",
     "opponentActivity7Days": "Attivi negli ultimi 7 giorni",
     "opponentActivity30Days": "Attivi negli ultimi 30 giorni",
-    "matchFilterHelp": "Limita gli avversari in base alla probabilità di vittoria prevista per questo gioco e per le sue varianti (Glicko-2), indipendentemente dal fatto che la sfida sia classificata o meno."
+    "matchFilterHelp": "Limita gli avversari in base alla probabilità di vittoria prevista per questo gioco e per le sue varianti (Glicko-2), indipendentemente dal fatto che la sfida sia classificata o meno.",
+    "openChallengesDismiss": "Ignora",
+    "openChallengesLink": "Visualizza le sfide aperte",
+    "openChallengesBannerMeta_one": "{{count}} sfida aperta a cui unirti per {{gameName}}.",
+    "openChallengesBannerMeta_other": "{{count}} sfide aperte a cui unirti per {{gameName}}.",
+    "openChallengesBannerVariant_one": "{{count}} corrisponde al numero di giocatori e alle varianti selezionati.",
+    "openChallengesBannerVariant_other": "{{count}} corrispondono al numero di giocatori e alle varianti selezionati."
   },
   "ChooseRated": "Con punteggio?",
   "Claim": "Reclama",
