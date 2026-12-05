@@ -7299,6 +7299,30 @@
     "src": "Limit opponents by expected win chance for this game and variants (Glicko-2), whether or not the challenge is marked rated.",
     "out": "Limita gli avversari in base alla probabilità di vittoria prevista per questo gioco e per le sue varianti (Glicko-2), indipendentemente dal fatto che la sfida sia classificata o meno."
   },
+  "newChallenge.openChallengesBannerMeta_one": {
+    "src": "{{count}} joinable open challenge for {{gameName}}.",
+    "out": "{{count}} sfida aperta a cui unirti per {{gameName}}."
+  },
+  "newChallenge.openChallengesBannerMeta_other": {
+    "src": "{{count}} joinable open challenges for {{gameName}}.",
+    "out": "{{count}} sfide aperte a cui unirti per {{gameName}}."
+  },
+  "newChallenge.openChallengesBannerVariant_one": {
+    "src": "{{count}} matches your selected player count and variants.",
+    "out": "{{count}} corrisponde al numero di giocatori e alle varianti selezionati."
+  },
+  "newChallenge.openChallengesBannerVariant_other": {
+    "src": "{{count}} match your selected player count and variants.",
+    "out": "{{count}} corrispondono al numero di giocatori e alle varianti selezionati."
+  },
+  "newChallenge.openChallengesDismiss": {
+    "src": "Dismiss",
+    "out": "Ignora"
+  },
+  "newChallenge.openChallengesLink": {
+    "src": "View open challenges",
+    "out": "Visualizza le sfide aperte"
+  },
   "newChallenge.opponentActivity30Days": {
     "src": "Active in the past 30 days",
     "out": "Attivi negli ultimi 30 giorni"

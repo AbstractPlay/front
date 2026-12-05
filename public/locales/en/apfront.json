@@ -211,7 +211,13 @@
     "opponentActivityAll": "All opponents",
     "opponentActivity7Days": "Active in the past 7 days",
     "opponentActivity30Days": "Active in the past 30 days",
-    "matchFilterHelp": "Limit opponents by expected win chance for this game and variants (Glicko-2), whether or not the challenge is marked rated."
+    "matchFilterHelp": "Limit opponents by expected win chance for this game and variants (Glicko-2), whether or not the challenge is marked rated.",
+    "openChallengesDismiss": "Dismiss",
+    "openChallengesLink": "View open challenges",
+    "openChallengesBannerMeta_one": "{{count}} joinable open challenge for {{gameName}}.",
+    "openChallengesBannerMeta_other": "{{count}} joinable open challenges for {{gameName}}.",
+    "openChallengesBannerVariant_one": "{{count}} matches your selected player count and variants.",
+    "openChallengesBannerVariant_other": "{{count}} match your selected player count and variants."
   },
   "ChooseRated": "Rated?",
   "Claim": "Claim",
