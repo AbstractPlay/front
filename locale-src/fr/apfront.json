@@ -2571,6 +2571,10 @@
     "src": "Challenge reach: defender ranks #{{low}}–#{{high}} (up to five rungs above you)",
     "out": "Portée de défi : rangs des défenseurs n°{{low}}–n°{{high}} (jusqu'à cinq échelons au-dessus de vous)"
   },
+  "Ladder.rankReachTop": {
+    "src": "You hold rank #1 — you cannot challenge upward; players below you can challenge you when slots are open.",
+    "out": "Vous occupez le rang n°1 — vous ne pouvez pas défier vers le haut ; les joueurs en dessous de vous peuvent vous défier lorsque des créneaux sont disponibles."
+  },
   "Ladder.rankStanding": {
     "src": "Rank #{{rank}}",
     "out": "Rang n°{{rank}}"

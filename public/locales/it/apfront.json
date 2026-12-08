@@ -1226,6 +1226,7 @@
     "dashboardJoinPool": "Entra nel pool",
     "reachBand": "Portata sfida: {{low}}–{{high}} punti scala",
     "rankReachBand": "Raggio di sfida: posizioni difensore #{{low}}–#{{high}} (fino a cinque gradini sopra di te)",
+    "rankReachTop": "Sei al 1° posto — non puoi sfidare verso l'alto; i giocatori sotto di te possono sfidarti quando ci sono slot disponibili.",
     "rankStanding": "Posizione #{{rank}}",
     "defenseStreak_one": "{{count}} difesa riuscita",
     "defenseStreak_other": "{{count}} difese riuscite",

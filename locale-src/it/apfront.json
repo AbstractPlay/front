@@ -2571,6 +2571,10 @@
     "src": "Challenge reach: defender ranks #{{low}}–#{{high}} (up to five rungs above you)",
     "out": "Raggio di sfida: posizioni difensore #{{low}}–#{{high}} (fino a cinque gradini sopra di te)"
   },
+  "Ladder.rankReachTop": {
+    "src": "You hold rank #1 — you cannot challenge upward; players below you can challenge you when slots are open.",
+    "out": "Sei al 1° posto — non puoi sfidare verso l'alto; i giocatori sotto di te possono sfidarti quando ci sono slot disponibili."
+  },
   "Ladder.rankStanding": {
     "src": "Rank #{{rank}}",
     "out": "Posizione #{{rank}}"
