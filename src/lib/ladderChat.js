@@ -13,15 +13,13 @@ export function canCommentLadderChat(me, viewer) {
   return viewer?.membershipStatus === "active";
 }
 
-import { lookupDirectoryName } from "../components/Bots/botUtils";
+import { ladderBoardPlayerName } from "./ladderBoardPlayer";
 
 /** Map ladder board rows to UserChats `players` shape. */
 export function ladderChatPlayers(boardRows, allUsers) {
   return (boardRows ?? [])
     .filter((row) => row.userid)
     .map((row) => {
-      const name =
-        lookupDirectoryName(allUsers, row.userid) ?? row.userid;
-      return { id: row.userid, name };
+      return { id: row.userid, name: ladderBoardPlayerName(row, allUsers) };
     });
 }
