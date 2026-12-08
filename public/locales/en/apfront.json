@@ -1226,6 +1226,7 @@
     "dashboardJoinPool": "Join pool",
     "reachBand": "Challenge reach: {{low}}–{{high}} ladder points",
     "rankReachBand": "Challenge reach: defender ranks #{{low}}–#{{high}} (up to five rungs above you)",
+    "rankReachTop": "You hold rank #1 — you cannot challenge upward; players below you can challenge you when slots are open.",
     "rankStanding": "Rank #{{rank}}",
     "defenseStreak_one": "{{count}} successful defense",
     "defenseStreak_other": "{{count}} successful defenses",

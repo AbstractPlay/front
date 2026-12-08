@@ -23,6 +23,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Fixed
 
+- **Ladders (OGS rank mode):** Rank #1 hub no longer shows a nonsensical “#1–#0” challenge band; dedicated copy explains you defend from below.
 - **Live play move list:** mid-line exploration branch rows use the ply actor column instead of live `toMove`, fixing blank cells after an explored move (e.g. Akimbo 34. g4); variation substitution always includes the focused line.
 - **Lab playground:** deep variation focus replays missing branch snapshots and reconciles focus after spine takeback so board and move list stay in sync (e.g. TwixT long `exPath` imports).
 

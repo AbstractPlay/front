@@ -1226,6 +1226,7 @@
     "dashboardJoinPool": "Rejoindre le bassin",
     "reachBand": "Portée de défi : {{low}}–{{high}} points d'échelle",
     "rankReachBand": "Portée de défi : rangs des défenseurs n°{{low}}–n°{{high}} (jusqu'à cinq échelons au-dessus de vous)",
+    "rankReachTop": "Vous occupez le rang n°1 — vous ne pouvez pas défier vers le haut ; les joueurs en dessous de vous peuvent vous défier lorsque des créneaux sont disponibles.",
     "rankStanding": "Rang n°{{rank}}",
     "defenseStreak_one": "{{count}} défense réussie",
     "defenseStreak_other": "{{count}} défenses réussies",

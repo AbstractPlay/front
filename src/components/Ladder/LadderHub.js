@@ -333,10 +333,12 @@ function LadderHub() {
   const reachLabel = ogsMode
     ? rankReach?.minDefenderRank !== undefined &&
       rankReach?.maxDefenderRank !== undefined
-      ? t("Ladder.rankReachBand", {
-          low: rankReach.minDefenderRank,
-          high: rankReach.maxDefenderRank,
-        })
+      ? rankReach.maxDefenderRank >= 1
+        ? t("Ladder.rankReachBand", {
+            low: rankReach.minDefenderRank,
+            high: rankReach.maxDefenderRank,
+          })
+        : t("Ladder.rankReachTop")
       : null
     : reach?.low !== undefined && reach?.high !== undefined
       ? t("Ladder.reachBand", {

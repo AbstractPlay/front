@@ -1226,6 +1226,7 @@
     "dashboardJoinPool": "Unirse al grupo",
     "reachBand": "Alcance de desafío: {{low}}–{{high}} puntos de escalera",
     "rankReachBand": "Alcance de desafío: rangos del defensor #{{low}}–#{{high}} (hasta cinco peldaños por encima de ti)",
+    "rankReachTop": "Ocupas el puesto #1 — no puedes desafiar hacia arriba; los jugadores por debajo de ti pueden desafiarte cuando haya espacios disponibles.",
     "rankStanding": "Rango #{{rank}}",
     "defenseStreak_one": "{{count}} defensa exitosa",
     "defenseStreak_other": "{{count}} defensas exitosas",

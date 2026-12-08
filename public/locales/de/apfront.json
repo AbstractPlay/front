@@ -1226,6 +1226,7 @@
     "dashboardJoinPool": "Pool beitreten",
     "reachBand": "Herausforderungsbereich: {{low}}–{{high}} Ranglistenpunkte",
     "rankReachBand": "Herausforderungsreichweite: Verteidiger-Ränge #{{low}}–#{{high}} (bis zu fünf Sprossen über dir)",
+    "rankReachTop": "Du belegst Rang #1 — du kannst nicht nach oben herausfordern; Spieler unter dir können dich herausfordern, wenn Plätze frei sind.",
     "rankStanding": "Rang #{{rank}}",
     "defenseStreak_one": "{{count}} erfolgreiche Verteidigung",
     "defenseStreak_other": "{{count}} erfolgreiche Verteidigungen",
