@@ -46,6 +46,9 @@ export const NOTIFICATION_FILTER_CATEGORY_ORDER = [
   "ladderDecay",
   "ladderPointsGain",
   "ladderPointsLoss",
+  "ladderRankUp",
+  "ladderRankDown",
+  "ladderBoot",
   "ladderJoin",
   "ladderLeave",
   "feedbackReply",
@@ -69,6 +72,14 @@ export function notificationCategoryForBody(body) {
   }
   if (type === "ladderPointsChange") {
     return (body.delta ?? 0) < 0 ? "ladderPointsLoss" : "ladderPointsGain";
+  }
+  if (type === "ladderRankChange") {
+    return (body.rankAfter ?? 0) < (body.rankBefore ?? 0)
+      ? "ladderRankUp"
+      : "ladderRankDown";
+  }
+  if (type === "ladderBoot") {
+    return "ladderBoot";
   }
   if (DIRECT_BODY_TYPE_TO_CATEGORY.has(type)) {
     return type;

@@ -35,13 +35,13 @@ function formatPlayers(outcome, drawLabel) {
   return `${winner} def. ${loser}`;
 }
 
-function LadderOutcomeLog({ outcomes, metaGame, windowDays }) {
+function LadderOutcomeLog({ outcomes, metaGame, windowDays, ogsMode = false }) {
   const { t } = useTranslation();
 
   const data = useMemo(() => outcomes ?? [], [outcomes]);
 
-  const columns = useMemo(
-    () => [
+  const columns = useMemo(() => {
+    const cols = [
       columnHelper.accessor("settledAt", {
         header: t("Ladder.activity.settled"),
         cell: (props) => (
@@ -70,25 +70,33 @@ function LadderOutcomeLog({ outcomes, metaGame, windowDays }) {
           );
         },
       }),
-      columnHelper.display({
-        id: "points",
-        header: t("Ladder.points"),
-        cell: ({ row }) => {
-          const o = row.original;
-          if (!o.snapshotComplete || o.outcome !== "win") {
-            return "—";
-          }
-          const gain = o.winnerGain ?? 0;
-          const loss = o.loserLoss ?? 0;
-          return t("Ladder.activity.pointDelta", {
-            gain: formatLadderPoints(gain),
-            loss: formatLadderPoints(loss),
-          });
-        },
-      }),
+    ];
+    if (!ogsMode) {
+      cols.push(
+        columnHelper.display({
+          id: "points",
+          header: t("Ladder.points"),
+          cell: ({ row }) => {
+            const o = row.original;
+            if (!o.snapshotComplete || o.outcome !== "win") {
+              return "—";
+            }
+            const gain = o.winnerGain ?? 0;
+            const loss = o.loserLoss ?? 0;
+            return t("Ladder.activity.pointDelta", {
+              gain: formatLadderPoints(gain),
+              loss: formatLadderPoints(loss),
+            });
+          },
+        }),
+      );
+    }
+    cols.push(
       columnHelper.display({
         id: "ranks",
-        header: t("Ladder.activity.winnerRank"),
+        header: ogsMode
+          ? t("Ladder.activity.rankChanges")
+          : t("Ladder.activity.winnerRank"),
         cell: ({ row }) => {
           const o = row.original;
           if (!o.snapshotComplete || o.outcome !== "win") {
@@ -124,9 +132,9 @@ function LadderOutcomeLog({ outcomes, metaGame, windowDays }) {
           );
         },
       }),
-    ],
-    [t, metaGame],
-  );
+    );
+    return cols;
+  }, [t, metaGame, ogsMode]);
 
   const table = useReactTable({
     data,
