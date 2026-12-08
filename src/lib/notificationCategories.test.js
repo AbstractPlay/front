@@ -36,6 +36,27 @@ describe("notificationCategoryForBody", () => {
     ).toBe("ladderPointsGain");
   });
 
+  it("maps ladderRankChange to up or down pref from rank movement", () => {
+    expect(
+      notificationCategoryForBody({
+        type: "ladderRankChange",
+        rankBefore: 5,
+        rankAfter: 3,
+      }),
+    ).toBe("ladderRankUp");
+    expect(
+      notificationCategoryForBody({
+        type: "ladderRankChange",
+        rankBefore: 2,
+        rankAfter: 4,
+      }),
+    ).toBe("ladderRankDown");
+  });
+
+  it("maps ladderBoot to ladderBoot pref", () => {
+    expect(notificationCategoryForBody({ type: "ladderBoot" })).toBe("ladderBoot");
+  });
+
   it("returns null for unknown types", () => {
     expect(notificationCategoryForBody({ type: "unknownType" })).toBe(null);
     expect(notificationCategoryForBody({})).toBe(null);

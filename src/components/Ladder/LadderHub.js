@@ -24,6 +24,8 @@ import {
 } from "../../lib/ladderHubTabs";
 import LadderActiveGamesTable from "./LadderActiveGamesTable";
 import LadderOutcomeLog from "./LadderOutcomeLog";
+import LadderMembershipLog from "./LadderMembershipLog";
+import { isOgsLadderMatchmaking } from "../../lib/ladderRankMode";
 import { ladderDetailPathActive } from "../../lib/ladderRoutes";
 import { canCommentLadderChat, ladderChatPlayers } from "../../lib/ladderChat";
 import { fetchDashboard } from "../../lib/globalMeBootstrap";
@@ -238,13 +240,17 @@ function LadderHub() {
       const res = await callAuthApi("new_ladder_challenge", {
         ladderId: ladderid,
         opponentId,
-        nearestAnyway,
+        ...(nearestAnyway ? { nearestAnyway: true } : {}),
       });
       const parsed = await parseAuthResponse(res);
       if (!parsed.ok) {
         actionErrorSetter(parsed.error ?? t("Ladder.actionFailed"));
+        return;
       }
       poolQueuedSetter(false);
+      if (parsed.data?.gameId && ladder?.metaGame) {
+        navigate(`/move/${ladder.metaGame}/0/${parsed.data.gameId}`);
+      }
     });
 
   const submitLadderComment = async (comment) => {
@@ -315,9 +321,18 @@ function LadderHub() {
   const membership = viewer?.membershipStatus;
   const isActive = membership === "active";
   const isLeft = membership === "left";
+  const ogsMode = isOgsLadderMatchmaking(matchmaking);
   const reach = matchmaking.challengeReach;
-  const reachLabel =
-    reach?.low !== undefined && reach?.high !== undefined
+  const rankReach = matchmaking.rankReach;
+  const reachLabel = ogsMode
+    ? rankReach?.minDefenderRank !== undefined &&
+      rankReach?.maxDefenderRank !== undefined
+      ? t("Ladder.rankReachBand", {
+          low: rankReach.minDefenderRank,
+          high: rankReach.maxDefenderRank,
+        })
+      : null
+    : reach?.low !== undefined && reach?.high !== undefined
       ? t("Ladder.reachBand", {
           low: formatLadderPoints(reach.low),
           high: formatLadderPoints(reach.high),
@@ -325,6 +340,14 @@ function LadderHub() {
       : null;
   const nearest = matchmaking.nearestAnywayCandidate;
   const matchmakingDisabled = onVacation || !isActive || ladder.status !== "active";
+  const maxDefenseSlotsTotal = 3;
+  const maxDefenseSlotsGeneral = 2;
+  const challengeBlockLabel = (reason) =>
+    reason
+      ? t(`Ladder.challengeBlock.${reason}`, {
+          defaultValue: "",
+        })
+      : "";
 
   return (
     <>
@@ -348,7 +371,10 @@ function LadderHub() {
             status: ladder.status,
           })}
         </p>
-        <RulesIntroExpandable textKey="Ladder.intro" />
+        <RulesIntroExpandable textKey={ogsMode ? "Ladder.introOgs" : "Ladder.intro"} />
+        {ladder.status === "forming" && ogsMode ? (
+          <p className="help has-text-centered">{t("Ladder.formingBannerOgs")}</p>
+        ) : null}
         <p className="help has-text-centered">{t("Ladder.clockCopy")}</p>
         <div className="control has-text-centered mb-4">
           <a
@@ -378,9 +404,11 @@ function LadderHub() {
 
         {isLeft ? (
           <p className="has-text-centered help">
-            {t("Ladder.leftPreview", {
-              points: formatLadderPoints(viewer?.points ?? 0),
-            })}
+            {ogsMode
+              ? t("Ladder.leftPreviewOgs", { rank: viewer?.rank ?? "—" })
+              : t("Ladder.leftPreview", {
+                  points: formatLadderPoints(viewer?.points ?? 0),
+                })}
             &nbsp;
             <button
               type="button"
@@ -396,11 +424,28 @@ function LadderHub() {
         {isActive ? (
           <LadderSection title={t("Ladder.yourStanding")}>
             <p>
-              {t("Ladder.rankPoints", {
-                rank: viewer?.rank ?? "—",
-                points: formatLadderPoints(viewer?.points ?? 0),
-              })}
+              {ogsMode
+                ? t("Ladder.rankStanding", { rank: viewer?.rank ?? "—" })
+                : t("Ladder.rankPoints", {
+                    rank: viewer?.rank ?? "—",
+                    points: formatLadderPoints(viewer?.points ?? 0),
+                  })}
             </p>
+            {ogsMode && (viewer?.defenseStreak ?? 0) > 0 ? (
+              <p className="help">
+                {t("Ladder.defenseStreak", { count: viewer.defenseStreak })}
+              </p>
+            ) : null}
+            {ogsMode && ladder.status === "active" ? (
+              <p className="help">
+                {t("Ladder.defenseSlots", {
+                  immediate: viewer?.incomingImmediateGames ?? 0,
+                  general: viewer?.incomingGeneralGames ?? 0,
+                  generalMax: maxDefenseSlotsGeneral,
+                  totalMax: maxDefenseSlotsTotal,
+                })}
+              </p>
+            ) : null}
             <button
               type="button"
               className="button is-small apButtonNeutral"
@@ -412,7 +457,17 @@ function LadderHub() {
           </LadderSection>
         ) : null}
 
-        {isActive && ladder.status === "active" ? (
+        {isActive && ladder.status === "active" && ogsMode ? (
+          <LadderSection title={t("Ladder.matchmaking")}>
+            {onVacation ? (
+              <p className="help">{t("Ladder.vacationBlocked")}</p>
+            ) : null}
+            {reachLabel ? <p className="help">{reachLabel}</p> : null}
+            <p className="help">{t("Ladder.challengeAutoStartHelp")}</p>
+          </LadderSection>
+        ) : null}
+
+        {isActive && ladder.status === "active" && !ogsMode ? (
           <LadderSection title={t("Ladder.matchmaking")}>
             {onVacation ? (
               <p className="help">{t("Ladder.vacationBlocked")}</p>
@@ -463,7 +518,8 @@ function LadderHub() {
           </LadderSection>
         ) : null}
 
-        {(ladderChallengesReceived.length > 0 ||
+        {!ogsMode &&
+        (ladderChallengesReceived.length > 0 ||
           ladderChallengesIssued.length > 0) && (
           <LadderSection title={t("Ladder.pendingChallenges")}>
             {ladderChallengesReceived.map((c) => (
@@ -527,16 +583,27 @@ function LadderHub() {
                 <tr>
                   <th>{t("Ladder.rank")}</th>
                   <th>{t("Tournament.Player")}</th>
-                  <th>{t("Ladder.points")}</th>
+                  {!ogsMode ? <th>{t("Ladder.points")}</th> : null}
+                  {ogsMode ? <th>{t("Ladder.defenseStreakShort")}</th> : null}
                   <th>{t("Ladder.activeGames")}</th>
                   {isActive ? <th>{t("Ladder.challenge")}</th> : null}
                 </tr>
               </thead>
               <tbody>
-                {board.map((row) => (
+                {board.map((row) => {
+                  const highlightReach = ogsMode
+                    ? row.canChallenge === true
+                    : row.withinReach === true;
+                  const canIssueChallenge = ogsMode
+                    ? row.canChallenge === true
+                    : row.withinReach === true;
+                  const blockTitle = ogsMode
+                    ? challengeBlockLabel(row.challengeBlockReason)
+                    : "";
+                  return (
                   <tr
                     key={row.userid}
-                    className={row.withinReach ? "ladder-within-reach" : ""}
+                    className={highlightReach ? "ladder-within-reach" : ""}
                   >
                     <td>{row.rank}</td>
                     <td>
@@ -546,29 +613,62 @@ function LadderHub() {
                         link
                       />
                     </td>
-                    <td>{formatLadderPoints(row.points)}</td>
+                    {!ogsMode ? (
+                      <td>{formatLadderPoints(row.points)}</td>
+                    ) : (
+                      <td>{row.defenseStreak ?? 0}</td>
+                    )}
                     <td>{row.activeLadderGameCount ?? 0}</td>
-                    {isActive && row.userid !== globalMe?.id ? (
+                    {isActive && row.userid === globalMe?.id && ogsMode ? (
                       <td>
-                        <button
-                          type="button"
-                          className="button is-small apButton"
-                          disabled={
-                            busy ||
-                            matchmakingDisabled ||
-                            !row.withinReach ||
-                            ladderChallengesIssued.length > 0
-                          }
-                          onClick={() => handleChallenge(row.userid, false)}
-                        >
-                          {t("Ladder.challenge")}
-                        </button>
+                        <span className="help">
+                          {t("Ladder.defenseSlotsShort", {
+                            immediate: viewer?.incomingImmediateGames ?? 0,
+                            general: viewer?.incomingGeneralGames ?? 0,
+                            generalMax: maxDefenseSlotsGeneral,
+                          })}
+                        </span>
+                      </td>
+                    ) : isActive && row.userid !== globalMe?.id ? (
+                      <td>
+                        {ogsMode ? (
+                          canIssueChallenge ? (
+                            <button
+                              type="button"
+                              className="button is-small apButton"
+                              disabled={busy || matchmakingDisabled}
+                              title={blockTitle || undefined}
+                              onClick={() => handleChallenge(row.userid, false)}
+                            >
+                              {t("Ladder.challenge")}
+                            </button>
+                          ) : (
+                            <span className="help" title={blockTitle || undefined}>
+                              —
+                            </span>
+                          )
+                        ) : (
+                          <button
+                            type="button"
+                            className="button is-small apButton"
+                            disabled={
+                              busy ||
+                              matchmakingDisabled ||
+                              !row.withinReach ||
+                              ladderChallengesIssued.length > 0
+                            }
+                            onClick={() => handleChallenge(row.userid, false)}
+                          >
+                            {t("Ladder.challenge")}
+                          </button>
+                        )}
                       </td>
                     ) : isActive ? (
                       <td />
                     ) : null}
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
             </div>
@@ -595,6 +695,18 @@ function LadderHub() {
               ) : (
                 <LadderOutcomeLog
                   outcomes={activityPayload?.outcomes}
+                  metaGame={ladder.metaGame}
+                  windowDays={activityPayload?.windowDays}
+                  ogsMode={ogsMode}
+                />
+              )}
+            </LadderSection>
+            <LadderSection title={t("Ladder.activity.membershipTitle")}>
+              {activityStatus === "loading" ? (
+                <p className="help">{t("Ladder.loading")}</p>
+              ) : (
+                <LadderMembershipLog
+                  events={activityPayload?.membershipEvents}
                   metaGame={ladder.metaGame}
                   windowDays={activityPayload?.windowDays}
                 />

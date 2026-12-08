@@ -16,6 +16,7 @@ import { ladderDetailPathActive } from "../../lib/ladderRoutes";
 import { variantSelectionSortingFn } from "../../lib/variantTableSort";
 import { fetchDashboard } from "../../lib/globalMeBootstrap";
 import { formatLadderPoints } from "../../lib/formatLadderPoints";
+import { isOgsLadderMembership } from "../../lib/ladderRankMode";
 import { useSyncTablePageSize } from "../../hooks/useTanstackTableEffects";
 import { usePersistedTableSorting } from "../../hooks/usePersistedTableSorting";
 
@@ -39,6 +40,11 @@ function YourLaddersTable({ memberships, onVacation = false }) {
   const data = useMemo(
     () => dashboardLaddersToRows(memberships, { onVacation }),
     [memberships, onVacation]
+  );
+
+  const showLegacyLadderColumns = useMemo(
+    () => data.some((row) => !isOgsLadderMembership(row)),
+    [data]
   );
 
   const viewerInPoolFor = useCallback(
@@ -118,8 +124,8 @@ function YourLaddersTable({ memberships, onVacation = false }) {
   );
 
   const columnHelper = createColumnHelper();
-  const columns = useMemo(
-    () => [
+  const columns = useMemo(() => {
+    const cols = [
       columnHelper.accessor("displayName", {
         header: t("Ladder.name"),
         cell: (props) => (
@@ -136,61 +142,78 @@ function YourLaddersTable({ memberships, onVacation = false }) {
       columnHelper.accessor("rank", {
         header: t("Ladder.rank"),
       }),
-      columnHelper.accessor("points", {
-        header: t("Ladder.points"),
-        cell: (props) => formatLadderPoints(props.getValue()),
-      }),
+    ];
+    if (showLegacyLadderColumns) {
+      cols.push(
+        columnHelper.accessor("points", {
+          header: t("Ladder.points"),
+          cell: (props) =>
+            isOgsLadderMembership(props.row.original)
+              ? "—"
+              : formatLadderPoints(props.getValue()),
+        }),
+      );
+    }
+    cols.push(
       columnHelper.accessor("activeLadderGameCount", {
         header: t("Ladder.activeGames"),
       }),
-      columnHelper.display({
-        id: "pool",
-        header: t("Ladder.dashboardPool"),
-        cell: (props) => {
-          const row = props.row.original;
-          const busy = busyLadderId === row.ladderId;
-          const inPool = viewerInPoolFor(row);
-          if (inPool) {
-            return (
-              <div className="ladder-dashboard-pool-cell">
-                <span className="help">{t("Ladder.poolWaiting")}</span>
+    );
+    if (showLegacyLadderColumns) {
+      cols.push(
+        columnHelper.display({
+          id: "pool",
+          header: t("Ladder.dashboardPool"),
+          cell: (props) => {
+            const row = props.row.original;
+            if (isOgsLadderMembership(row)) {
+              return <span className="help">—</span>;
+            }
+            const busy = busyLadderId === row.ladderId;
+            const inPool = viewerInPoolFor(row);
+            if (inPool) {
+              return (
+                <div className="ladder-dashboard-pool-cell">
+                  <span className="help">{t("Ladder.poolWaiting")}</span>
+                  <button
+                    type="button"
+                    className="button is-small apButtonNeutral"
+                    disabled={busy}
+                    onClick={() => handleLeavePool(row)}
+                  >
+                    {t("Ladder.leavePool")}
+                  </button>
+                </div>
+              );
+            }
+            if (row.poolJoinEligible) {
+              return (
                 <button
                   type="button"
-                  className="button is-small apButtonNeutral"
+                  className="button is-small apButton"
                   disabled={busy}
-                  onClick={() => handleLeavePool(row)}
+                  onClick={() => handleJoinPool(row)}
                 >
-                  {t("Ladder.leavePool")}
+                  {t("Ladder.dashboardJoinPool")}
                 </button>
-              </div>
-            );
-          }
-          if (row.poolJoinEligible) {
-            return (
-              <button
-                type="button"
-                className="button is-small apButton"
-                disabled={busy}
-                onClick={() => handleJoinPool(row)}
-              >
-                {t("Ladder.dashboardJoinPool")}
-              </button>
-            );
-          }
-          return <span className="help">—</span>;
-        },
-      }),
-    ],
-    [
-      columnHelper,
-      t,
-      ladderVariantSortingFn,
-      busyLadderId,
-      viewerInPoolFor,
-      handleJoinPool,
-      handleLeavePool,
-    ]
-  );
+              );
+            }
+            return <span className="help">—</span>;
+          },
+        }),
+      );
+    }
+    return cols;
+  }, [
+    columnHelper,
+    t,
+    ladderVariantSortingFn,
+    showLegacyLadderColumns,
+    busyLadderId,
+    viewerInPoolFor,
+    handleJoinPool,
+    handleLeavePool,
+  ]);
 
   const table = useReactTable({
     data,

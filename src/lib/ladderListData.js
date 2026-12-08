@@ -32,6 +32,7 @@ export function dashboardLaddersToRows(memberships, { onVacation = false } = {})
       ladderStatus,
       viewerInPool,
       poolJoinEligible,
+      rankMode: m.rankMode,
     };
   });
 }
