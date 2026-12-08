@@ -17,6 +17,8 @@ import UserChats from "../GameMove/UserChats";
 import { callAuthApi } from "../../lib/api";
 import { parseAuthResponse } from "../../lib/parseAuthResponse";
 import { fetchLadderActivity, fetchLadderDetail } from "../../lib/fetchLadder";
+import { ensureFullUserDirectory } from "../../lib/fetchUserNames";
+import { ladderBoardPlayerName } from "../../lib/ladderBoardPlayer";
 import {
   LADDER_HUB_TABS,
   ladderHubTabFromHash,
@@ -76,6 +78,10 @@ function LadderHub() {
     }
     return "ok";
   }, [ladderid]);
+
+  useEffect(() => {
+    void ensureFullUserDirectory();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -609,6 +615,7 @@ function LadderHub() {
                     <td>
                       <BotAwareName
                         id={row.userid}
+                        name={ladderBoardPlayerName(row, allUsers)}
                         users={allUsers}
                         link
                       />
