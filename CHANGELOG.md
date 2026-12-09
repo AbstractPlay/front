@@ -13,6 +13,8 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
+- **Ladders / tournaments:** Invite player control on ladder hub and tournament detail (player picker modal); in-app `ladderInvitation` / `tournamentInvitation` notification copy and settings toggles.
+- **Tournaments:** Registration detail at `/tournament/{id}` (participants, join/withdraw, invite) and **Visit** link on the open-registration list tab.
 - **Challenges:** New challenge modal shows a dismissible banner with joinable open-challenge counts for the selected game and variants (`open_challenge_counts`); links to the game’s open-challenges list.
 - **Ladders (OGS rank mode):** Hub leaderboard challenges only when `canChallenge`; defense slot/streak UI; membership activity log; in-app notification prefs/messages for `ladderRankChange` and `ladderBoot`.
 

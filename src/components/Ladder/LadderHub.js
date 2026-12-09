@@ -34,6 +34,7 @@ import { fetchDashboard } from "../../lib/globalMeBootstrap";
 import { formatLadderPoints } from "../../lib/formatLadderPoints";
 import { formatLadderMemberCount } from "../../lib/ladderMemberCount";
 import { RulesIntroExpandable } from "../shared/RulesIntroExpandable";
+import CompetitionInviteButton from "../CompetitionInviteButton";
 
 function LadderSection({ title, children }) {
   return (
@@ -489,14 +490,23 @@ function LadderHub() {
                 })}
               </p>
             ) : null}
-            <button
-              type="button"
-              className="button is-small apButtonNeutral"
-              disabled={busy}
-              onClick={handleLeave}
-            >
-              {t("Ladder.leave")}
-            </button>
+            <div className="buttons">
+              <button
+                type="button"
+                className="button is-small apButtonNeutral"
+                disabled={busy}
+                onClick={handleLeave}
+              >
+                {t("Ladder.leave")}
+              </button>
+              <CompetitionInviteButton
+                inviteQuery="invite_to_ladder"
+                invitePars={{ ladderId: ladderid }}
+                metaGame={ladder.metaGame}
+                variants={ladder.variants ?? []}
+                disabled={busy}
+              />
+            </div>
           </LadderSection>
         ) : null}
 
