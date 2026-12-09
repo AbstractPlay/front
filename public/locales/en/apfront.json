@@ -1197,6 +1197,8 @@
     "activeOnly": "Active ladders only",
     "noneListed": "No ladders match your filters.",
     "noneOnDashboard": "You are not in any ladders.",
+    "dashboardSectionActive": "Active",
+    "dashboardSectionInactive": "Forming or suspended",
     "createTitle": "Create a ladder",
     "createHelp": "Start a continuous delta ladder for a two-player game and variant set. One ladder exists per series.",
     "createButton": "Create ladder",

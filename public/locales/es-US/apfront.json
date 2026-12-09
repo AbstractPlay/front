@@ -1197,6 +1197,8 @@
     "activeOnly": "Solo clasificaciones activas",
     "noneListed": "Ninguna escalera coincide con tus filtros.",
     "noneOnDashboard": "No estás en ninguna escalera.",
+    "dashboardSectionActive": "Activas",
+    "dashboardSectionInactive": "En formación o suspendidas",
     "createTitle": "Crear una escalera",
     "createHelp": "Comienza una escalera delta continua para un juego de dos jugadores y un conjunto de variantes. Existe una sola escalera por serie.",
     "createButton": "Crear escalera",

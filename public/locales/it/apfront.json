@@ -1197,6 +1197,8 @@
     "activeOnly": "Solo ladder attive",
     "noneListed": "Nessuna scala corrisponde ai filtri.",
     "noneOnDashboard": "Non partecipi a nessuna scala.",
+    "dashboardSectionActive": "Attive",
+    "dashboardSectionInactive": "In formazione o sospese",
     "createTitle": "Crea una scala",
     "createHelp": "Avvia una scala delta continua per un gioco a due giocatori e un set di varianti. Esiste una sola scala per serie.",
     "createButton": "Crea scala",
