@@ -412,6 +412,59 @@ export function NotificationMessage({ body }) {
         </>
       );
     }
+    case "ladderRankChange": {
+      const ladderLabel = body.displayName ?? metaGame;
+      const improved = (body.rankAfter ?? 0) < (body.rankBefore ?? 0);
+      return (
+        <>
+          <Trans
+            i18nKey={
+              improved
+                ? "me.notifications.message.ladderRankUp"
+                : "me.notifications.message.ladderRankDown"
+            }
+            values={{
+              metaGame: ladderLabel,
+              rankBefore: body.rankBefore,
+              rankAfter: body.rankAfter,
+            }}
+            components={{
+              ladderLink: (
+                <Link to={ladderDetailPathActive(body.ladderId)} />
+              ),
+              gameLink: body.gameId ? (
+                <Link to={notificationGameLink(body, 1)} />
+              ) : (
+                <span />
+              ),
+            }}
+          />
+          {variantsSuffix(body.metaGame, body.variants)}
+        </>
+      );
+    }
+    case "ladderBoot":
+      return (
+        <>
+          <Trans
+            i18nKey="me.notifications.message.ladderBoot"
+            values={{
+              metaGame: body.displayName ?? metaGame,
+              reasonSuffix: body.reason
+                ? i18n.t("me.notifications.message.ladderBootReasonSuffix", {
+                    reason: body.reason,
+                  })
+                : "",
+            }}
+            components={{
+              ladderLink: (
+                <Link to={ladderDetailPathActive(body.ladderId)} />
+              ),
+            }}
+          />
+          {variantsSuffix(body.metaGame, body.variants)}
+        </>
+      );
     case "ladderJoin":
       return (
         <Trans

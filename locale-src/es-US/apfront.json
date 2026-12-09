@@ -2091,6 +2091,10 @@
     "src": "Game started",
     "out": "Partida iniciada"
   },
+  "InAppNotifyLabel-ladderBoot": {
+    "src": "Removed from ladder",
+    "out": "Eliminado de la escalera"
+  },
   "InAppNotifyLabel-ladderChat": {
     "src": "Ladder chat",
     "out": "Chat de la escalera"
@@ -2114,6 +2118,14 @@
   "InAppNotifyLabel-ladderPointsLoss": {
     "src": "Ladder points lost",
     "out": "Puntos de escalera perdidos"
+  },
+  "InAppNotifyLabel-ladderRankDown": {
+    "src": "Ladder rank dropped",
+    "out": "Bajó tu rango en la escalera"
+  },
+  "InAppNotifyLabel-ladderRankUp": {
+    "src": "Ladder rank improved",
+    "out": "Mejoró tu rango en la escalera"
   },
   "InAppNotifyLabel-ratingChange": {
     "src": "Rating changes",
@@ -2199,9 +2211,49 @@
     "src": "Loser #{{before}} → #{{after}}",
     "out": "Perdedor #{{before}} → #{{after}}"
   },
+  "Ladder.activity.membershipBootReason": {
+    "src": "{{reason}}",
+    "out": "{{reason}}"
+  },
+  "Ladder.activity.membershipEvent": {
+    "src": "Event",
+    "out": "Evento"
+  },
+  "Ladder.activity.membershipKind.activated": {
+    "src": "Ladder activated",
+    "out": "Escalera activada"
+  },
+  "Ladder.activity.membershipKind.boot": {
+    "src": "Booted from ladder",
+    "out": "Expulsado de la escalera"
+  },
+  "Ladder.activity.membershipKind.join": {
+    "src": "Joined ladder",
+    "out": "Se unió a la escalera"
+  },
+  "Ladder.activity.membershipKind.leave": {
+    "src": "Left ladder",
+    "out": "Salió de la escalera"
+  },
+  "Ladder.activity.membershipRankLine": {
+    "src": "#{{before}} → #{{after}}",
+    "out": "#{{before}} → #{{after}}"
+  },
+  "Ladder.activity.membershipTitle": {
+    "src": "Membership",
+    "out": "Membresía"
+  },
+  "Ladder.activity.membershipWhen": {
+    "src": "When",
+    "out": "Cuándo"
+  },
   "Ladder.activity.noActiveGames": {
     "src": "No active ladder games on this board.",
     "out": "No hay partidas de escalera activas en este tablero."
+  },
+  "Ladder.activity.noMembershipEvents": {
+    "src": "No join, leave, or boot events in the last {{days}} days.",
+    "out": "No hay eventos de unión, salida o expulsión en los últimos {{days}} días."
   },
   "Ladder.activity.noOutcomes": {
     "src": "No outcomes in the last {{days}} days.",
@@ -2214,6 +2266,10 @@
   "Ladder.activity.pointDelta": {
     "src": "+{{gain}} / −{{loss}}",
     "out": "+{{gain}} / −{{loss}}"
+  },
+  "Ladder.activity.rankChanges": {
+    "src": "Rank changes",
+    "out": "Cambios de rango"
   },
   "Ladder.activity.rankShift": {
     "src": "Winner #{{before}} → #{{after}}",
@@ -2251,6 +2307,54 @@
     "src": "Challenge",
     "out": "Desafiar"
   },
+  "Ladder.challengeAutoStartHelp": {
+    "src": "Use Challenge on the leaderboard to start a rated ladder game immediately. There is no accept step and no match pool.",
+    "out": "Usa Desafiar en la tabla de posiciones para iniciar una partida evaluada de escalera inmediatamente. No hay paso de aceptación ni grupo de emparejamiento."
+  },
+  "Ladder.challengeBlock.alone_on_ladder": {
+    "src": "Cannot challenge yourself",
+    "out": "No puedes desafiarte a ti mismo"
+  },
+  "Ladder.challengeBlock.ladder_not_active": {
+    "src": "Ladder matchmaking is closed",
+    "out": "El emparejamiento de la escalera está cerrado"
+  },
+  "Ladder.challengeBlock.no_defense_slot": {
+    "src": "Defender has no open defense slot",
+    "out": "El defensor no tiene espacios de defensa disponibles"
+  },
+  "Ladder.challengeBlock.not_active_member": {
+    "src": "You are not an active ladder member",
+    "out": "No eres un miembro activo de la escalera"
+  },
+  "Ladder.challengeBlock.not_ranked_yet": {
+    "src": "Ranks apply when the ladder is active",
+    "out": "Los rangos se aplican cuando la escalera está activa"
+  },
+  "Ladder.challengeBlock.on_vacation": {
+    "src": "You are on vacation",
+    "out": "Estás de vacaciones"
+  },
+  "Ladder.challengeBlock.open_ladder_game_between_players": {
+    "src": "You already have an open ladder game with this opponent",
+    "out": "Ya tienes una partida de escalera abierta con este oponente"
+  },
+  "Ladder.challengeBlock.opponent_not_active_member": {
+    "src": "Opponent is not an active ladder member",
+    "out": "El oponente no es un miembro activo de la escalera"
+  },
+  "Ladder.challengeBlock.opponent_on_vacation": {
+    "src": "Opponent is on vacation",
+    "out": "El oponente está de vacaciones"
+  },
+  "Ladder.challengeBlock.out_of_reach": {
+    "src": "Outside your five-rung challenge reach",
+    "out": "Fuera de tu alcance de desafío de cinco peldaños"
+  },
+  "Ladder.challengeBlock.rematch_cooldown": {
+    "src": "Rematch cooldown with this opponent",
+    "out": "Tiempo de espera de revancha con este oponente"
+  },
   "Ladder.challengeNearest": {
     "src": "Challenge nearest player anyway ({{name}}, {{points}} pts)",
     "out": "Desafiar al jugador más cercano de todos modos ({{name}}, {{points}} pts.)"
@@ -2283,6 +2387,26 @@
     "src": "Pool",
     "out": "Grupo"
   },
+  "Ladder.defenseSlots": {
+    "src": "Incoming defense slots: {{immediate}} pursuer game · {{general}}/{{generalMax}} other below ({{totalMax}} total)",
+    "out": "Espacios de defensa entrantes: {{immediate}} partida de perseguidor · {{general}}/{{generalMax}} otras abajo ({{totalMax}} en total)"
+  },
+  "Ladder.defenseSlotsShort": {
+    "src": "{{immediate}} pursuer · {{general}}/{{generalMax}} below",
+    "out": "{{immediate}} perseguidor · {{general}}/{{generalMax}} abajo"
+  },
+  "Ladder.defenseStreakShort": {
+    "src": "Streak",
+    "out": "Racha"
+  },
+  "Ladder.defenseStreak_one": {
+    "src": "{{count}} successful defense",
+    "out": "{{count}} defensa exitosa"
+  },
+  "Ladder.defenseStreak_other": {
+    "src": "{{count}} successful defenses",
+    "out": "{{count}} defensas exitosas"
+  },
   "Ladder.downloadRecords": {
     "src": "Download all game records for this ladder",
     "out": "Descargar todos los registros de partidas de esta escalera"
@@ -2294,6 +2418,10 @@
   "Ladder.findMatch": {
     "src": "Find match (pool)",
     "out": "Buscar partida (grupo)"
+  },
+  "Ladder.formingBannerOgs": {
+    "src": "This ladder is still forming. The leaderboard preview orders members by starting rating until four players join and ranks are assigned.",
+    "out": "Esta escalera aún se está formando. La vista previa de la tabla de posiciones ordena a los miembros por rating inicial hasta que se unan cuatro jugadores y se asignen los rangos."
   },
   "Ladder.incomingChallenge": {
     "src": "Challenge from {{name}}",
@@ -2314,6 +2442,10 @@
   "Ladder.introFull": {
     "src": "Join or create a ladder for a game and variant series. You start near your Glicko rating low. Wins and losses adjust ladder points (upsets earn more). After 45 days without an active ladder game, inactive members lose 0.4% of their points each day. While on site vacation, decay pauses and you cannot issue or accept new ladder matches. You cannot start another rated ladder game against the same opponent until three days after your last rated ladder game together. You may have up to seven active ladder games per ladder.",
     "out": "Únete a un escalafón o crea uno para una serie de juego y variante. Comienzas cerca del límite inferior de tu calificación Glicko. Las victorias y derrotas ajustan los puntos del escalafón (las sorpresas otorgan más). Después de 45 días sin una partida activa en el escalafón, los miembros inactivos pierden un 0.4 % de sus puntos cada día. Mientras estés de vacaciones en el sitio, la reducción se pausa y no puedes proponer ni aceptar nuevos enfrentamientos de escalafón. No puedes iniciar otra partida clasificada de escalafón contra el mismo oponente hasta que hayan pasado tres días desde su última partida clasificada juntos. Puedes tener hasta siete partidas activas por escalafón."
+  },
+  "Ladder.introOgs": {
+    "src": "Correspondence ladders ordered by rank (#1 at the top). Challenge players up to five rungs above you on the leaderboard; each challenge starts a rated game immediately with no accept step or match pool. When a lower-ranked player wins, they leapfrog toward the top; defending successfully builds a defense streak. Defenders can face up to three simultaneous incoming games from below (one reserved for the player directly below). Hard 36h/120h clocks; all ladder games are rated. You cannot start another rated ladder game against the same opponent until three days after your last rated ladder game together. While on site vacation you cannot issue new ladder challenges. Inactivity decay does not apply to rank ladders.",
+    "out": "Escaleras por correspondencia ordenadas por rango (el n.º 1 en la cima). Desafía a jugadores hasta cinco peldaños por encima de ti en la tabla de posiciones; cada desafío inicia una partida evaluada inmediatamente, sin paso de aceptación ni grupo de emparejamiento. Cuando un jugador de menor rango gana, da un salto hacia arriba; defender con éxito aumenta una racha de defensa. Los defensores pueden enfrentar hasta tres partidas entrantes simultáneas desde abajo (una reservada para el jugador directamente inferior). Relojes estrictos de 36 h/120 h; todas las partidas de la escalera son evaluadas. No puedes iniciar otra partida evaluada de escalera contra el mismo oponente hasta tres días después de su última partida evaluada juntos. Mientras estés de vacaciones en el sitio, no puedes enviar nuevos desafíos de escalera. La pérdida por inactividad no se aplica a las escaleras de rango."
   },
   "Ladder.introSummary": {
     "src": "Continuous correspondence ladders: ladder points move on each rated game result. Match opponents within ±20% ladder points, or use the pool. Hard 36h/120h clocks; all ladder games are rated.",
@@ -2338,6 +2470,10 @@
   "Ladder.leftPreview": {
     "src": "You left this ladder with {{points}} ladder points.",
     "out": "Saliste de esta escalera con {{points}} puntos de escalera."
+  },
+  "Ladder.leftPreviewOgs": {
+    "src": "You left this ladder at rank #{{rank}}.",
+    "out": "Saliste de esta escalera en el rango #{{rank}}."
   },
   "Ladder.listLink": {
     "src": "Ladders",
@@ -2430,6 +2566,18 @@
   "Ladder.rankPoints": {
     "src": "Rank {{rank}} · {{points}} ladder points",
     "out": "Posición {{rank}} · {{points}} puntos de escalera"
+  },
+  "Ladder.rankReachBand": {
+    "src": "Challenge reach: defender ranks #{{low}}–#{{high}} (up to five rungs above you)",
+    "out": "Alcance de desafío: rangos del defensor #{{low}}–#{{high}} (hasta cinco peldaños por encima de ti)"
+  },
+  "Ladder.rankReachTop": {
+    "src": "You hold rank #1 — you cannot challenge upward; players below you can challenge you when slots are open.",
+    "out": "Ocupas el puesto #1 — no puedes desafiar hacia arriba; los jugadores por debajo de ti pueden desafiarte cuando haya espacios disponibles."
+  },
+  "Ladder.rankStanding": {
+    "src": "Rank #{{rank}}",
+    "out": "Rango #{{rank}}"
   },
   "Ladder.reachBand": {
     "src": "Challenge reach: {{low}}–{{high}} ladder points",
@@ -7115,6 +7263,14 @@
     "src": "{{opponentName}} started a game of <gameLink>{{metaGame}}</gameLink> with you",
     "out": "{{opponentName}} inició una partida de {{metaGame}} contigo"
   },
+  "me.notifications.message.ladderBoot": {
+    "src": "You were removed from <ladderLink>{{metaGame}}</ladderLink>{{reasonSuffix}}",
+    "out": "Fuiste eliminado de <ladderLink>{{metaGame}}</ladderLink>{{reasonSuffix}}"
+  },
+  "me.notifications.message.ladderBootReasonSuffix": {
+    "src": " ({{reason}})",
+    "out": " ({{reason}})"
+  },
   "me.notifications.message.ladderChat": {
     "src": "{{commenterName}} posted in <ladderLink>{{metaGame}}</ladderLink> ladder chat",
     "out": "{{commenterName}} publicó en el chat de la escalera de <ladderLink>{{metaGame}}</ladderLink>"
@@ -7138,6 +7294,14 @@
   "me.notifications.message.ladderPointsLoss": {
     "src": "You lost {{pointsLost}} ladder points on <ladderLink>{{metaGame}}</ladderLink> (now {{pointsAfter}}) after a <gameLink>rated game</gameLink>",
     "out": "Perdiste {{pointsLost}} puntos de escalera en <ladderLink>{{metaGame}}</ladderLink> (ahora {{pointsAfter}}) después de una <gameLink>partida clasificatoria</gameLink>"
+  },
+  "me.notifications.message.ladderRankDown": {
+    "src": "You moved down to rank #{{rankAfter}} on <ladderLink>{{metaGame}}</ladderLink> (was #{{rankBefore}}) after a <gameLink>rated game</gameLink>",
+    "out": "Bajaste al rango #{{rankAfter}} en <ladderLink>{{metaGame}}</ladderLink> (antes #{{rankBefore}}) después de una <gameLink>partida evaluada</gameLink>"
+  },
+  "me.notifications.message.ladderRankUp": {
+    "src": "You moved up to rank #{{rankAfter}} on <ladderLink>{{metaGame}}</ladderLink> (was #{{rankBefore}}) after a <gameLink>rated game</gameLink>",
+    "out": "Subiste al rango #{{rankAfter}} en <ladderLink>{{metaGame}}</ladderLink> (antes #{{rankBefore}}) después de una <gameLink>partida evaluada</gameLink>"
   },
   "me.notifications.message.ratingChange": {
     "src": "Your rating for <gameLink>{{metaGame}}</gameLink>{{variantsInline}} changed {{delta}} points from {{oldRatingDisplay}} to {{newRatingDisplay}}.",
