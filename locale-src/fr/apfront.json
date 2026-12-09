@@ -2103,6 +2103,10 @@
     "src": "Ladder inactivity decay",
     "out": "Perte de points d'échelle pour inactivité"
   },
+  "InAppNotifyLabel-ladderInvitation": {
+    "src": "Ladder invitations",
+    "out": "Invitations de classement"
+  },
   "InAppNotifyLabel-ladderJoin": {
     "src": "Joined a ladder",
     "out": "Échelle rejointe"
@@ -2138,6 +2142,10 @@
   "InAppNotifyLabel-tournamentEnd": {
     "src": "Tournament ended",
     "out": "Tournoi terminé"
+  },
+  "InAppNotifyLabel-tournamentInvitation": {
+    "src": "Tournament invitations",
+    "out": "Invitations de tournoi"
   },
   "InAppNotifyLabel-tournamentStart": {
     "src": "Tournament started",
@@ -3475,6 +3483,10 @@
     "src": "New tournaments",
     "out": "Nouveaux tournois"
   },
+  "Tournament.NoParticipantsYet": {
+    "src": "No one has registered yet.",
+    "out": "Personne ne s'est encore inscrit."
+  },
   "Tournament.NoneCompleted": {
     "src": "No tournaments have been completed yet.",
     "out": "Aucun tournoi n'a encore été terminé."
@@ -3502,6 +3514,10 @@
   "Tournament.Open": {
     "src": "Tournaments open for registration",
     "out": "Tournois ouverts aux inscriptions"
+  },
+  "Tournament.OpenRegistration": {
+    "src": "Open for registration",
+    "out": "Inscriptions ouvertes"
   },
   "Tournament.Participants": {
     "src": "Participants",
@@ -4474,6 +4490,18 @@
   "common.loading": {
     "src": "Loading…",
     "out": "Chargement…"
+  },
+  "competitionInvite.invitePlayer": {
+    "src": "Invite player",
+    "out": "Inviter un joueur"
+  },
+  "competitionInvite.retryAfter": {
+    "src": "You can try again after {{when}}.",
+    "out": "Vous pouvez réessayer après {{when}}."
+  },
+  "competitionInvite.sent": {
+    "src": "Invitation sent.",
+    "out": "Invitation envoyée."
   },
   "customize.addColour": {
     "src": "Add Colour",
@@ -7287,6 +7315,10 @@
     "src": "Your ladder points on <ladderLink>{{metaGame}}</ladderLink> decreased by {{pointsLost}} (now {{pointsAfter}}) due to inactivity",
     "out": "Vos points d'échelle sur <ladderLink>{{metaGame}}</ladderLink> ont diminué de {{pointsLost}} (désormais {{pointsAfter}}) en raison de votre inactivité"
   },
+  "me.notifications.message.ladderInvitation": {
+    "src": "{{inviterName}} invited you to join <ladderLink>{{displayName}}</ladderLink>.",
+    "out": "{{inviterName}} vous a invité à rejoindre <ladderLink>{{displayName}}</ladderLink>."
+  },
   "me.notifications.message.ladderJoin": {
     "src": "You joined <ladderLink>{{displayName}}</ladderLink>",
     "out": "Vous avez rejoint <ladderLink>{{displayName}}</ladderLink>"
@@ -7326,6 +7358,10 @@
   "me.notifications.message.tournamentEnd_withWinner": {
     "src": "Tournament {{number}} of <tournamentLink>{{metaGame}}</tournamentLink> has ended. {{winnerName}} won.",
     "out": "Le tournoi {{number}} de <tournamentLink>{{metaGame}}</tournamentLink> est terminé. {{winnerName}} a gagné."
+  },
+  "me.notifications.message.tournamentInvitation": {
+    "src": "{{inviterName}} invited you to register for tournament {{number}} of <tournamentLink>{{metaGame}}</tournamentLink>.",
+    "out": "{{inviterName}} vous a invité à vous inscrire au tournoi {{number}} de <tournamentLink>{{metaGame}}</tournamentLink>."
   },
   "me.notifications.message.tournamentStart": {
     "src": "Tournament {{number}} of <tournamentLink>{{metaGame}}</tournamentLink> has started.",

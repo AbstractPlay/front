@@ -94,6 +94,9 @@ export async function parseAuthResponse(res) {
           error: message,
           code: body?.code,
           existingId: body?.existingId,
+          inviteLimitCode: body?.inviteLimitCode,
+          nextInviteAt: body?.nextInviteAt,
+          retryAfterSec: body?.retryAfterSec,
         };
       }
       try {

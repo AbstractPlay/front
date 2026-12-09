@@ -227,6 +227,35 @@ export function NotificationMessage({ body }) {
           }}
         />
       );
+    case "ladderInvitation":
+      return (
+        <Trans
+          i18nKey="me.notifications.message.ladderInvitation"
+          values={{
+            inviterName: body.inviterName,
+            displayName: body.displayName ?? body.metaGame,
+          }}
+          components={{
+            ladderLink: <Link to={ladderDetailPathActive(body.ladderId)} />,
+          }}
+        />
+      );
+    case "tournamentInvitation":
+      return (
+        <Trans
+          i18nKey="me.notifications.message.tournamentInvitation"
+          values={{
+            inviterName: body.inviterName,
+            metaGame: getGameDisplayName(body.metaGame),
+            number: body.number,
+          }}
+          components={{
+            tournamentLink: (
+              <Link to={tournamentDetailPathActive(body.tournamentId)} />
+            ),
+          }}
+        />
+      );
     case "eventEnd": {
       const winnerNames = body.winnerNames ?? [];
       const winnerList = winnerNames.join(", ");

@@ -15,6 +15,8 @@ export const IN_APP_NOTIFICATION_KEYS = [
   "gameEnd",
   "ratingChange",
   "eventInvitation",
+  "ladderInvitation",
+  "tournamentInvitation",
   "eventEnd",
   "completedGameChat",
   "tournamentChat",
