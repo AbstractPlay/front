@@ -3,7 +3,36 @@ import assert from "node:assert/strict";
 import {
   dashboardTournamentsToCurrentRows,
   tournamentDivisionsCompletion,
+  tournamentParticipantIds,
 } from "./tournamentListData.js";
+
+describe("tournamentParticipantIds", () => {
+  it("passes through string ids from get_tournaments-style lists", () => {
+    assert.deepEqual(tournamentParticipantIds(["u1", "u2"]), ["u1", "u2"]);
+  });
+
+  it("reads playerid from archived tournament player items", () => {
+    assert.deepEqual(
+      tournamentParticipantIds([
+        { sk: "tid#1#u1", playerid: "u1" },
+        { sk: "tid#1#u2", playerid: "u2" },
+      ]),
+      ["u1", "u2"]
+    );
+  });
+
+  it("parses user id from sk when playerid is missing", () => {
+    assert.deepEqual(
+      tournamentParticipantIds([{ sk: "my-tournament#1#alice-id" }]),
+      ["alice-id"]
+    );
+  });
+
+  it("returns empty array for missing or invalid input", () => {
+    assert.deepEqual(tournamentParticipantIds(undefined), []);
+    assert.deepEqual(tournamentParticipantIds(null), []);
+  });
+});
 
 describe("tournamentDivisionsCompletion", () => {
   it("sums numCompleted and numGames across divisions", () => {
