@@ -261,7 +261,7 @@ function Ladders() {
         {!isEmbedded ? (
           <h1 className="title has-text-centered">{pageTitle}</h1>
         ) : null}
-        <RulesIntroExpandable textKey="Ladder.intro" />
+        <RulesIntroExpandable textKey="Ladder.introOgs" />
         <div className="ladders-page-toolbar">
           <div className="ladders-page-toolbar-filters">
             {filterMeta === null ? (
