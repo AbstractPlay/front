@@ -1197,6 +1197,8 @@
     "activeOnly": "Nur aktive Ranglisten",
     "noneListed": "Keine Ranglisten entsprechen deinen Filtern.",
     "noneOnDashboard": "Du bist in keinen Ranglisten.",
+    "dashboardSectionActive": "Aktiv",
+    "dashboardSectionInactive": "In Gründung oder pausiert",
     "createTitle": "Rangliste erstellen",
     "createHelp": "Starte eine fortlaufende Delta-Rangliste für ein Zweipersonenspiel und Variantenset. Es gibt eine Rangliste pro Serie.",
     "createButton": "Rangliste erstellen",

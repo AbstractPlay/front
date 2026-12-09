@@ -36,3 +36,20 @@ export function dashboardLaddersToRows(memberships, { onVacation = false } = {})
     };
   });
 }
+
+/** Split dashboard ladder rows: active ladders first, forming/suspended second. */
+export function partitionDashboardLadderRows(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) {
+    return { active: [], inactive: [] };
+  }
+  const active = [];
+  const inactive = [];
+  for (const row of rows) {
+    if (row.ladderStatus === "active") {
+      active.push(row);
+    } else {
+      inactive.push(row);
+    }
+  }
+  return { active, inactive };
+}

@@ -2387,6 +2387,14 @@
     "src": "Pool",
     "out": "Grupo"
   },
+  "Ladder.dashboardSectionActive": {
+    "src": "Active",
+    "out": "Activas"
+  },
+  "Ladder.dashboardSectionInactive": {
+    "src": "Forming or suspended",
+    "out": "En formación o suspendidas"
+  },
   "Ladder.defenseSlots": {
     "src": "Incoming defense slots: {{immediate}} pursuer game · {{general}}/{{generalMax}} other below ({{totalMax}} total)",
     "out": "Espacios de defensa entrantes: {{immediate}} partida de perseguidor · {{general}}/{{generalMax}} otras abajo ({{totalMax}} en total)"

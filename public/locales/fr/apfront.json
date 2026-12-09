@@ -1197,6 +1197,8 @@
     "activeOnly": "Échelles actives uniquement",
     "noneListed": "Aucune échelle ne correspond à vos filtres.",
     "noneOnDashboard": "Vous n'êtes dans aucune échelle.",
+    "dashboardSectionActive": "Actives",
+    "dashboardSectionInactive": "En formation ou suspendues",
     "createTitle": "Créer une échelle",
     "createHelp": "Lancez une échelle delta continue pour un ensemble de jeu à deux joueurs et de variantes. Une seule échelle existe par série.",
     "createButton": "Créer l'échelle",

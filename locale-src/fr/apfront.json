@@ -2387,6 +2387,14 @@
     "src": "Pool",
     "out": "Bassin"
   },
+  "Ladder.dashboardSectionActive": {
+    "src": "Active",
+    "out": "Actives"
+  },
+  "Ladder.dashboardSectionInactive": {
+    "src": "Forming or suspended",
+    "out": "En formation ou suspendues"
+  },
   "Ladder.defenseSlots": {
     "src": "Incoming defense slots: {{immediate}} pursuer game · {{general}}/{{generalMax}} other below ({{totalMax}} total)",
     "out": "Emplacements de défense entrants : {{immediate}} partie de poursuivant · {{general}}/{{generalMax}} autres en dessous ({{totalMax}} au total)"
