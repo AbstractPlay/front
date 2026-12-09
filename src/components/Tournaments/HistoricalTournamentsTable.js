@@ -19,6 +19,7 @@ import PageLoading from "../shared/PageLoading";
 import { useSyncTablePageSize } from "../../hooks/useTanstackTableEffects";
 import { tournamentDetailPathArchived } from "../../lib/tournamentRoutes";
 import TournamentFormatBadge from "./TournamentFormatBadge";
+import { tournamentParticipantIds } from "../../lib/tournamentListData";
 
 async function fetchOldTournamentsForGame(metaGame) {
   const url = new URL(API_ENDPOINT_OPEN);
@@ -88,20 +89,23 @@ function HistoricalTournamentsTable({
 
   const oldTournamentsData = useMemo(() => {
     return (tournaments ?? [])
-      .map((tournament) => ({
-        tournamentid: tournament.id,
-        metaGameName: getGameDisplayName(tournament.metaGame, "Unknown"),
-        metaGame: tournament.metaGame,
-        variantUids: [...(tournament.variants ?? [])],
-        variants: formatVariantsJoined(tournament.metaGame, tournament.variants),
-        number: tournament.number,
-        matchLegs: tournament.matchLegs,
-        dateStarted: tournament.dateStarted,
-        dateEnded: tournament.dateEnded,
-        winner: tournament.divisions[1].winner,
-        numPlayers: tournament.players?.length ?? 0,
-        players: tournament.players ?? [],
-      }))
+      .map((tournament) => {
+        const players = tournamentParticipantIds(tournament.players);
+        return {
+          tournamentid: tournament.id,
+          metaGameName: getGameDisplayName(tournament.metaGame, "Unknown"),
+          metaGame: tournament.metaGame,
+          variantUids: [...(tournament.variants ?? [])],
+          variants: formatVariantsJoined(tournament.metaGame, tournament.variants),
+          number: tournament.number,
+          matchLegs: tournament.matchLegs,
+          dateStarted: tournament.dateStarted,
+          dateEnded: tournament.dateEnded,
+          winner: tournament.divisions[1].winner,
+          players,
+          numPlayers: players.length,
+        };
+      })
       .filter(
         (rec) =>
           !globalMe || !starredOnly || globalMe.stars.includes(rec.metaGame)
