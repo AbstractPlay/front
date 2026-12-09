@@ -31,6 +31,12 @@ import {
   tournamentChatPlayers,
 } from "../../lib/tournamentChat";
 import { parseTournamentDetailResponse } from "../../lib/tournamentDetailData";
+import CompetitionInviteButton from "../CompetitionInviteButton";
+import { formatUserDisplayName } from "../Bots/botUtils";
+import {
+  formatTournamentStartDate,
+  isOpenForRegistration,
+} from "../../lib/tournamentRegistration";
 
 async function reportError(error) {
   try {
@@ -196,6 +202,90 @@ function Tournament(props) {
     () => canCommentTournamentChat(globalMe, tournamentPlayerRows),
     [globalMe, tournamentPlayerRows]
   );
+  const isTournamentParticipant = useMemo(
+    () =>
+      Boolean(
+        globalMe?.id &&
+          tournamentPlayerRows.some((p) => p.playerid === globalMe.id)
+      ),
+    [globalMe?.id, tournamentPlayerRows]
+  );
+  const registrationOpen = useMemo(
+    () => isOpenForRegistration(tournament),
+    [tournament]
+  );
+  const registrationStartLabel = useMemo(
+    () =>
+      tournament ? formatTournamentStartDate(tournament, t) : "",
+    [tournament, t]
+  );
+  const registrationParticipantNames = useMemo(() => {
+    return tournamentPlayerRows
+      .map((p) => {
+        const uid = p.playerid;
+        if (!uid) {
+          return null;
+        }
+        const rec = allUsers?.find((u) => u.id === uid);
+        let display =
+          rec !== undefined
+            ? formatUserDisplayName(rec, allUsers)
+            : p.playername || "Unknown";
+        if (p.once) {
+          display += "*";
+        }
+        return { uid, display, raw: rec?.name ?? display };
+      })
+      .filter(Boolean)
+      .sort((a, b) =>
+        a.raw.localeCompare(b.raw, undefined, { sensitivity: "base" })
+      );
+  }, [tournamentPlayerRows, allUsers]);
+
+  const refreshAfterRegistrationChange = useCallback(async () => {
+    const status = await fetchTournamentData();
+    fetchStatusSetter(status);
+  }, [fetchTournamentData]);
+
+  const handleJoinTournament = useCallback(
+    async (once = false) => {
+      try {
+        const res = await callAuthApi("join_tournament", {
+          tournamentid,
+          once,
+        });
+        if (!res) {
+          return;
+        }
+        if (res.status !== 200) {
+          const result = await res.json();
+          console.log("Error: ", result);
+        } else {
+          await refreshAfterRegistrationChange();
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    [tournamentid, refreshAfterRegistrationChange]
+  );
+
+  const handleWithdrawTournament = useCallback(async () => {
+    try {
+      const res = await callAuthApi("withdraw_tournament", { tournamentid });
+      if (!res) {
+        return;
+      }
+      if (res.status !== 200) {
+        const result = await res.json();
+        console.log("Error: ", result);
+      } else {
+        await refreshAfterRegistrationChange();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }, [tournamentid, refreshAfterRegistrationChange]);
 
   const submitTournamentComment = async (comment) => {
     if (!comment || /^\s*$/.test(comment)) {
@@ -363,18 +453,88 @@ function Tournament(props) {
           <TournamentFormatBadge tournament={tournament} />
         </div>
         <div className="control has-text-centered">
-          <a
-            href={RECORDS_DOWNLOAD_URLS.event(tournamentid)}
-            rel={RECORDS_DOWNLOAD_LINK_REL}
-          >
-            <button className="button apButton is-small">
-              Download all game records for this tournament
-            </button>
-          </a>
+          {!registrationOpen ? (
+            <a
+              href={RECORDS_DOWNLOAD_URLS.event(tournamentid)}
+              rel={RECORDS_DOWNLOAD_LINK_REL}
+            >
+              <button className="button apButton is-small">
+                Download all game records for this tournament
+              </button>
+            </a>
+          ) : null}
+          {isTournamentParticipant ? (
+            <p className="mt-3">
+              <CompetitionInviteButton
+                inviteQuery="invite_to_tournament"
+                invitePars={{ id: tournamentid }}
+                metaGame={tournament.metaGame}
+                variants={tournament.variants ?? []}
+              />
+            </p>
+          ) : null}
         </div>
         <div className="columns is-multiline is-centered">
           <div className="column is-12 is-8-desktop content">
-            {divisions.length === 0 ? (
+            {registrationOpen ? (
+              <div className="card mb-5">
+                <header className="card-header">
+                  <p className="card-header-title">
+                    {t("Tournament.OpenRegistration")}
+                  </p>
+                </header>
+                <div className="card-content">
+                  <p>
+                    <strong>{t("Tournament.Number")}:</strong>{" "}
+                    {tournament.number ?? "—"}
+                  </p>
+                  <p>
+                    <strong>{t("Tournament.Starts")}:</strong>{" "}
+                    {registrationStartLabel}
+                  </p>
+                  <p>
+                    <strong>{t("Tournament.Participants")}:</strong>{" "}
+                    {registrationParticipantNames.length}
+                  </p>
+                  {registrationParticipantNames.length > 0 ? (
+                    <p className="mt-2">{registrationParticipantNames.map((p) => p.display).join(", ")}</p>
+                  ) : (
+                    <p className="mt-2 has-text-grey">{t("Tournament.NoParticipantsYet")}</p>
+                  )}
+                  {globalMe ? (
+                    <p className="has-text-centered mt-4">
+                      {isTournamentParticipant ? (
+                        <button
+                          type="button"
+                          className="button apButton"
+                          onClick={() => handleWithdrawTournament()}
+                        >
+                          {t("Tournament.Withdraw")}
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            className="button apButton"
+                            onClick={() => handleJoinTournament(true)}
+                          >
+                            {t("Tournament.JoinOnce")}
+                          </button>{" "}
+                          <button
+                            type="button"
+                            className="button apButton"
+                            onClick={() => handleJoinTournament(false)}
+                          >
+                            {t("Tournament.Join")}
+                          </button>
+                        </>
+                      )}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+            {!registrationOpen && divisions.length === 0 ? (
               <p className="has-text-centered">{t("Tournament.notStarted")}</p>
             ) : null}
             {divisions.map((d, i) => (

@@ -46,6 +46,7 @@ import {
 import PageLoading from "../shared/PageLoading";
 import { RulesIntroExpandable } from "../shared/RulesIntroExpandable";
 import HistoricalTournamentsTable from "./HistoricalTournamentsTable";
+import { computeTournamentStartDateMs } from "../../lib/tournamentRegistration";
 import { TableNavSearch } from "../shared/DataTable";
 import { trimmedGlobalIncludesStringFilterFn } from "../../lib/tableGlobalFilter";
 import {
@@ -332,17 +333,9 @@ function Tournaments(props) {
   );
 
   const openTournamentsData = useMemo(() => {
-    const oneWeek = 1000 * 60 * 60 * 24 * 7;
-    const twoWeeks = oneWeek * 2;
     return (tournaments ?? [])
       .filter((t) => !t.started)
       .map((t) => {
-        let date1 = -1;
-        if (t.waiting !== true) {
-          date1 = t.dateCreated + twoWeeks;
-          const date2 = t.datePreviousEnded + oneWeek;
-          if (date2 && date2 > date1) date1 = date2;
-        }
         const ret = {
           tournamentid: t.id,
           realMeta: t.metaGame,
@@ -351,7 +344,7 @@ function Tournaments(props) {
           variants: formatVariantsJoined(t.metaGame, t.variants),
           number: t.number,
           matchLegs: t.matchLegs,
-          startDate: date1,
+          startDate: computeTournamentStartDateMs(t),
           players: t.players,
           once: t.once,
           playerNames: t.players
@@ -472,38 +465,55 @@ function Tournaments(props) {
       }),
       openTournamentsColumnHelper.display({
         id: "actions",
-        cell: (props) =>
-          !globalMe ? null : props.row.original.players.includes(
-              globalMe.id
-            ) ? (
-            <button
-              className="button is-small apButton"
-              onClick={() =>
-                handleWithdrawTournament(props.row.original.tournamentid)
-              }
+        cell: (props) => (
+          <>
+            <Link
+              to={tournamentDetailPathActive(props.row.original.tournamentid)}
             >
-              {t("Tournament.Withdraw")}
-            </button>
-          ) : (
-            <>
-              <button
-                className="button is-small apButton"
-                onClick={() =>
-                  handleJoinTournament(props.row.original.tournamentid, true)
-                }
-              >
-                {t("Tournament.JoinOnce")}
-              </button>
-              <button
-                className="button is-small apButton"
-                onClick={() =>
-                  handleJoinTournament(props.row.original.tournamentid, false)
-                }
-              >
-                {t("Tournament.Join")}
-              </button>
-            </>
-          ),
+              {t("Tournament.Visit")}
+            </Link>
+            {globalMe ? (
+              <>
+                <br />
+                {props.row.original.players.includes(globalMe.id) ? (
+                  <button
+                    className="button is-small apButton mt-1"
+                    onClick={() =>
+                      handleWithdrawTournament(props.row.original.tournamentid)
+                    }
+                  >
+                    {t("Tournament.Withdraw")}
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      className="button is-small apButton mt-1"
+                      onClick={() =>
+                        handleJoinTournament(
+                          props.row.original.tournamentid,
+                          true
+                        )
+                      }
+                    >
+                      {t("Tournament.JoinOnce")}
+                    </button>{" "}
+                    <button
+                      className="button is-small apButton mt-1"
+                      onClick={() =>
+                        handleJoinTournament(
+                          props.row.original.tournamentid,
+                          false
+                        )
+                      }
+                    >
+                      {t("Tournament.Join")}
+                    </button>
+                  </>
+                )}
+              </>
+            ) : null}
+          </>
+        ),
       }),
     ],
     [
@@ -524,9 +534,6 @@ function Tournaments(props) {
     state: {
       sorting: openTournamentSorting,
       globalFilter: openTournamentsGlobalFilter,
-      columnVisibility: {
-        actions: globalMe !== null,
-      },
     },
     autoResetPageIndex: false,
     onSortingChange: openTournamentSortingSetter,
