@@ -60,6 +60,8 @@ function LadderHub() {
   const [poolQueued, poolQueuedSetter] = useState(false);
   const [actionError, actionErrorSetter] = useState("");
   const [busy, busySetter] = useState(false);
+  const [pendingChallengeOpponentIds, pendingChallengeOpponentIdsSetter] =
+    useState(() => new Set());
   const [activityPayload, activityPayloadSetter] = useState(null);
   const [activityStatus, activityStatusSetter] = useState("idle");
 
@@ -71,6 +73,18 @@ function LadderHub() {
       return "not_found";
     }
     payloadSetter(data);
+    pendingChallengeOpponentIdsSetter((prev) => {
+      if (prev.size === 0) {
+        return prev;
+      }
+      const next = new Set(prev);
+      for (const row of data.board ?? []) {
+        if (row.canChallenge !== true) {
+          next.delete(row.userid);
+        }
+      }
+      return next.size === prev.size ? prev : next;
+    });
     if (data.matchmaking?.viewerInPool === true) {
       poolQueuedSetter(true);
     } else if (data.matchmaking?.viewerInPool === false) {
@@ -96,6 +110,10 @@ function LadderHub() {
       cancelled = true;
     };
   }, [reload]);
+
+  useEffect(() => {
+    pendingChallengeOpponentIdsSetter(new Set());
+  }, [ladderid]);
 
   useEffect(() => {
     if (!ladderid) {
@@ -243,19 +261,36 @@ function LadderHub() {
 
   const handleChallenge = (opponentId, nearestAnyway = false) =>
     runAction(async () => {
-      const res = await callAuthApi("new_ladder_challenge", {
-        ladderId: ladderid,
-        opponentId,
-        ...(nearestAnyway ? { nearestAnyway: true } : {}),
+      pendingChallengeOpponentIdsSetter((prev) => {
+        const next = new Set(prev);
+        next.add(opponentId);
+        return next;
       });
-      const parsed = await parseAuthResponse(res);
-      if (!parsed.ok) {
-        actionErrorSetter(parsed.error ?? t("Ladder.actionFailed"));
-        return;
-      }
-      poolQueuedSetter(false);
-      if (parsed.data?.gameId && ladder?.metaGame) {
-        navigate(`/move/${ladder.metaGame}/0/${parsed.data.gameId}`);
+      let challengeFailed = false;
+      try {
+        const res = await callAuthApi("new_ladder_challenge", {
+          ladderId: ladderid,
+          opponentId,
+          ...(nearestAnyway ? { nearestAnyway: true } : {}),
+        });
+        const parsed = await parseAuthResponse(res);
+        if (!parsed.ok) {
+          challengeFailed = true;
+          actionErrorSetter(parsed.error ?? t("Ladder.actionFailed"));
+          return;
+        }
+        poolQueuedSetter(false);
+        if (parsed.data?.gameId && ladder?.metaGame) {
+          navigate(`/move/${ladder.metaGame}/0/${parsed.data.gameId}`);
+        }
+      } finally {
+        if (challengeFailed) {
+          pendingChallengeOpponentIdsSetter((prev) => {
+            const next = new Set(prev);
+            next.delete(opponentId);
+            return next;
+          });
+        }
       }
     });
 
@@ -603,7 +638,8 @@ function LadderHub() {
                     ? row.canChallenge === true
                     : row.withinReach === true;
                   const canIssueChallenge = ogsMode
-                    ? row.canChallenge === true
+                    ? row.canChallenge === true &&
+                      !pendingChallengeOpponentIds.has(row.userid)
                     : row.withinReach === true;
                   const blockTitle = ogsMode
                     ? challengeBlockLabel(row.challengeBlockReason)

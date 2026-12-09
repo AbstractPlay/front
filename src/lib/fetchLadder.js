@@ -85,6 +85,7 @@ export async function fetchPlayerLadderRows(userId) {
       displayName: item.displayName,
       rank: boardRow.rank,
       points: boardRow.points,
+      rankMode: detail?.matchmaking?.rankMode,
     });
   }
   return rows;

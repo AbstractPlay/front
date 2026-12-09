@@ -18,7 +18,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Changed
 
-- **Ladder hub:** intro copy matches platform tuning — inactivity decay after **45** days without an active ladder game at **0.4%** of points per day (English; translations follow Weblate).
+- **Ladders:** English list-page and shared intro copy (`Ladder.intro*`, create ladder help) describes OGS rank ladders; `/ladders/all` uses `introOgs`; player profile ladder module hides the points column when `rankMode=ogs`. Hub hides Challenge immediately after click; restores on API failure.
 - **Ladders (OGS rank mode):** When API returns `matchmaking.rankMode=ogs`, hide match pool and pending accept UX; auto-navigate to the game after challenge; dashboard table shows rank without pool/points columns; `introOgs` rules copy (dev API + rollover).
 - **Dashboard ladders:** Active memberships are listed in a separate section above forming or suspended ladders; the lower section includes a status column.
 
