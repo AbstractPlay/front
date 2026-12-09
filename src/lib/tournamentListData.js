@@ -1,6 +1,33 @@
 import { getGameDisplayName } from "./gameOptions";
 import { formatVariantsJoined } from "./expandVariants";
 
+/**
+ * User ids for list filters. `get_tournaments` merges TOURNAMENTPLAYER rows into
+ * string[] on the client; `get_old_tournaments` embeds archived player items on each tournament.
+ */
+export function tournamentParticipantIds(players) {
+  if (!Array.isArray(players)) {
+    return [];
+  }
+  return players
+    .map((entry) => {
+      if (typeof entry === "string") {
+        return entry;
+      }
+      if (entry && typeof entry === "object") {
+        if (entry.playerid) {
+          return entry.playerid;
+        }
+        if (typeof entry.sk === "string") {
+          const parts = entry.sk.split("#");
+          return parts.length >= 3 ? parts[2] : parts[parts.length - 1];
+        }
+      }
+      return undefined;
+    })
+    .filter((id) => id !== undefined && id !== "");
+}
+
 /** Sum completion counts across tournament divisions (matches Tournaments current tab). */
 export function tournamentDivisionsCompletion(divisions) {
   if (!divisions || typeof divisions !== "object") {
