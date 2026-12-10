@@ -9,7 +9,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 **Monthly batching (agents):** Use **one** `## [1.0.0-ci] - YYYY-MM-DD` header per calendar month. Before editing, search this file for `- YYYY-MM-` (today’s year-month); if a section exists, append bullets under `### Added` / `### Changed` / `### Fixed` there and set that header’s date to today — do **not** add a second `##` for the same month. A new ship day is not a new section.
 
-## [1.0.0-ci] - 2026-12-09
+## [1.0.0-ci] - 2026-12-10
 
 ### Added
 
@@ -23,6 +23,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Ladders:** English list-page and shared intro copy (`Ladder.intro*`, create ladder help) describes OGS rank ladders; `/ladders/all` uses `introOgs`; player profile ladder module hides the points column when `rankMode=ogs`. Hub hides Challenge immediately after click; restores on API failure.
 - **Ladders (OGS rank mode):** When API returns `matchmaking.rankMode=ogs`, hide match pool and pending accept UX; auto-navigate to the game after challenge; dashboard table shows rank without pool/points columns; `introOgs` rules copy (dev API + rollover).
 - **Dashboard ladders:** Active memberships are listed in a separate section above forming or suspended ladders; the lower section includes a status column.
+- **All games (Explore):** Actions column includes a **Ladders** link next to **Tournaments** for two-player titles (same as the legacy meta table).
 
 ### Fixed
 
