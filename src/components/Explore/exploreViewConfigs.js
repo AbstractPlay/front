@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { tournamentListPath } from "../../lib/tournamentSections";
+import { ladderListPath } from "../../lib/ladderRoutes";
+import { ladderPlaySupported } from "../../lib/ladderGame";
 import { matchesSummaryGameKey } from "../../lib/summaryGameKeys";
 
 function metaCount(counts, metaGame, key) {
@@ -118,6 +120,14 @@ export const viewConfigs = {
             <Link to={tournamentListPath("open", props.row.original.id)}>
               {t("TournamentsLink")}
             </Link>
+            {ladderPlaySupported(props.row.original.id) ? (
+              <>
+                {" · "}
+                <Link to={ladderListPath(props.row.original.id)}>
+                  {t("Ladder.listLink")}
+                </Link>
+              </>
+            ) : null}
           </>
         ),
       }),
