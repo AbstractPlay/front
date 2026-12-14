@@ -9,7 +9,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 **Monthly batching (agents):** Use **one** `## [1.0.0-ci] - YYYY-MM-DD` header per calendar month. Before editing, search this file for `- YYYY-MM-` (today’s year-month); if a section exists, append bullets under `### Added` / `### Changed` / `### Fixed` there and set that header’s date to today — do **not** add a second `##` for the same month. A new ship day is not a new section.
 
-## [1.0.0-ci] - 2026-12-10
+## [1.0.0-ci] - 2026-12-14
 
 ### Added
 
@@ -20,6 +20,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Changed
 
+- **Ladders:** Rank-only UI — removed match pool, pending accept flow, and points columns; dashboard and hub always show integer rank; outcome log shows rank shifts only.
 - **Ladders:** English list-page and shared intro copy (`Ladder.intro*`, create ladder help) describes OGS rank ladders; `/ladders/all` uses `introOgs`; player profile ladder module hides the points column when `rankMode=ogs`. Hub hides Challenge immediately after click; restores on API failure.
 - **Ladders (OGS rank mode):** When API returns `matchmaking.rankMode=ogs`, hide match pool and pending accept UX; auto-navigate to the game after challenge; dashboard table shows rank without pool/points columns; `introOgs` rules copy (dev API + rollover).
 - **Dashboard ladders:** Active memberships are listed in a separate section above forming or suspended ladders; the lower section includes a status column.
@@ -31,6 +32,10 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Ladders (OGS rank mode):** Rank #1 hub no longer shows a nonsensical “#1–#0” challenge band; dedicated copy explains you defend from below.
 - **Live play move list:** mid-line exploration branch rows use the ply actor column instead of live `toMove`, fixing blank cells after an explored move (e.g. Akimbo 34. g4); variation substitution always includes the focused line.
 - **Lab playground:** deep variation focus replays missing branch snapshots and reconciles focus after spine takeback so board and move list stay in sync (e.g. TwixT long `exPath` imports).
+
+### Removed
+
+- **`ladderPool.js`** and **`ladderRankMode.js`** (dual legacy/OGS branches).
 
 ## [1.0.0-ci] - 2026-11-30
 
