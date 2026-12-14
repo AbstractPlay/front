@@ -1,5 +1,5 @@
 import { vi, describe, it, expect } from "vitest";
-import { GameFactory } from "@abstractplay/gameslib";
+import { GameFactory, gameinfo } from "@abstractplay/gameslib";
 import { GameNode } from "../../components/Lab/GameTree";
 import { processNewMove } from "./gameStuff";
 
@@ -49,7 +49,7 @@ function coordsForCell(engine, cell) {
   return { row, col };
 }
 
-describe("residuel lab first-move variation", () => {
+describe.skipIf(!gameinfo.has("residuel"))("residuel lab first-move variation", () => {
   it("commits a sibling opening after a partial selection on another hex", () => {
     const rootState = GameFactory("residuel").serialize();
     const root = new GameNode(null, "", rootState, 0);
