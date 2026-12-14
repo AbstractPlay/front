@@ -407,12 +407,19 @@ export function shouldReplayAlongMainLine(
   move
 ) {
   const nextMain = exploration[focus.moveNumber + 1];
-  return (
-    focus.exPath.length === 0 &&
-    focus.moveNumber < exploration.length - 1 &&
-    nextMain &&
-    gameEngine.sameMove(move, nextMain.move)
-  );
+  if (
+    focus.exPath.length !== 0 ||
+    focus.moveNumber >= exploration.length - 1 ||
+    !nextMain
+  ) {
+    return false;
+  }
+  try {
+    return gameEngine.sameMove(move, nextMain.move);
+  } catch {
+    // e.g. Residuel: engine is already after a different opening footprint
+    return false;
+  }
 }
 
 export function shouldExtendMainLine(exploration, focus) {

@@ -97,6 +97,23 @@ describe("shouldReplayAlongMainLine", () => {
       )
     ).toBe(true);
   });
+
+  it("returns false when sameMove throws (different-opening compare)", () => {
+    const exploration = makeSpine(["a1", "b2"]);
+    const engine = {
+      sameMove: () => {
+        throw new Error("incomparable");
+      },
+    };
+    expect(
+      shouldReplayAlongMainLine(
+        exploration,
+        { moveNumber: 0, exPath: [] },
+        engine,
+        "alt"
+      )
+    ).toBe(false);
+  });
 });
 
 describe("serializeSessionExploration", () => {
