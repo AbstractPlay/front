@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
 import {
   createColumnHelper,
   flexRender,
@@ -14,12 +14,9 @@ import {
   dashboardLaddersToRows,
   partitionDashboardLadderRows,
 } from "../../lib/ladderListData";
-import { joinLadderPool, leaveLadderPool } from "../../lib/ladderPool";
 import { ladderDetailPathActive } from "../../lib/ladderRoutes";
 import { variantSelectionSortingFn } from "../../lib/variantTableSort";
 import { fetchDashboard } from "../../lib/globalMeBootstrap";
-import { formatLadderPoints } from "../../lib/formatLadderPoints";
-import { isOgsLadderMembership } from "../../lib/ladderRankMode";
 import { useSyncTablePageSize } from "../../hooks/useTanstackTableEffects";
 import { usePersistedTableSorting } from "../../hooks/usePersistedTableSorting";
 
@@ -161,9 +158,8 @@ function LadderDashboardTable({
   );
 }
 
-function YourLaddersTable({ memberships, onVacation = false }) {
+function YourLaddersTable({ memberships }) {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const [sorting, setSorting] = usePersistedTableSorting(
     "dashboard-tables-ladders-sort",
     [{ id: "metaGame", desc: false }]
@@ -176,13 +172,9 @@ function YourLaddersTable({ memberships, onVacation = false }) {
     "dashboard-tables-ladders-inactive-show",
     10
   );
-  const [busyLadderId, busyLadderIdSetter] = useState(null);
-  const [poolOverrides, poolOverridesSetter] = useState({});
-  const [actionError, actionErrorSetter] = useState("");
-
   const data = useMemo(
-    () => dashboardLaddersToRows(memberships, { onVacation }),
-    [memberships, onVacation]
+    () => dashboardLaddersToRows(memberships),
+    [memberships]
   );
 
   const { active: activeRows, inactive: inactiveRows } = useMemo(
@@ -192,75 +184,13 @@ function YourLaddersTable({ memberships, onVacation = false }) {
 
   const showSectionHeadings = activeRows.length > 0 && inactiveRows.length > 0;
 
-  const showLegacyLadderColumns = useMemo(
-    () => data.some((row) => !isOgsLadderMembership(row)),
-    [data]
-  );
-
-  const viewerInPoolFor = useCallback(
-    (row) => {
-      const override = poolOverrides[row.ladderId];
-      if (override !== undefined) {
-        return override;
-      }
-      return row.viewerInPool;
-    },
-    [poolOverrides]
-  );
-
-  const refreshDashboard = useCallback(async () => {
-    poolOverridesSetter({});
-    await fetchDashboard();
-  }, []);
-
   useEffect(() => {
     const onRefresh = () => {
-      refreshDashboard();
+      void fetchDashboard();
     };
     window.addEventListener("refresh-ladder", onRefresh);
     return () => window.removeEventListener("refresh-ladder", onRefresh);
-  }, [refreshDashboard]);
-
-  const runPoolAction = useCallback(
-    async (ladderId, metaGame, fn) => {
-      actionErrorSetter("");
-      busyLadderIdSetter(ladderId);
-      try {
-        const parsed = await fn();
-        if (!parsed.ok) {
-          actionErrorSetter(parsed.error ?? t("Ladder.actionFailed"));
-          return;
-        }
-        if (parsed.data?.queued) {
-          poolOverridesSetter((prev) => ({ ...prev, [ladderId]: true }));
-        } else if (parsed.data?.gameId && metaGame) {
-          poolOverridesSetter((prev) => ({ ...prev, [ladderId]: false }));
-          navigate(`/move/${metaGame}/0/${parsed.data.gameId}`);
-        } else {
-          poolOverridesSetter((prev) => ({ ...prev, [ladderId]: false }));
-        }
-        await fetchDashboard();
-        poolOverridesSetter({});
-      } finally {
-        busyLadderIdSetter(null);
-      }
-    },
-    [navigate, t]
-  );
-
-  const handleJoinPool = useCallback(
-    (row) => {
-      runPoolAction(row.ladderId, row.realMeta, () => joinLadderPool(row.ladderId));
-    },
-    [runPoolAction]
-  );
-
-  const handleLeavePool = useCallback(
-    (row) => {
-      runPoolAction(row.ladderId, row.realMeta, () => leaveLadderPool(row.ladderId));
-    },
-    [runPoolAction]
-  );
+  }, []);
 
   const ladderVariantSortingFn = useMemo(
     () =>
@@ -303,80 +233,14 @@ function YourLaddersTable({ memberships, onVacation = false }) {
         }),
         columnHelper.accessor("rank", {
           header: t("Ladder.rank"),
-        })
-      );
-      if (showLegacyLadderColumns) {
-        cols.push(
-          columnHelper.accessor("points", {
-            header: t("Ladder.points"),
-            cell: (props) =>
-              isOgsLadderMembership(props.row.original)
-                ? "—"
-                : formatLadderPoints(props.getValue()),
-          })
-        );
-      }
-      cols.push(
+        }),
         columnHelper.accessor("activeLadderGameCount", {
           header: t("Ladder.activeGames"),
         })
       );
-      if (showLegacyLadderColumns) {
-        cols.push(
-          columnHelper.display({
-            id: "pool",
-            header: t("Ladder.dashboardPool"),
-            cell: (props) => {
-              const row = props.row.original;
-              if (isOgsLadderMembership(row)) {
-                return <span className="help">—</span>;
-              }
-              const busy = busyLadderId === row.ladderId;
-              const inPool = viewerInPoolFor(row);
-              if (inPool) {
-                return (
-                  <div className="ladder-dashboard-pool-cell">
-                    <span className="help">{t("Ladder.poolWaiting")}</span>
-                    <button
-                      type="button"
-                      className="button is-small apButtonNeutral"
-                      disabled={busy}
-                      onClick={() => handleLeavePool(row)}
-                    >
-                      {t("Ladder.leavePool")}
-                    </button>
-                  </div>
-                );
-              }
-              if (row.poolJoinEligible) {
-                return (
-                  <button
-                    type="button"
-                    className="button is-small apButton"
-                    disabled={busy}
-                    onClick={() => handleJoinPool(row)}
-                  >
-                    {t("Ladder.dashboardJoinPool")}
-                  </button>
-                );
-              }
-              return <span className="help">—</span>;
-            },
-          })
-        );
-      }
       return cols;
     },
-    [
-      columnHelper,
-      t,
-      ladderVariantSortingFn,
-      showLegacyLadderColumns,
-      busyLadderId,
-      viewerInPoolFor,
-      handleJoinPool,
-      handleLeavePool,
-    ]
+    [columnHelper, t, ladderVariantSortingFn]
   );
 
   const activeColumns = useMemo(
@@ -394,7 +258,6 @@ function YourLaddersTable({ memberships, onVacation = false }) {
 
   return (
     <>
-      {actionError ? <p className="apTextAlert">{actionError}</p> : null}
       {activeRows.length > 0 ? (
         <div>
           {showSectionHeadings ? (
