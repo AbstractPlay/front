@@ -10,19 +10,23 @@ export function useChallengeResponse({ onError, onSuccess } = {}) {
           challenge,
           resp
         );
-        const query =
-          challenge.ladderId !== undefined && challenge.ladderId !== ""
-            ? "respond_ladder_challenge"
-            : "challenge_response";
+        if (challenge.ladderId !== undefined && challenge.ladderId !== "") {
+          if (onError) {
+            onError({
+              message:
+                "Ladder challenges start automatically; use the ladder hub to challenge opponents.",
+            });
+          }
+          return;
+        }
+        const query = "challenge_response";
         const pars = {
           id,
           metaGame,
           response: resp,
           comment: comment,
+          standing,
         };
-        if (query === "challenge_response") {
-          pars.standing = standing;
-        }
         const res = await callAuthApi(query, pars);
         if (!res) {
           return;

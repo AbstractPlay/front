@@ -9,7 +9,6 @@ import {
 } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
 import LocalizedTimeAgo from "../LocalizedTimeAgo";
-import { formatLadderPoints } from "../../lib/formatLadderPoints";
 
 const columnHelper = createColumnHelper();
 
@@ -35,7 +34,7 @@ function formatPlayers(outcome, drawLabel) {
   return `${winner} def. ${loser}`;
 }
 
-function LadderOutcomeLog({ outcomes, metaGame, windowDays, ogsMode = false }) {
+function LadderOutcomeLog({ outcomes, metaGame, windowDays }) {
   const { t } = useTranslation();
 
   const data = useMemo(() => outcomes ?? [], [outcomes]);
@@ -70,33 +69,9 @@ function LadderOutcomeLog({ outcomes, metaGame, windowDays, ogsMode = false }) {
           );
         },
       }),
-    ];
-    if (!ogsMode) {
-      cols.push(
-        columnHelper.display({
-          id: "points",
-          header: t("Ladder.points"),
-          cell: ({ row }) => {
-            const o = row.original;
-            if (!o.snapshotComplete || o.outcome !== "win") {
-              return "—";
-            }
-            const gain = o.winnerGain ?? 0;
-            const loss = o.loserLoss ?? 0;
-            return t("Ladder.activity.pointDelta", {
-              gain: formatLadderPoints(gain),
-              loss: formatLadderPoints(loss),
-            });
-          },
-        }),
-      );
-    }
-    cols.push(
       columnHelper.display({
         id: "ranks",
-        header: ogsMode
-          ? t("Ladder.activity.rankChanges")
-          : t("Ladder.activity.winnerRank"),
+        header: t("Ladder.activity.rankChanges"),
         cell: ({ row }) => {
           const o = row.original;
           if (!o.snapshotComplete || o.outcome !== "win") {
@@ -132,35 +107,36 @@ function LadderOutcomeLog({ outcomes, metaGame, windowDays, ogsMode = false }) {
           );
         },
       }),
-    );
+    ];
     return cols;
-  }, [t, metaGame, ogsMode]);
+  }, [t, metaGame]);
 
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
-    initialState: { sorting: [{ id: "settledAt", desc: true }] },
   });
 
   if (!data.length) {
     return (
       <p className="help">
-        {t("Ladder.activity.noOutcomes", { days: windowDays ?? 30 })}
+        {t("Ladder.activity.emptyOutcomes", { days: windowDays ?? 30 })}
       </p>
     );
   }
 
   return (
-    <div className="table-container ladder-hub-table-wrap">
+    <div className="table-container">
       <table className="table apTable is-fullwidth">
         <thead>
-          {table.getHeaderGroups().map((hg) => (
-            <tr key={hg.id}>
-              {hg.headers.map((header) => (
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
                 <th key={header.id}>
-                  {flexRender(header.column.columnDef.header, header.getContext())}
+                  {header.isPlaceholder
+                    ? null
+                    : flexRender(header.column.columnDef.header, header.getContext())}
                 </th>
               ))}
             </tr>
@@ -168,7 +144,7 @@ function LadderOutcomeLog({ outcomes, metaGame, windowDays, ogsMode = false }) {
         </thead>
         <tbody>
           {table.getRowModel().rows.map((row) => (
-            <tr key={row.original.gameId ?? row.id}>
+            <tr key={row.id}>
               {row.getVisibleCells().map((cell) => (
                 <td key={cell.id}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
