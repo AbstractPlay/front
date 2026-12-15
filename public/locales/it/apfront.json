@@ -810,7 +810,6 @@
   "stats_module_topPlayers": "Migliori giocatori",
   "stats_module_siteStats": "Statistiche del sito",
   "stats_module_tourneyStats": "Statistiche tornei",
-  "stats_module_ladderStats": "Statistiche della classifica",
   "Status": "Stato",
   "Submit": "Invia",
   "SubmitMove": "Invia la tua mossa: {{move}}",
@@ -1241,8 +1240,9 @@
     "defenseSlots": "Slot di difesa in entrata: {{immediate}} partita con inseguitore diretto · {{general}}/{{generalMax}} altre da sotto ({{totalMax}} totali)",
     "defenseSlotsShort": "{{immediate}} inseguitore · {{general}}/{{generalMax}} da sotto",
     "challengeAutoStartHelp": "Usa Sfida nella classifica per iniziare immediatamente una partita classificata della scala. Non c'è alcuna fase di accettazione e nessun pool di abbinamento.",
-    "formingBanner": "Questa classifica è ancora in fase di formazione. L'anteprima della classifica ordina i membri in base al punteggio iniziale finché non si uniscono quattro giocatori e vengono assegnati i ranghi.",
-    "leftPreviewRank": "Hai abbandonato questa classifica al grado #{{rank}}.",
+    "formingBannerOgs": "Questa scala si sta ancora formando. L'anteprima della classifica ordina i membri in base al rating iniziale finché non si iscrivono quattro giocatori e vengono assegnate le posizioni.",
+    "leftPreviewOgs": "Hai lasciato questa scala alla posizione #{{rank}}.",
+    "introOgs": "Scale per corrispondenza ordinate per posizione (#1 in cima). Sfida i giocatori fino a cinque gradini sopra di te in classifica; ogni sfida avvia immediatamente una partita classificata, senza fase di accettazione né pool di abbinamento. Quando un giocatore con una posizione inferiore vince, scavalca verso l'alto; difendersi con successo aumenta la serie di difese consecutive. I difensori possono affrontare fino a tre partite contemporanee in entrata dal basso (una riservata al giocatore immediatamente sottostante). Orologi rigidi da 36h/120h; tutte le partite della scala sono classificate. Non puoi iniziare un'altra partita classificata della scala contro lo stesso avversario prima che siano trascorsi tre giorni dall'ultima partita classificata giocata insieme nella scala. Durante la vacanza sul sito non puoi lanciare nuove sfide della scala. Il decadimento per inattività non si applica alle scale di posizione.",
     "challengeBlock": {
       "out_of_reach": "Fuori dal tuo raggio di sfida di cinque gradini",
       "no_defense_slot": "Il difensore non ha slot di difesa liberi",
@@ -1585,7 +1585,6 @@
       "games": "Partite",
       "players": "Giocatori",
       "tournaments": "Tornei",
-      "ladders": "Classifiche",
       "site": "Sito"
     },
     "table": {
@@ -1617,67 +1616,7 @@
       "gameStats": "Questa tabella mostra ogni combinazione di gioco e variante insieme al numero di partite registrate, la lunghezza media della partita (numero di mosse), la lunghezza mediana, la percentuale di vittorie del primo giocatore e la percentuale di patte (solo per partite a due giocatori con più di due mosse). **Le statistiche sulle vittorie del primo giocatore e sulle patte vanno interpretate con cautela!** Il campione è ridotto e distorto. Ci sono molti fattori di confondimento che potrebbero spiegare una percentuale estrema. Nota che la percentuale di vittorie del primo giocatore ignora completamente se sia stata invocata la regola della torta. Le patte vengono calcolate come mezza vittoria per il primo giocatore nel calcolo della sua percentuale di vittorie.",
       "pieStats": "Partite che supportano la regola della torta, mostrando la frequenza con cui è stata invocata.",
       "rivalryStats": "Coppie di giocatori con almeno cinquanta partite insieme, ordinate per partite giocate. Le coppie sono anonimizzate finché i giocatori non scelgono di mostrare il proprio nome.",
-      "tourneyStats": "Mostra ciascun giocatore che ha partecipato ai tornei automatizzati e le sue statistiche riassuntive, inclusi il numero di vittorie, il numero di piazzamenti nel primo 50% e il punteggio. Il tuo punteggio è la somma dei punti ricevuti in ciascun torneo. I punti vengono assegnati su una scala da 0 a 100 in base al piazzamento: il primo posto ottiene 100 punti e l'ultimo posto non ne ottiene nessuno.",
-      "ladderStats": "Classifiche e istantanee dei tabelloni solo per le classifiche **attive** (i tabelloni in formazione e sospesi sono esclusi). I dati vengono rigenerati ogni notte dall'esportazione del database e uniti nel riepilogo del sito alle 06:00 UTC."
-    },
-    "ladders": {
-      "subnavLabel": "Sezioni statistiche della classifica",
-      "scopeLabel": "Ambito della classifica",
-      "scopeSite": "Tutte le classifiche attive (intero sito)",
-      "scopeSiteHelp": "Le tabelle dell'intero sito aggregano o selezionano i valori migliori per tabellone come descritto in ciascuna sezione.",
-      "sections": {
-        "summary": "Riepilogo",
-        "boards": "Attività tabellone",
-        "dominance": "Dominanza",
-        "streaks": "Strisce di difesa",
-        "tenure": "Anzianità",
-        "upset": "Vittorie a sorpresa",
-        "leapfrog": "Scavalcamenti",
-        "volatility": "Volatilità del grado",
-        "activity": "Attività giocatori",
-        "multi": "Multi-classifica"
-      },
-      "summary": {
-        "activeLadders": "Classifiche attive: {{count}}.",
-        "uniqueParticipants": "Partecipanti attivi unici: {{count}}.",
-        "asOf": "Istantanea della classifica dall'esportazione: {{date}}."
-      },
-      "membershipTenureTitle": "Anzianità di iscrizione",
-      "rankTenureTitle": "Giorni al grado attuale",
-      "columns": {
-        "board": "Tabellone classifica",
-        "activeMembers": "Membri attivi",
-        "settledGames": "Partite concluse",
-        "settledGames90d": "Concluse (90 giorni)",
-        "settledGamesAllTime": "Partite concluse (complessive)",
-        "upsetRate": "Tasso di vittorie a sorpresa",
-        "leapfrogShare": "Partite con scavalcamento",
-        "dominanceRaw": "Dominanza (grezza)",
-        "dominanceNormalized": "Dominanza (normalizzata)",
-        "boardCount": "Tabelloni",
-        "currentStreak": "Striscia attuale",
-        "maxStreak": "Migliore di sempre",
-        "days": "Giorni",
-        "upsetWins": "Vittorie a sorpresa",
-        "upsetWinRate": "Percentuale vittorie a sorpresa",
-        "ranksGained": "Gradi guadagnati",
-        "leapfrogWins": "Vittorie per scavalcamento",
-        "volatility": "Volatilità",
-        "decisiveGames": "Partite decisive",
-        "activeLadderCount": "Tabelloni attivi"
-      },
-      "intros": {
-        "summary": "I conteggi includono solo i tabelloni delle classifiche **attivi** e le iscrizioni **attive**.",
-        "boards": "Volume per tabellone e tassi di vittorie a sorpresa/scavalcamento dalle partite classificate concluse nell'esportazione.",
-        "dominance": "La dominanza **grezza** assegna un punto per ogni giocatore posizionato sotto di te in un tabellone (classifiche più ampie assegnano più punti). I totali del sito **sommano** i punti grezzi tra i tabelloni. La dominanza **normalizzata** è la quota di ciascun tabellone al di sotto del grado uno (0–1 per tabellone, sommata tra i tabelloni) in modo che la posizione relativa sia comparabile quando le dimensioni dei tabelloni variano.",
-        "streaks": "**Difese** consecutive riuscite: quando il giocatore con il grado più alto (numero di grado migliore) vince, la sua striscia aumenta; quando un giocatore con un grado inferiore batte qualcuno sopra di lui, la striscia del perdente con grado più alto si azzera.",
-        "tenure": "L'**anzianità di iscrizione** indica i giorni trascorsi dall'ingresso nel tabellone. L'**anzianità di grado** indica da quanto tempo il giocatore detiene il suo grado attuale (dallo storico delle risoluzioni, o dalla data di iscrizione se invariato).",
-        "upset": "Le vittorie a sorpresa sono partite decisive in cui il vincitore ha iniziato **sotto** il perdente in grado (numero di grado più alto). La percentuale di vittorie a sorpresa è data dalle vittorie a sorpresa divise per le vittorie come vincitore con punteggio.",
-        "leapfrog": "Quando un giocatore di grado inferiore vince, il movimento di scavalcamento del grado può spostare più giocatori; i **gradi guadagnati** sommano i miglioramenti di grado positivi derivanti dalle partite concluse.",
-        "volatility": "Distanza totale di grado percorsa nelle partite decisive (somma di |variazione di grado|). I giocatori hanno bisogno di diverse partite decisive per qualificarsi.",
-        "activity": "Partite di classifica concluse per membro nell'ambito selezionato.",
-        "multi": "Giocatori con iscrizioni attive su più di un tabellone di classifica."
-      }
+      "tourneyStats": "Mostra ciascun giocatore che ha partecipato ai tornei automatizzati e le sue statistiche riassuntive, inclusi il numero di vittorie, il numero di piazzamenti nel primo 50% e il punteggio. Il tuo punteggio è la somma dei punti ricevuti in ciascun torneo. I punti vengono assegnati su una scala da 0 a 100 in base al piazzamento: il primo posto ottiene 100 punti e l'ultimo posto non ne ottiene nessuno."
     },
     "gameStats": {
       "pieRateIntro": "Partite che supportano la regola della torta, che mostrano quanto spesso è stata invocata."
