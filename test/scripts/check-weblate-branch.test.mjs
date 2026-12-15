@@ -6,6 +6,7 @@ import {
   isLikelyTruncatedWeblateExport,
   isLocalePath,
   parseMergeTreeConflicts,
+  weblateLocaleImportPaths,
 } from "../../scripts/check-weblate-branch.mjs";
 
 describe("check-weblate-branch", () => {
@@ -79,5 +80,19 @@ describe("check-weblate-branch", () => {
       isLocalePath("src/App.tsx", WEBLATE_BRANCH_CONFIG.localePathRe),
       false,
     );
+  });
+
+  it("weblateLocaleImportPaths only includes reviewed locale files", () => {
+    const review = {
+      files: [
+        "public/locales/ko/apfront.json",
+        "package.json",
+        "public/locales/en/apfront.json",
+      ],
+    };
+    assert.deepEqual(weblateLocaleImportPaths(WEBLATE_BRANCH_CONFIG, review), [
+      "public/locales/ko/apfront.json",
+      "public/locales/en/apfront.json",
+    ]);
   });
 });
