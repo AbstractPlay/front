@@ -12,6 +12,7 @@ import StatsModule from "./Stats/StatsModule";
 import SummaryGate from "./shared/SummaryGate";
 import { useStore } from "../stores";
 import { useEnsureSummaryTier } from "../hooks/useEnsureSummaryTier";
+import { useSiteSummary } from "../hooks/useSiteSummary";
 import {
   SUMMARY_URLS,
   RECORDS_DOWNLOAD_LINK_REL,
@@ -53,6 +54,7 @@ const formatDate = (date) => {
 function Stats() {
   const { tab: tabParam } = useParams();
   useEnsureSummaryTier("site");
+  const { isReady: summaryReady } = useSiteSummary();
   const location = useLocation();
   const tabFromPath =
     tabParam === undefined || tabParam === "" ? undefined : tabParam;
@@ -108,6 +110,19 @@ function Stats() {
     );
   }
 
+  if (
+    summaryReady &&
+    tabFromPath === "ladders" &&
+    summary?.ladderStats === undefined
+  ) {
+    return (
+      <Navigate
+        to={{ pathname: `/stats/${DEFAULT_STATS_TAB}`, hash: location.hash }}
+        replace
+      />
+    );
+  }
+
   if (tabFromPath === undefined) {
     const target = isValidStatsTab(storedTab) ? storedTab : DEFAULT_STATS_TAB;
     return (
@@ -140,6 +155,9 @@ function Stats() {
       globalMe === null &&
       !(summary?.rivalries?.length > 0)
     ) {
+      return false;
+    }
+    if (code === "ladderStats" && summary?.ladderStats === undefined) {
       return false;
     }
     return true;
@@ -188,7 +206,12 @@ function Stats() {
           <div className="column is-12 is-10-desktop">
             <div className="tabs is-small is-toggle is-toggle-rounded stats-page-tabs">
               <ul>
-                {STATS_TABS.map((tab) => (
+                {STATS_TABS.filter(
+                  (tab) =>
+                    tab.id !== "ladders" ||
+                    !summaryReady ||
+                    summary?.ladderStats !== undefined
+                ).map((tab) => (
                   <li
                     key={tab.id}
                     className={tabFromPath === tab.id ? "is-active" : ""}

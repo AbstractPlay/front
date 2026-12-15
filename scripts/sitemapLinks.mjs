@@ -23,6 +23,7 @@ export const SITEMAP_STATS_TAB_IDS = [
   "games",
   "players",
   "tournaments",
+  "ladders",
   "site",
 ];
 
@@ -42,6 +43,8 @@ export function buildSitemapLinks(metas) {
     { url: "/legal", changefreq: "yearly", priority: 0.8 },
     { url: "/news", changefreq: "weekly", priority: 0.9 },
     { url: "/challenges", changefreq: "weekly", priority: 0.5 },
+    { url: "/ladders/all", changefreq: "weekly", priority: 0.5 },
+    { url: "/arena", changefreq: "weekly", priority: 0.5 },
     { url: "/recent-games", changefreq: "weekly", priority: 0.3 },
     { url: "/events", changefreq: "weekly", priority: 0.5 },
     { url: "/players", changefreq: "weekly", priority: 0.3 },
