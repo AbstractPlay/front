@@ -8,6 +8,7 @@ import GameStats from "../components/Stats/GameStats";
 import PieStats from "../components/Stats/PieStats";
 import SiteStats from "../components/Stats/SiteStats";
 import Tournaments from "../components/Stats/Tournaments";
+import LadderStats from "../components/Stats/LadderStats";
 
 export const DEFAULT_STATS_TAB = "site";
 
@@ -31,6 +32,11 @@ export const STATS_TABS = [
     id: "tournaments",
     nameKey: "stats.tabs.tournaments",
     modules: ["tourneyStats"],
+  },
+  {
+    id: "ladders",
+    nameKey: "stats.tabs.ladders",
+    modules: ["ladderStats"],
   },
   {
     id: "site",
@@ -100,6 +106,12 @@ export const STATS_MODULES = {
     component: SiteStats,
     nameKey: "stats_module_siteStats",
     explanationKey: "stats.explanations.siteStats",
+    width: "full",
+  },
+  ladderStats: {
+    component: LadderStats,
+    nameKey: "stats_module_ladderStats",
+    explanationKey: "stats.explanations.ladderStats",
     width: "full",
   },
 };

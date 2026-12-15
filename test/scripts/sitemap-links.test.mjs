@@ -14,6 +14,8 @@ describe("sitemap links", () => {
     assert.ok(urls.includes("/"));
     assert.ok(urls.includes("/explore/all"));
     assert.ok(urls.includes("/challenges"));
+    assert.ok(urls.includes("/ladders/all"));
+    assert.ok(urls.includes("/arena"));
     assert.ok(urls.includes("/recent-games"));
     assert.ok(urls.includes("/events"));
     assert.ok(!urls.includes("/games"));
