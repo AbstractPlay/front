@@ -335,9 +335,9 @@ function LadderHub() {
             status: ladder.status,
           })}
         </p>
-        <RulesIntroExpandable textKey="Ladder.introOgs" />
+        <RulesIntroExpandable textKey="Ladder.intro" />
         {ladder.status === "forming" ? (
-          <p className="help has-text-centered">{t("Ladder.formingBannerOgs")}</p>
+          <p className="help has-text-centered">{t("Ladder.formingBanner")}</p>
         ) : null}
         <p className="help has-text-centered">{t("Ladder.clockCopy")}</p>
         <div className="control has-text-centered mb-4">
@@ -368,7 +368,7 @@ function LadderHub() {
 
         {isLeft ? (
           <p className="has-text-centered help">
-            {t("Ladder.leftPreviewOgs", { rank: viewer?.rank ?? "—" })}
+            {t("Ladder.leftPreviewRank", { rank: viewer?.rank ?? "—" })}
             &nbsp;
             <button
               type="button"
