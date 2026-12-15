@@ -17,6 +17,7 @@ import {
   WEBLATE_BRANCH_CONFIG,
   printReport,
   reviewWeblateBranch,
+  weblateLocaleImportPaths,
 } from "./check-weblate-branch.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -155,11 +156,27 @@ function stepPrepare() {
 }
 
 function stepImport() {
-  const { remote, weblateBranch, localeImportPath } = WEBLATE_BRANCH_CONFIG;
-  const ref = `${remote}/${weblateBranch}`;
-  line(`Importing ${localeImportPath}/ from ${ref}...`);
-  runGit(["checkout", ref, "--", localeImportPath], { inherit: true });
-  runGit(["status", "--short", localeImportPath], { inherit: true });
+  const config = WEBLATE_BRANCH_CONFIG;
+  const ref = config.remote + "/" + config.weblateBranch;
+  const review = reviewWeblateBranch(config, { fetch: false });
+  if (!review.ok) {
+    throw new Error(
+      `Weblate branch failed review; refusing import:\n${review.errors
+        .map((err) => `  - ${err}`)
+        .join("\n")}`,
+    );
+  }
+  const importPaths = weblateLocaleImportPaths(config, review);
+  if (importPaths.length === 0) {
+    line("No locale files to import (Weblate branch matches develop for managed locales).");
+    return;
+  }
+  line(`Importing ${importPaths.length} file(s) from ${ref}:`);
+  for (const file of importPaths) {
+    line(`  - ${file}`);
+  }
+  runGit(["checkout", ref, "--", ...importPaths], { inherit: true });
+  runGit(["status", "--short", ...importPaths], { inherit: true });
 }
 
 /**

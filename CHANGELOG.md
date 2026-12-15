@@ -15,6 +15,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **Statistics:** **Ladders** tab at `/stats/ladders` — dominance, defense streaks, tenure, upsets, leapfrog, volatility, activity, and multi-board leaderboards from nightly `ladderStats` (hidden when absent).
 - **About:** Build tags show installed `@abstractplay/gameslib` and `@abstractplay/renderer` versions alongside the front package version.
+- **i18n:** `merge-weblate-branch` imports only locale files reported by `check-weblate-branch` review, not the entire `public/locales/` tree (fixes accidental overwrite of develop-only English keys when Weblate changed a single language).
 - **SEO:** Production sitemap includes ladder list hub (`/ladders/all`) and live arena landing (`/arena`).
 - **Ladders / tournaments:** Invite player control on ladder hub and tournament detail (player picker modal); in-app `ladderInvitation` / `tournamentInvitation` notification copy and settings toggles.
 - **Tournaments:** Registration detail at `/tournament/{id}` (participants, join/withdraw, invite) and **Visit** link on the open-registration list tab.

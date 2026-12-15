@@ -810,6 +810,7 @@
   "stats_module_topPlayers": "Meilleurs joueurs",
   "stats_module_siteStats": "Statistiques du site",
   "stats_module_tourneyStats": "Statistiques des tournois",
+  "stats_module_ladderStats": "Statistiques d'échelle",
   "Status": "Statut",
   "Submit": "Envoyer",
   "SubmitMove": "Envoyer votre coup : {{move}}",
@@ -1240,9 +1241,8 @@
     "defenseSlots": "Emplacements de défense entrants : {{immediate}} partie de poursuivant · {{general}}/{{generalMax}} autres en dessous ({{totalMax}} au total)",
     "defenseSlotsShort": "{{immediate}} poursuivant · {{general}}/{{generalMax}} en dessous",
     "challengeAutoStartHelp": "Utilisez Défier dans le classement pour lancer immédiatement une partie classée d'échelle. Il n'y a pas d'étape d'acceptation ni de bassin d'appariement.",
-    "formingBannerOgs": "Cette échelle est encore en cours de formation. L'aperçu du classement ordonne les membres selon leur classement initial jusqu'à ce que quatre joueurs la rejoignent et que les rangs soient attribués.",
-    "leftPreviewOgs": "Vous avez quitté cette échelle au rang n°{{rank}}.",
-    "introOgs": "Échelles en correspondance classées par rang (n°1 au sommet). Défiez des joueurs jusqu'à cinq échelons au-dessus de vous dans le classement ; chaque défi lance immédiatement une partie classée sans étape d'acceptation ni bassin d'appariement. Lorsqu'un joueur moins bien classé gagne, il bondit vers le sommet ; défendre avec succès développe une série de défenses. Les défenseurs peuvent affronter jusqu'à trois parties simultanées venant du bas (une réservée au joueur immédiatement en dessous). Pendules strictes de 36 h / 120 h ; toutes les parties d'échelle sont classées. Vous ne pouvez pas relancer de partie d'échelle classée contre le même adversaire avant un délai de trois jours après votre dernière partie d'échelle ensemble. Lorsque vous êtes en vacances sur le site, vous ne pouvez pas lancer de nouveaux défis d'échelle. La perte de points pour inactivité ne s'applique pas aux échelles de rang.",
+    "formingBanner": "Cette échelle est encore en cours de formation. L'aperçu du classement trie les membres par classement initial jusqu'à ce que quatre joueurs la rejoignent et que les rangs soient attribués.",
+    "leftPreviewRank": "Vous avez quitté cette échelle au rang n°{{rank}}.",
     "challengeBlock": {
       "out_of_reach": "Hors de votre portée de défi de cinq échelons",
       "no_defense_slot": "Le défenseur n'a pas d'emplacement de défense libre",
@@ -1585,6 +1585,7 @@
       "games": "Parties",
       "players": "Joueurs",
       "tournaments": "Tournois",
+      "ladders": "Échelles",
       "site": "Site"
     },
     "table": {
@@ -1616,7 +1617,67 @@
       "gameStats": "Ce tableau présente chaque combinaison de jeu et de variante, ainsi que le nombre de parties enregistrées, la durée moyenne de la partie (nombre de coups), la durée médiane, le taux de victoires du premier joueur et le taux de parties nulles (parties à deux joueurs de plus de deux coups uniquement). **Les statistiques de victoires du premier joueur et de parties nulles doivent être interprétées avec précaution !** L'échantillon est réduit et biaisé. De nombreux facteurs de confusion pourraient expliquer un taux extrême. Notez que le taux de victoires du premier joueur ne tient aucun compte de l'application ou non de la règle du gâteau. Les parties nulles sont comptabilisées comme une demi-victoire pour le premier joueur lors du calcul de son taux de victoires.",
       "pieStats": "Jeux prenant en charge la règle du gâteau, indiquant la fréquence à laquelle elle a été invoquée.",
       "rivalryStats": "Paires de deux joueurs ayant au moins cinquante parties ensemble, classées par nombre de parties jouées. Les paires restent anonymes jusqu'à ce que les joueurs acceptent de révéler leur nom.",
-      "tourneyStats": "Affiche chaque joueur ayant participé aux tournois automatisés ainsi que leurs statistiques récapitulatives, notamment le nombre de victoires, le nombre de classements dans le top 50 % et le score. Votre score est la somme des points reçus dans chaque tournoi. Les points sont attribués sur 100 en fonction de votre classement : la première place obtient 100 points et la dernière place n'en obtient aucun."
+      "tourneyStats": "Affiche chaque joueur ayant participé aux tournois automatisés ainsi que leurs statistiques récapitulatives, notamment le nombre de victoires, le nombre de classements dans le top 50 % et le score. Votre score est la somme des points reçus dans chaque tournoi. Les points sont attribués sur 100 en fonction de votre classement : la première place obtient 100 points et la dernière place n'en obtient aucun.",
+      "ladderStats": "Classements et instantanés de tableau pour les échelles de rang **actives** uniquement (les tableaux en formation ou suspendus sont exclus). Les données sont reconstruites chaque nuit à partir de l'exportation de la base de données et fusionnées dans le résumé du site à 6h UTC."
+    },
+    "ladders": {
+      "subnavLabel": "Rubriques des statistiques d'échelle",
+      "scopeLabel": "Portée du classement",
+      "scopeSite": "Toutes les échelles actives (sur l'ensemble du site)",
+      "scopeSiteHelp": "Les tableaux globaux agrègent ou sélectionnent les meilleures valeurs par tableau comme décrit dans chaque section.",
+      "sections": {
+        "summary": "Résumé",
+        "boards": "Activité du tableau",
+        "dominance": "Dominance",
+        "streaks": "Séries de défense",
+        "tenure": "Ancienneté",
+        "upset": "Leaders des victoires surprises",
+        "leapfrog": "Sauts de rang",
+        "volatility": "Volatilité des rangs",
+        "activity": "Activité des joueurs",
+        "multi": "Multi-échelles"
+      },
+      "summary": {
+        "activeLadders": "Échelles actives : {{count}}.",
+        "uniqueParticipants": "Participants actifs uniques : {{count}}.",
+        "asOf": "Instantané d'échelle issu de l'exportation : {{date}}."
+      },
+      "membershipTenureTitle": "Ancienneté d'adhésion",
+      "rankTenureTitle": "Jours au rang actuel",
+      "columns": {
+        "board": "Tableau d'échelle",
+        "activeMembers": "Membres actifs",
+        "settledGames": "Parties terminées",
+        "settledGames90d": "Terminées (90 jours)",
+        "settledGamesAllTime": "Parties terminées (historique global)",
+        "upsetRate": "Taux de victoires surprises",
+        "leapfrogShare": "Parties avec saut de rang",
+        "dominanceRaw": "Dominance (brute)",
+        "dominanceNormalized": "Dominance (normalisée)",
+        "boardCount": "Tableaux",
+        "currentStreak": "Série actuelle",
+        "maxStreak": "Meilleure série",
+        "days": "Jours",
+        "upsetWins": "Victoires surprises",
+        "upsetWinRate": "Taux de victoires surprises",
+        "ranksGained": "Rangs gagnés",
+        "leapfrogWins": "Victoires avec saut de rang",
+        "volatility": "Volatilité",
+        "decisiveGames": "Parties décisives",
+        "activeLadderCount": "Tableaux actifs"
+      },
+      "intros": {
+        "summary": "Les décomptes incluent uniquement les tableaux d'échelle **actifs** et les adhésions **actives**.",
+        "boards": "Volume par tableau et taux de victoires surprises/sauts de rang issus des parties classées terminées dans l'exportation.",
+        "dominance": "La dominance **brute** attribue un point pour chaque joueur classé sous vous sur un tableau (les plus grandes échelles rapportent plus de points). Les totaux du site **additionnent** les points bruts de tous les tableaux. La dominance **normalisée** est la part de chaque tableau située sous le premier rang (de 0 à 1 par tableau, additionnée sur l'ensemble des tableaux) afin que le classement relatif soit comparable lorsque la taille des tableaux varie.",
+        "streaks": "**Défenses** réussies consécutives : lorsque le joueur mieux classé (meilleur numéro de rang) gagne, sa série augmente ; lorsqu'un joueur moins bien classé bat quelqu'un au-dessus de lui, la série du perdant mieux classé se réinitialise à zéro.",
+        "tenure": "L'**ancienneté d'adhésion** correspond au nombre de jours depuis l'arrivée sur le tableau. L'**ancienneté de rang** correspond à la durée pendant laquelle le joueur a conservé son rang actuel (d'après l'historique des parties terminées, ou la date d'arrivée lorsqu'il n'a pas changé).",
+        "upset": "Les victoires surprises sont des parties décisives où le gagnant a commencé **en dessous** du perdant dans le classement (numéro de rang supérieur). Le taux de victoires surprises est le nombre de victoires surprises divisé par le nombre de victoires en tant que gagnant classé.",
+        "leapfrog": "Lorsqu'un joueur moins bien classé gagne, le déplacement de rang par saut de rang peut faire bouger plusieurs joueurs ; **rangs gagnés** additionne les améliorations positives de rang issues des parties terminées.",
+        "volatility": "Distance totale de rang parcourue sur les parties décisives (somme des |changements de rang|). Les joueurs doivent disputer plusieurs parties décisives pour être qualifiés.",
+        "activity": "Parties d'échelle classées et terminées par membre sur la portée sélectionnée.",
+        "multi": "Joueurs ayant des adhésions actives sur plus d'un tableau d'échelle."
+      }
     },
     "gameStats": {
       "pieRateIntro": "Parties prenant en charge la règle du gâteau, montrant la fréquence à laquelle la règle a été invoquée."

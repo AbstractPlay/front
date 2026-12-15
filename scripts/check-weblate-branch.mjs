@@ -167,6 +167,21 @@ export function truncatedWeblateExportRemediation(repoLabel) {
  * @param {string} filePath
  * @param {RegExp} localePathRe
  */
+/**
+ * Locale JSON paths to import from the Weblate branch — same set as review
+ * "Changed files", not the whole `localeImportPath` tree.
+ * Importing the full tree would overwrite develop-only keys when Weblate did not touch
+ * those files (triple-dot diff omits them even though branch tips differ).
+ *
+ * @param {WeblateBranchConfig} config
+ * @param {{ files: string[] }} review
+ */
+export function weblateLocaleImportPaths(config, review) {
+  return review.files.filter((file) =>
+    isLocalePath(file.replace(/\\/g, "/"), config.localePathRe),
+  );
+}
+
 export function isLocalePath(filePath, localePathRe) {
   return localePathRe.test(filePath.replace(/\\/g, "/"));
 }
