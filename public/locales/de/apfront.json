@@ -810,7 +810,6 @@
   "stats_module_topPlayers": "Top-Spieler",
   "stats_module_siteStats": "Website-Statistiken",
   "stats_module_tourneyStats": "Turnierstatistiken",
-  "stats_module_ladderStats": "Ranglisten-Statistiken",
   "Status": "Status",
   "Submit": "Absenden",
   "SubmitMove": "Zug absenden: {{move}}",
@@ -1241,8 +1240,9 @@
     "defenseSlots": "Eingehende Verteidigungsplätze: {{immediate}} Verfolger-Spiel · {{general}}/{{generalMax}} weitere darunter (insgesamt {{totalMax}})",
     "defenseSlotsShort": "{{immediate}} Verfolger · {{general}}/{{generalMax}} darunter",
     "challengeAutoStartHelp": "Nutze „Herausfordern“ in der Rangliste, um sofort ein gewertetes Ranglistenspiel zu starten. Es gibt keinen Bestätigungsschritt und keinen Match-Pool.",
-    "formingBanner": "Diese Rangliste befindet sich noch im Aufbau. In der Vorschau der Rangliste werden die Mitglieder nach ihrer Startwertung sortiert, bis vier Spieler beigetreten sind und Ränge zugewiesen wurden.",
-    "leftPreviewRank": "Du hast diese Rangliste auf Rang #{{rank}} verlassen.",
+    "formingBannerOgs": "Diese Rangliste befindet sich noch im Aufbau. Die Ranglisten-Vorschau sortiert Mitglieder nach Start-Wertung, bis vier Spieler beigetreten sind und Ränge zugewiesen wurden.",
+    "leftPreviewOgs": "Du hast diese Rangliste auf Rang #{{rank}} verlassen.",
+    "introOgs": "Korrespondenz-Ranglisten, sortiert nach Rang (#1 ganz oben). Fordere Spieler bis zu fünf Sprossen über dir in der Rangliste heraus; jede Herausforderung startet sofort ein gewertetes Spiel ohne Bestätigungsschritt oder Match-Pool. Gewinnt ein niedriger platzierter Spieler, rückt er weiter nach oben vor; erfolgreiches Verteidigen baut eine Verteidigungsserie auf. Verteidiger können bis zu drei eingehenden Spielen von unten gleichzeitig gegenüberstehen (eins ist für den Spieler direkt darunter reserviert). Strenge 36h/120h-Bedenkzeiten; alle Ranglistenspiele sind gewertet. Du kannst erst drei Tage nach deinem letzten gemeinsamen gewerteten Ranglistenspiel ein weiteres gegen denselben Gegner starten. Während du im Urlaub auf der Website bist, kannst du keine neuen Herausforderungen aussprechen. Rangverfall durch Inaktivität gilt nicht für diese Ranglisten.",
     "challengeBlock": {
       "out_of_reach": "Außerhalb deiner Herausforderungsreichweite von fünf Sprossen",
       "no_defense_slot": "Verteidiger hat keinen freien Verteidigungsplatz",
@@ -1585,7 +1585,6 @@
       "games": "Partien",
       "players": "Spieler",
       "tournaments": "Turniere",
-      "ladders": "Ranglisten",
       "site": "Website"
     },
     "table": {
@@ -1617,67 +1616,7 @@
       "gameStats": "Diese Tabelle zeigt jede Kombination aus Spiel und Variante zusammen mit der Anzahl der aufgezeichneten Spiele, der durchschnittlichen Spiellänge (Anzahl der Züge), der Median-Länge, der Siegquote des ersten Spielers und der Remisquote (nur bei Zwei-Spieler-Spielen mit mehr als zwei Zügen). **Die Statistiken zu Siegen des ersten Spielers und zu Remis sollten mit Vorsicht behandelt werden!** Die Stichprobengröße ist klein und verzerrt. Es gibt viele Störfaktoren, die eine extreme Quote erklären könnten. Beachten Sie, dass die Siegquote des ersten Spielers völlig ignoriert, ob die Pie-Regel angewendet wurde. Remis werden bei der Berechnung der Siegquote des ersten Spielers als halber Sieg gewertet.",
       "pieStats": "Spiele, die die Kuchenregel unterstützen, und wie oft diese angewendet wurde.",
       "rivalryStats": "Paarungen aus zwei Spielern mit mindestens fünfzig gemeinsamen Partien, sortiert nach gespielten Partien. Die Paare bleiben anonym, bis die Spieler der Nennung ihres Namens zustimmen.",
-      "tourneyStats": "Zeigt jeden Spieler, der an automatisierten Turnieren teilgenommen hat, und seine zusammenfassenden Statistiken, einschließlich der Anzahl der Siege, der Anzahl der Platzierungen in den oberen 50% und der Punktzahl. Deine Punktzahl ist die Summe der in jedem Turnier erhaltenen Punkte. Die Punkte werden aus 100 basierend auf deiner Platzierung vergeben: Der erste Platz erhält 100 Punkte, der letzte Platz keine.",
-      "ladderStats": "Ranglisten und Spielbrett-Momentaufnahmen nur für **aktive** Ranglisten (im Aufbau befindliche und ausgesetzte Ranglisten sind ausgeschlossen). Die Daten werden täglich nachts aus dem Datenbankexport neu erstellt und um 06:00 Uhr UTC in die Gesamtübersicht zusammengeführt."
-    },
-    "ladders": {
-      "subnavLabel": "Bereiche für Ranglisten-Statistiken",
-      "scopeLabel": "Ranglisten-Umfang",
-      "scopeSite": "Alle aktiven Ranglisten (gesamte Website)",
-      "scopeSiteHelp": "Website-weite Tabellen aggregieren Werte oder wählen die besten Werte pro Spielbrett aus, wie in den einzelnen Abschnitten beschrieben.",
-      "sections": {
-        "summary": "Übersicht",
-        "boards": "Brett-Aktivität",
-        "dominance": "Dominanz",
-        "streaks": "Verteidigungsserien",
-        "tenure": "Zugehörigkeit",
-        "upset": "Überraschungssieger",
-        "leapfrog": "Rangsprünge",
-        "volatility": "Rang-Volatilität",
-        "activity": "Spieler-Aktivität",
-        "multi": "Mehrfach-Ranglisten"
-      },
-      "summary": {
-        "activeLadders": "Aktive Ranglisten: {{count}}.",
-        "uniqueParticipants": "Einzigartige aktive Teilnehmer: {{count}}.",
-        "asOf": "Ranglisten-Momentaufnahme aus dem Export: {{date}}."
-      },
-      "membershipTenureTitle": "Dauer der Mitgliedschaft",
-      "rankTenureTitle": "Tage auf dem aktuellen Rang",
-      "columns": {
-        "board": "Ranglisten-Brett",
-        "activeMembers": "Aktive Mitglieder",
-        "settledGames": "Abgeschlossene Spiele",
-        "settledGames90d": "Abgeschlossen (90 Tage)",
-        "settledGamesAllTime": "Abgeschlossene Spiele (Gesamtzeit)",
-        "upsetRate": "Überraschungsquote",
-        "leapfrogShare": "Rangsprung-Spiele",
-        "dominanceRaw": "Dominanz (roh)",
-        "dominanceNormalized": "Dominanz (normalisiert)",
-        "boardCount": "Bretter",
-        "currentStreak": "Aktuelle Serie",
-        "maxStreak": "Rekordserie",
-        "days": "Tage",
-        "upsetWins": "Überraschungssiege",
-        "upsetWinRate": "Überraschungssieg-Quote",
-        "ranksGained": "Gewonnene Ränge",
-        "leapfrogWins": "Rangsprung-Siege",
-        "volatility": "Volatilität",
-        "decisiveGames": "Entschiedene Spiele",
-        "activeLadderCount": "Aktive Bretter"
-      },
-      "intros": {
-        "summary": "Zählungen enthalten nur **aktive** Ranglisten-Bretter und **aktive** Mitgliedschaften.",
-        "boards": "Volumen pro Spielbrett sowie Überraschungs- und Rangsprung-Quoten aus abgeschlossenen gewerteten Spielen im Export.",
-        "dominance": "**Rohe** Dominanz vergibt einen Punkt für jeden Spieler, der auf einem Brett unter dir platziert ist (größere Ranglisten ergeben mehr Punkte). Website-Gesamtzahlen **summieren** die rohen Punkte über alle Bretter hinweg. **Normalisierte** Dominanz ist der Anteil jedes Bretts unter Rang eins (0–1 pro Brett, über Bretter hinweg summiert), sodass die relative Position vergleichbar ist, wenn sich die Brettgrößen unterscheiden.",
-        "streaks": "Aufeinanderfolgende erfolgreiche **Verteidigungen**: Wenn der höher platzierte Spieler (bessere Rangnummer) gewinnt, erhöht sich seine Serie; wenn ein niedriger platzierter Spieler jemanden über sich schlägt, wird die Serie des höher platzierten Verlierers auf null zurückgesetzt.",
-        "tenure": "**Dauer der Mitgliedschaft** beschreibt die Tage seit dem Beitritt zum Brett. **Rang-Dauer** gibt an, wie lange der Spieler seinen aktuellen Rang hält (aus dem Spielverlauf oder seit dem Beitrittsdatum, falls unverändert).",
-        "upset": "Überraschungssiege sind entschiedene Spiele, bei denen der Sieger in der Rangliste **unter** dem Verlierer stand (höhere Rangnummer). Die Überraschungssieg-Quote errechnet sich aus den Überraschungssiegen geteilt durch alle Siege als gewerteter Sieger.",
-        "leapfrog": "Wenn ein niedriger platzierter Spieler gewinnt, kann eine Rangsprung-Verschiebung mehrere Spieler betreffen; **Gewonnene Ränge** summiert positive Rangverbesserungen aus Spielwertungen.",
-        "volatility": "Gesamte über entschiedene Spiele zurückgelegte Rangdistanz (Summe von |Rangänderung|). Spieler benötigen mehrere entschiedene Spiele, um sich zu qualifizieren.",
-        "activity": "Abgeschlossene gewertete Ranglistenspiele pro Mitglied im ausgewählten Bereich.",
-        "multi": "Spieler mit aktiven Mitgliedschaften auf mehr als einem Ranglisten-Brett."
-      }
+      "tourneyStats": "Zeigt jeden Spieler, der an automatisierten Turnieren teilgenommen hat, und seine zusammenfassenden Statistiken, einschließlich der Anzahl der Siege, der Anzahl der Platzierungen in den oberen 50% und der Punktzahl. Deine Punktzahl ist die Summe der in jedem Turnier erhaltenen Punkte. Die Punkte werden aus 100 basierend auf deiner Platzierung vergeben: Der erste Platz erhält 100 Punkte, der letzte Platz keine."
     },
     "gameStats": {
       "pieRateIntro": "Spiele, die die Pie-Regel unterstützen, und wie oft diese angewendet wurde."
