@@ -813,7 +813,6 @@
   "stats_module_topPlayers": "Top players",
   "stats_module_siteStats": "Site statistics",
   "stats_module_tourneyStats": "Tournament statistics",
-  "stats_module_ladderStats": "Ladder statistics",
   "Status": "Status",
   "Submit": "Submit",
   "SubmitMove": "Submit your move: {{move}}",
@@ -1244,8 +1243,9 @@
     "defenseSlots": "Incoming defense slots: {{immediate}} pursuer game · {{general}}/{{generalMax}} other below ({{totalMax}} total)",
     "defenseSlotsShort": "{{immediate}} pursuer · {{general}}/{{generalMax}} below",
     "challengeAutoStartHelp": "Use Challenge on the leaderboard to start a rated ladder game immediately. There is no accept step and no match pool.",
-    "formingBanner": "This ladder is still forming. The leaderboard preview orders members by starting rating until four players join and ranks are assigned.",
-    "leftPreviewRank": "You left this ladder at rank #{{rank}}.",
+    "formingBannerOgs": "This ladder is still forming. The leaderboard preview orders members by starting rating until four players join and ranks are assigned.",
+    "leftPreviewOgs": "You left this ladder at rank #{{rank}}.",
+    "introOgs": "Correspondence ladders ordered by rank (#1 at the top). Challenge players up to five rungs above you on the leaderboard; each challenge starts a rated game immediately with no accept step or match pool. When a lower-ranked player wins, they leapfrog toward the top; defending successfully builds a defense streak. Defenders can face up to three simultaneous incoming games from below (one reserved for the player directly below). Hard 36h/120h clocks; all ladder games are rated. You cannot start another rated ladder game against the same opponent until three days after your last rated ladder game together. While on site vacation you cannot issue new ladder challenges. Inactivity decay does not apply to rank ladders.",
     "challengeBlock": {
       "out_of_reach": "Outside your five-rung challenge reach",
       "no_defense_slot": "Defender has no open defense slot",
@@ -1588,7 +1588,6 @@
       "games": "Games",
       "players": "Players",
       "tournaments": "Tournaments",
-      "ladders": "Ladders",
       "site": "Site"
     },
     "table": {
@@ -1620,67 +1619,7 @@
       "gameStats": "This table shows each game and variant combination along with the number of recorded games, the average length of the game (number of moves), the median length, the rate of first-player wins, and the draw rate (two-player games with more than two moves only). **The first-player win and draw stats should be treated with care!** The sample size is small and biased. There are many confounding factors that could explain an extreme rate. Note that the first-player win rate completely ignores whether the pie rule was invoked. Draws are counted as half a win for the first player when computing first-player win rate.",
       "pieStats": "Games that support the pie rule, showing how often the pie was invoked.",
       "rivalryStats": "Two-player pairings with at least fifty games together, ordered by games played. Pairs are anonymized until players opt in to be named.",
-      "tourneyStats": "Shows each player who has participated in automated tournaments and their summary stats, including number of wins, number of top 50% finishes, and score. Your score is the sum of points received in each tournament. Points are awarded out of 100, based on your placement: first place gets 100 points, and last place gets none.",
-      "ladderStats": "Leaderboards and board snapshots for **active** rank ladders only (forming and suspended boards are excluded). Data is rebuilt nightly from the database export and merged into the site summary at 6am UTC."
-    },
-    "ladders": {
-      "subnavLabel": "Ladder statistics sections",
-      "scopeLabel": "Leaderboard scope",
-      "scopeSite": "All active ladders (site-wide)",
-      "scopeSiteHelp": "Site-wide tables aggregate or pick best-per-board values as described in each section.",
-      "sections": {
-        "summary": "Summary",
-        "boards": "Board activity",
-        "dominance": "Dominance",
-        "streaks": "Defense streaks",
-        "tenure": "Tenure",
-        "upset": "Upset leaders",
-        "leapfrog": "Leapfrog",
-        "volatility": "Rank volatility",
-        "activity": "Player activity",
-        "multi": "Multi-ladder"
-      },
-      "summary": {
-        "activeLadders": "Active ladders: {{count}}.",
-        "uniqueParticipants": "Unique active participants: {{count}}.",
-        "asOf": "Ladder snapshot from export: {{date}}."
-      },
-      "membershipTenureTitle": "Membership tenure",
-      "rankTenureTitle": "Days at current rank",
-      "columns": {
-        "board": "Ladder board",
-        "activeMembers": "Active members",
-        "settledGames": "Settled games",
-        "settledGames90d": "Settled (90 days)",
-        "settledGamesAllTime": "Settled games (all time)",
-        "upsetRate": "Upset rate",
-        "leapfrogShare": "Leapfrog games",
-        "dominanceRaw": "Dominance (raw)",
-        "dominanceNormalized": "Dominance (normalized)",
-        "boardCount": "Boards",
-        "currentStreak": "Current streak",
-        "maxStreak": "Best ever",
-        "days": "Days",
-        "upsetWins": "Upset wins",
-        "upsetWinRate": "Upset win rate",
-        "ranksGained": "Ranks gained",
-        "leapfrogWins": "Leapfrog wins",
-        "volatility": "Volatility",
-        "decisiveGames": "Decisive games",
-        "activeLadderCount": "Active boards"
-      },
-      "intros": {
-        "summary": "Counts include only **active** ladder boards and **active** memberships.",
-        "boards": "Per-board volume and upset/leapfrog rates from settled ranked games in the export.",
-        "dominance": "**Raw** dominance awards one point for each player ranked below you on a board (larger ladders yield more points). Site totals **sum** raw points across boards. **Normalized** dominance is each board’s share below rank one (0–1 per board, summed across boards) so relative standing is comparable when board sizes differ.",
-        "streaks": "Consecutive successful **defenses**: when the higher-ranked player (better rank number) wins, their streak increases; when a lower-ranked player beats someone above them, the higher-ranked loser’s streak resets to zero.",
-        "tenure": "**Membership tenure** is days since joining the board. **Rank tenure** is how long the player has held their current rank (from settlement history, or join date when unchanged).",
-        "upset": "Upset wins are decisive games where the winner started **below** the loser in rank (higher rank number). Upset win rate is upset wins divided by wins as the rated winner.",
-        "leapfrog": "When a lower-ranked player wins, leapfrog rank movement can shift multiple players; **ranks gained** sums positive rank improvements from settlements.",
-        "volatility": "Total rank distance traveled over decisive games (sum of |rank change|). Players need several decisive games to qualify.",
-        "activity": "Settled ranked ladder games per member on the selected scope.",
-        "multi": "Players with active memberships on more than one ladder board."
-      }
+      "tourneyStats": "Shows each player who has participated in automated tournaments and their summary stats, including number of wins, number of top 50% finishes, and score. Your score is the sum of points received in each tournament. Points are awarded out of 100, based on your placement: first place gets 100 points, and last place gets none."
     },
     "gameStats": {
       "pieRateIntro": "Games that support the pie rule, showing how often the pie was invoked."

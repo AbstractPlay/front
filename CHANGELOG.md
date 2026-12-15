@@ -14,6 +14,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 ### Added
 
 - **Statistics:** **Ladders** tab at `/stats/ladders` — dominance, defense streaks, tenure, upsets, leapfrog, volatility, activity, and multi-board leaderboards from nightly `ladderStats` (hidden when absent).
+- **About:** Build tags show installed `@abstractplay/gameslib` and `@abstractplay/renderer` versions alongside the front package version.
 - **SEO:** Production sitemap includes ladder list hub (`/ladders/all`) and live arena landing (`/arena`).
 - **Ladders / tournaments:** Invite player control on ladder hub and tournament detail (player picker modal); in-app `ladderInvitation` / `tournamentInvitation` notification copy and settings toggles.
 - **Tournaments:** Registration detail at `/tournament/{id}` (participants, join/withdraw, invite) and **Visit** link on the open-registration list tab.

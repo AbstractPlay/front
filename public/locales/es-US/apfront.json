@@ -810,7 +810,6 @@
   "stats_module_topPlayers": "Mejores jugadores",
   "stats_module_siteStats": "Estadísticas del sitio",
   "stats_module_tourneyStats": "Estadísticas de torneos",
-  "stats_module_ladderStats": "Estadísticas del escalafón",
   "Status": "Estado",
   "Submit": "Enviar",
   "SubmitMove": "Enviar tu movimiento: {{move}}",
@@ -1241,8 +1240,9 @@
     "defenseSlots": "Espacios de defensa entrantes: {{immediate}} partida de perseguidor · {{general}}/{{generalMax}} otras abajo ({{totalMax}} en total)",
     "defenseSlotsShort": "{{immediate}} perseguidor · {{general}}/{{generalMax}} abajo",
     "challengeAutoStartHelp": "Usa Desafiar en la tabla de posiciones para iniciar una partida evaluada de escalera inmediatamente. No hay paso de aceptación ni grupo de emparejamiento.",
-    "formingBanner": "Este escalafón todavía se está formando. La vista previa de la tabla de clasificación ordena a los miembros por su puntuación inicial hasta que se unan cuatro jugadores y se asignen las posiciones.",
-    "leftPreviewRank": "Dejaste este escalafón en la posición #{{rank}}.",
+    "formingBannerOgs": "Esta escalera aún se está formando. La vista previa de la tabla de posiciones ordena a los miembros por rating inicial hasta que se unan cuatro jugadores y se asignen los rangos.",
+    "leftPreviewOgs": "Saliste de esta escalera en el rango #{{rank}}.",
+    "introOgs": "Escaleras por correspondencia ordenadas por rango (el n.º 1 en la cima). Desafía a jugadores hasta cinco peldaños por encima de ti en la tabla de posiciones; cada desafío inicia una partida evaluada inmediatamente, sin paso de aceptación ni grupo de emparejamiento. Cuando un jugador de menor rango gana, da un salto hacia arriba; defender con éxito aumenta una racha de defensa. Los defensores pueden enfrentar hasta tres partidas entrantes simultáneas desde abajo (una reservada para el jugador directamente inferior). Relojes estrictos de 36 h/120 h; todas las partidas de la escalera son evaluadas. No puedes iniciar otra partida evaluada de escalera contra el mismo oponente hasta tres días después de su última partida evaluada juntos. Mientras estés de vacaciones en el sitio, no puedes enviar nuevos desafíos de escalera. La pérdida por inactividad no se aplica a las escaleras de rango.",
     "challengeBlock": {
       "out_of_reach": "Fuera de tu alcance de desafío de cinco peldaños",
       "no_defense_slot": "El defensor no tiene espacios de defensa disponibles",
@@ -1585,7 +1585,6 @@
       "games": "Partidas",
       "players": "Jugadores",
       "tournaments": "Torneos",
-      "ladders": "Escalafones",
       "site": "Sitio"
     },
     "table": {
@@ -1617,67 +1616,7 @@
       "gameStats": "Esta tabla muestra cada combinación de juego y variante junto con la cantidad de partidas registradas, la duración promedio de la partida (número de movimientos), la mediana de la duración, la tasa de victorias del primer jugador y la tasa de empates (solo en partidas de dos jugadores con más de dos movimientos). **¡Las estadísticas de victorias del primer jugador y de empates deben tratarse con cuidado!** El tamaño de la muestra es pequeño y sesgado. Hay muchos factores de confusión que podrían explicar una tasa extrema. Ten en cuenta que la tasa de victorias del primer jugador ignora por completo si se invocó la regla del pastel. Los empates se cuentan como media victoria para el primer jugador al calcular la tasa de victorias del primer jugador.",
       "pieStats": "Partidas que admiten la regla del pastel, mostrando con qué frecuencia se invocó.",
       "rivalryStats": "Emparejamientos de dos jugadores con al menos cincuenta partidas jugadas entre sí, ordenados por partidas jugadas. Las parejas se mantienen en el anonimato hasta que los jugadores elijan mostrar sus nombres.",
-      "tourneyStats": "Muestra a cada jugador que ha participado en torneos automatizados y sus estadísticas resumidas, incluyendo la cantidad de victorias, la cantidad de posiciones entre el 50% superior y la puntuación. Tu puntuación es la suma de los puntos recibidos en cada torneo. Los puntos se otorgan sobre 100, según tu posición: el primer lugar obtiene 100 puntos y el último no obtiene ninguno.",
-      "ladderStats": "Tablas de clasificación y capturas de tableros solo para escalafones de rango **activos** (se excluyen los tableros en formación y suspendidos). Los datos se vuelven a generar cada noche a partir de la exportación de la base de datos y se combinan en el resumen del sitio a las 6:00 a. m. UTC."
-    },
-    "ladders": {
-      "subnavLabel": "Secciones de estadísticas del escalafón",
-      "scopeLabel": "Alcance de la tabla de clasificación",
-      "scopeSite": "Todos los escalafones activos (en todo el sitio)",
-      "scopeSiteHelp": "Las tablas de todo el sitio agrupan o eligen los mejores valores por tablero según se describe en cada sección.",
-      "sections": {
-        "summary": "Resumen",
-        "boards": "Actividad del tablero",
-        "dominance": "Dominio",
-        "streaks": "Rachas de defensa",
-        "tenure": "Permanencia",
-        "upset": "Líderes de sorpresas",
-        "leapfrog": "Salto de posición",
-        "volatility": "Volatilidad de posición",
-        "activity": "Actividad de jugadores",
-        "multi": "Multiescalafón"
-      },
-      "summary": {
-        "activeLadders": "Escalafones activos: {{count}}.",
-        "uniqueParticipants": "Participantes activos únicos: {{count}}.",
-        "asOf": "Captura del escalafón a partir de la exportación: {{date}}."
-      },
-      "membershipTenureTitle": "Permanencia de membresía",
-      "rankTenureTitle": "Días en la posición actual",
-      "columns": {
-        "board": "Tablero del escalafón",
-        "activeMembers": "Miembros activos",
-        "settledGames": "Partidas definidas",
-        "settledGames90d": "Definidas (90 días)",
-        "settledGamesAllTime": "Partidas definidas (histórico)",
-        "upsetRate": "Tasa de sorpresas",
-        "leapfrogShare": "Partidas con salto de posición",
-        "dominanceRaw": "Dominio (bruto)",
-        "dominanceNormalized": "Dominio (normalizado)",
-        "boardCount": "Tableros",
-        "currentStreak": "Racha actual",
-        "maxStreak": "Mejor racha histórica",
-        "days": "Días",
-        "upsetWins": "Victorias por sorpresa",
-        "upsetWinRate": "Tasa de victorias por sorpresa",
-        "ranksGained": "Posiciones ganadas",
-        "leapfrogWins": "Victorias con salto de posición",
-        "volatility": "Volatilidad",
-        "decisiveGames": "Partidas decisivas",
-        "activeLadderCount": "Tableros activos"
-      },
-      "intros": {
-        "summary": "Los recuentos incluyen solo tableros de escalafón **activos** y membresías **activas**.",
-        "boards": "Volumen por tablero y tasas de sorpresas/saltos de posición de partidas clasificatorias definidas en la exportación.",
-        "dominance": "El dominio **bruto** otorga un punto por cada jugador clasificado por debajo de ti en un tablero (los escalafones más grandes otorgan más puntos). Los totales del sitio **suman** los puntos brutos en todos los tableros. El dominio **normalizado** es la proporción de cada tablero por debajo de la primera posición (0–1 por tablero, sumado entre tableros) para que la posición relativa sea comparable cuando los tamaños de los tableros varían.",
-        "streaks": "**Defensas** exitosas consecutivas: cuando el jugador de mayor rango (mejor número de posición) gana, su racha aumenta; cuando un jugador de menor rango vence a alguien por encima de él, la racha del perdedor de mayor rango se reinicia a cero.",
-        "tenure": "La **permanencia de membresía** es la cantidad de días transcurridos desde que te uniste al tablero. La **permanencia de posición** es el tiempo que el jugador ha mantenido su posición actual (según el historial de partidas definidas, o la fecha de ingreso si no ha cambiado).",
-        "upset": "Las victorias por sorpresa son partidas decisivas donde el ganador comenzó por **debajo** del perdedor en la clasificación (número de posición más alto). La tasa de victorias por sorpresa es la cantidad de victorias por sorpresa dividida entre las victorias obtenidas como ganador clasificado.",
-        "leapfrog": "Cuando un jugador de menor rango gana, el movimiento de posición por salto puede desplazar a varios jugadores; las **posiciones ganadas** suman las mejoras de posición positivas tras las partidas definidas.",
-        "volatility": "Distancia total de posición recorrida en partidas decisivas (suma de |cambio de posición|). Los jugadores necesitan varias partidas decisivas para clasificar.",
-        "activity": "Partidas clasificatorias de escalafón definidas por miembro en el alcance seleccionado.",
-        "multi": "Jugadores con membresías activas en más de un tablero de escalafón."
-      }
+      "tourneyStats": "Muestra a cada jugador que ha participado en torneos automatizados y sus estadísticas resumidas, incluyendo la cantidad de victorias, la cantidad de posiciones entre el 50% superior y la puntuación. Tu puntuación es la suma de los puntos recibidos en cada torneo. Los puntos se otorgan sobre 100, según tu posición: el primer lugar obtiene 100 puntos y el último no obtiene ninguno."
     },
     "gameStats": {
       "pieRateIntro": "Partidas que admiten la regla del pastel, mostrando con qué frecuencia se aplicó."
