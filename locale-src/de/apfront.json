@@ -2435,9 +2435,9 @@
     "src": "Find match (pool)",
     "out": "Spiel suchen (Pool)"
   },
-  "Ladder.formingBanner": {
+  "Ladder.formingBannerOgs": {
     "src": "This ladder is still forming. The leaderboard preview orders members by starting rating until four players join and ranks are assigned.",
-    "out": "Diese Rangliste befindet sich noch im Aufbau. In der Vorschau der Rangliste werden die Mitglieder nach ihrer Startwertung sortiert, bis vier Spieler beigetreten sind und Ränge zugewiesen wurden."
+    "out": "Diese Rangliste befindet sich noch im Aufbau. Die Ranglisten-Vorschau sortiert Mitglieder nach Start-Wertung, bis vier Spieler beigetreten sind und Ränge zugewiesen wurden."
   },
   "Ladder.incomingChallenge": {
     "src": "Challenge from {{name}}",
@@ -2458,6 +2458,10 @@
   "Ladder.introFull": {
     "src": "Correspondence ladders ordered by rank (#1 at the top). Challenge players up to five rungs above you on the leaderboard; each challenge starts a rated game immediately with no accept step or match pool. When a lower-ranked player wins, they leapfrog toward the top; defending successfully builds a defense streak. Defenders can face up to three simultaneous incoming games from below (one reserved for the player directly below). Hard 36h/120h clocks; all ladder games are rated. You cannot start another rated ladder game against the same opponent until three days after your last rated ladder game together. While on site vacation you cannot issue new ladder challenges. Inactivity point decay does not apply.",
     "out": "Korrespondenz-Ranglisten, sortiert nach Rang (#1 ganz oben). Fordere Spieler auf der Rangliste heraus, die bis zu fünf Sprossen über dir stehen; jede Herausforderung startet sofort ein gewertetes Spiel ohne Annahmeschritt oder Match-Pool. Wenn ein niedriger platzierter Spieler gewinnt, rückt er nach oben vor; erfolgreiches Verteidigen baut eine Verteidigungsserie auf. Verteidiger können sich bis zu drei gleichzeitigen eingehenden Spielen von unten gegenübersehen (eines ist für den Spieler direkt darunter reserviert). Strikte 36h/120h-Uhren; alle Ranglistenspiele werden gewertet. Du kannst erst drei Tage nach deinem letzten gemeinsamen gewerteten Ranglistenspiel ein weiteres gewertetes Ranglistenspiel gegen denselben Gegner starten. Während du im Website-Urlaub bist, kannst du keine neuen Ranglisten-Herausforderungen aussprechen. Punkteverfall durch Inaktivität findet nicht statt."
+  },
+  "Ladder.introOgs": {
+    "src": "Correspondence ladders ordered by rank (#1 at the top). Challenge players up to five rungs above you on the leaderboard; each challenge starts a rated game immediately with no accept step or match pool. When a lower-ranked player wins, they leapfrog toward the top; defending successfully builds a defense streak. Defenders can face up to three simultaneous incoming games from below (one reserved for the player directly below). Hard 36h/120h clocks; all ladder games are rated. You cannot start another rated ladder game against the same opponent until three days after your last rated ladder game together. While on site vacation you cannot issue new ladder challenges. Inactivity decay does not apply to rank ladders.",
+    "out": "Korrespondenz-Ranglisten, sortiert nach Rang (#1 ganz oben). Fordere Spieler bis zu fünf Sprossen über dir in der Rangliste heraus; jede Herausforderung startet sofort ein gewertetes Spiel ohne Bestätigungsschritt oder Match-Pool. Gewinnt ein niedriger platzierter Spieler, rückt er weiter nach oben vor; erfolgreiches Verteidigen baut eine Verteidigungsserie auf. Verteidiger können bis zu drei eingehenden Spielen von unten gleichzeitig gegenüberstehen (eins ist für den Spieler direkt darunter reserviert). Strenge 36h/120h-Bedenkzeiten; alle Ranglistenspiele sind gewertet. Du kannst erst drei Tage nach deinem letzten gemeinsamen gewerteten Ranglistenspiel ein weiteres gegen denselben Gegner starten. Während du im Urlaub auf der Website bist, kannst du keine neuen Herausforderungen aussprechen. Rangverfall durch Inaktivität gilt nicht für diese Ranglisten."
   },
   "Ladder.introSummary": {
     "src": "Correspondence ladders ordered by rank (#1 at the top). Challenge up to five rungs above you; each challenge starts a rated game immediately. Hard 36h/120h Fischer clocks.",
@@ -2483,7 +2487,7 @@
     "src": "You left this ladder with {{points}} ladder points.",
     "out": "Du hast diese Rangliste mit {{points}} Ranglistenpunkten verlassen."
   },
-  "Ladder.leftPreviewRank": {
+  "Ladder.leftPreviewOgs": {
     "src": "You left this ladder at rank #{{rank}}.",
     "out": "Du hast diese Rangliste auf Rang #{{rank}} verlassen."
   },
@@ -8223,10 +8227,6 @@
     "src": "List of every recorded rating. The system ignores games explicitly flagged as unrated, and it ignores games that end before three moves have been made. Rankings use conservative (95% confidence) Glicko-2 (rating − 2×RD), with both Glicko and legacy Elo shown. Glicko starts at 1200 with RD 350; Elo starts at 1200 with a static *K* of 30. Trueskill uses Microsoft's default settings (rating range 0–50, starting at 25).",
     "out": "Liste aller aufgezeichneten Wertungen. Das System ignoriert Spiele, die ausdrücklich als ungewertet markiert sind, sowie Spiele, die enden, bevor drei Züge gespielt wurden. Ranglisten verwenden konservatives (95%-Konfidenz) Glicko-2 (Wertung − 2×RD), wobei sowohl Glicko als auch das alte Elo angezeigt werden. Glicko beginnt bei 1200 mit RD 350; Elo beginnt bei 1200 mit einem statischen *K* von 30. TrueSkill verwendet Microsofts Standardeinstellungen (Wertungsbereich 0–50, Start bei 25)."
   },
-  "stats.explanations.ladderStats": {
-    "src": "Leaderboards and board snapshots for **active** rank ladders only (forming and suspended boards are excluded). Data is rebuilt nightly from the database export and merged into the site summary at 6am UTC.",
-    "out": "Ranglisten und Spielbrett-Momentaufnahmen nur für **aktive** Ranglisten (im Aufbau befindliche und ausgesetzte Ranglisten sind ausgeschlossen). Die Daten werden täglich nachts aus dem Datenbankexport neu erstellt und um 06:00 Uhr UTC in die Gesamtübersicht zusammengeführt."
-  },
   "stats.explanations.numPlays": {
     "src": "This table lists each game, how many times it was played, by how many unique players, and the game's `h-index`. A game's h-index is the number of players who have played that game at least that many times (so an h-index of 5 means that 5 different players have played that game at least 5 times). It also provides a histogram of games completed for that game. The preview shows the last 10 weeks, with the most recent week on the right. Clicking on the preview will show you the full history of games completed, in seven-day \"buckets,\" with the most recent week on the right.",
     "out": "Diese Tabelle listet jedes Spiel auf, wie oft es gespielt wurde, von wie vielen eindeutigen Spielern und den `h-index` des Spiels. Der h-Index eines Spiels ist die Anzahl der Spieler, die dieses Spiel mindestens so oft gespielt haben (ein h-Index von 5 bedeutet also, dass 5 verschiedene Spieler dieses Spiel mindestens 5-mal gespielt haben). Sie bietet auch ein Histogramm der beendeten Spiele für dieses Spiel. Die Vorschau zeigt die letzten 10 Wochen, wobei die aktuellste Woche rechts steht. Ein Klick auf die Vorschau zeigt den vollständigen Verlauf der beendeten Spiele in Sieben-Tage-\"Blöcken\", wobei die aktuellste Woche rechts steht."
@@ -8262,202 +8262,6 @@
   "stats.histogramFor": {
     "src": "Histogram for {{name}}",
     "out": "Histogramm für {{name}}"
-  },
-  "stats.ladders.columns.activeLadderCount": {
-    "src": "Active boards",
-    "out": "Aktive Bretter"
-  },
-  "stats.ladders.columns.activeMembers": {
-    "src": "Active members",
-    "out": "Aktive Mitglieder"
-  },
-  "stats.ladders.columns.board": {
-    "src": "Ladder board",
-    "out": "Ranglisten-Brett"
-  },
-  "stats.ladders.columns.boardCount": {
-    "src": "Boards",
-    "out": "Bretter"
-  },
-  "stats.ladders.columns.currentStreak": {
-    "src": "Current streak",
-    "out": "Aktuelle Serie"
-  },
-  "stats.ladders.columns.days": {
-    "src": "Days",
-    "out": "Tage"
-  },
-  "stats.ladders.columns.decisiveGames": {
-    "src": "Decisive games",
-    "out": "Entschiedene Spiele"
-  },
-  "stats.ladders.columns.dominanceNormalized": {
-    "src": "Dominance (normalized)",
-    "out": "Dominanz (normalisiert)"
-  },
-  "stats.ladders.columns.dominanceRaw": {
-    "src": "Dominance (raw)",
-    "out": "Dominanz (roh)"
-  },
-  "stats.ladders.columns.leapfrogShare": {
-    "src": "Leapfrog games",
-    "out": "Rangsprung-Spiele"
-  },
-  "stats.ladders.columns.leapfrogWins": {
-    "src": "Leapfrog wins",
-    "out": "Rangsprung-Siege"
-  },
-  "stats.ladders.columns.maxStreak": {
-    "src": "Best ever",
-    "out": "Rekordserie"
-  },
-  "stats.ladders.columns.ranksGained": {
-    "src": "Ranks gained",
-    "out": "Gewonnene Ränge"
-  },
-  "stats.ladders.columns.settledGames": {
-    "src": "Settled games",
-    "out": "Abgeschlossene Spiele"
-  },
-  "stats.ladders.columns.settledGames90d": {
-    "src": "Settled (90 days)",
-    "out": "Abgeschlossen (90 Tage)"
-  },
-  "stats.ladders.columns.settledGamesAllTime": {
-    "src": "Settled games (all time)",
-    "out": "Abgeschlossene Spiele (Gesamtzeit)"
-  },
-  "stats.ladders.columns.upsetRate": {
-    "src": "Upset rate",
-    "out": "Überraschungsquote"
-  },
-  "stats.ladders.columns.upsetWinRate": {
-    "src": "Upset win rate",
-    "out": "Überraschungssieg-Quote"
-  },
-  "stats.ladders.columns.upsetWins": {
-    "src": "Upset wins",
-    "out": "Überraschungssiege"
-  },
-  "stats.ladders.columns.volatility": {
-    "src": "Volatility",
-    "out": "Volatilität"
-  },
-  "stats.ladders.intros.activity": {
-    "src": "Settled ranked ladder games per member on the selected scope.",
-    "out": "Abgeschlossene gewertete Ranglistenspiele pro Mitglied im ausgewählten Bereich."
-  },
-  "stats.ladders.intros.boards": {
-    "src": "Per-board volume and upset/leapfrog rates from settled ranked games in the export.",
-    "out": "Volumen pro Spielbrett sowie Überraschungs- und Rangsprung-Quoten aus abgeschlossenen gewerteten Spielen im Export."
-  },
-  "stats.ladders.intros.dominance": {
-    "src": "**Raw** dominance awards one point for each player ranked below you on a board (larger ladders yield more points). Site totals **sum** raw points across boards. **Normalized** dominance is each board’s share below rank one (0–1 per board, summed across boards) so relative standing is comparable when board sizes differ.",
-    "out": "**Rohe** Dominanz vergibt einen Punkt für jeden Spieler, der auf einem Brett unter dir platziert ist (größere Ranglisten ergeben mehr Punkte). Website-Gesamtzahlen **summieren** die rohen Punkte über alle Bretter hinweg. **Normalisierte** Dominanz ist der Anteil jedes Bretts unter Rang eins (0–1 pro Brett, über Bretter hinweg summiert), sodass die relative Position vergleichbar ist, wenn sich die Brettgrößen unterscheiden."
-  },
-  "stats.ladders.intros.leapfrog": {
-    "src": "When a lower-ranked player wins, leapfrog rank movement can shift multiple players; **ranks gained** sums positive rank improvements from settlements.",
-    "out": "Wenn ein niedriger platzierter Spieler gewinnt, kann eine Rangsprung-Verschiebung mehrere Spieler betreffen; **Gewonnene Ränge** summiert positive Rangverbesserungen aus Spielwertungen."
-  },
-  "stats.ladders.intros.multi": {
-    "src": "Players with active memberships on more than one ladder board.",
-    "out": "Spieler mit aktiven Mitgliedschaften auf mehr als einem Ranglisten-Brett."
-  },
-  "stats.ladders.intros.streaks": {
-    "src": "Consecutive successful **defenses**: when the higher-ranked player (better rank number) wins, their streak increases; when a lower-ranked player beats someone above them, the higher-ranked loser’s streak resets to zero.",
-    "out": "Aufeinanderfolgende erfolgreiche **Verteidigungen**: Wenn der höher platzierte Spieler (bessere Rangnummer) gewinnt, erhöht sich seine Serie; wenn ein niedriger platzierter Spieler jemanden über sich schlägt, wird die Serie des höher platzierten Verlierers auf null zurückgesetzt."
-  },
-  "stats.ladders.intros.summary": {
-    "src": "Counts include only **active** ladder boards and **active** memberships.",
-    "out": "Zählungen enthalten nur **aktive** Ranglisten-Bretter und **aktive** Mitgliedschaften."
-  },
-  "stats.ladders.intros.tenure": {
-    "src": "**Membership tenure** is days since joining the board. **Rank tenure** is how long the player has held their current rank (from settlement history, or join date when unchanged).",
-    "out": "**Dauer der Mitgliedschaft** beschreibt die Tage seit dem Beitritt zum Brett. **Rang-Dauer** gibt an, wie lange der Spieler seinen aktuellen Rang hält (aus dem Spielverlauf oder seit dem Beitrittsdatum, falls unverändert)."
-  },
-  "stats.ladders.intros.upset": {
-    "src": "Upset wins are decisive games where the winner started **below** the loser in rank (higher rank number). Upset win rate is upset wins divided by wins as the rated winner.",
-    "out": "Überraschungssiege sind entschiedene Spiele, bei denen der Sieger in der Rangliste **unter** dem Verlierer stand (höhere Rangnummer). Die Überraschungssieg-Quote errechnet sich aus den Überraschungssiegen geteilt durch alle Siege als gewerteter Sieger."
-  },
-  "stats.ladders.intros.volatility": {
-    "src": "Total rank distance traveled over decisive games (sum of |rank change|). Players need several decisive games to qualify.",
-    "out": "Gesamte über entschiedene Spiele zurückgelegte Rangdistanz (Summe von |Rangänderung|). Spieler benötigen mehrere entschiedene Spiele, um sich zu qualifizieren."
-  },
-  "stats.ladders.membershipTenureTitle": {
-    "src": "Membership tenure",
-    "out": "Dauer der Mitgliedschaft"
-  },
-  "stats.ladders.rankTenureTitle": {
-    "src": "Days at current rank",
-    "out": "Tage auf dem aktuellen Rang"
-  },
-  "stats.ladders.scopeLabel": {
-    "src": "Leaderboard scope",
-    "out": "Ranglisten-Umfang"
-  },
-  "stats.ladders.scopeSite": {
-    "src": "All active ladders (site-wide)",
-    "out": "Alle aktiven Ranglisten (gesamte Website)"
-  },
-  "stats.ladders.scopeSiteHelp": {
-    "src": "Site-wide tables aggregate or pick best-per-board values as described in each section.",
-    "out": "Website-weite Tabellen aggregieren Werte oder wählen die besten Werte pro Spielbrett aus, wie in den einzelnen Abschnitten beschrieben."
-  },
-  "stats.ladders.sections.activity": {
-    "src": "Player activity",
-    "out": "Spieler-Aktivität"
-  },
-  "stats.ladders.sections.boards": {
-    "src": "Board activity",
-    "out": "Brett-Aktivität"
-  },
-  "stats.ladders.sections.dominance": {
-    "src": "Dominance",
-    "out": "Dominanz"
-  },
-  "stats.ladders.sections.leapfrog": {
-    "src": "Leapfrog",
-    "out": "Rangsprünge"
-  },
-  "stats.ladders.sections.multi": {
-    "src": "Multi-ladder",
-    "out": "Mehrfach-Ranglisten"
-  },
-  "stats.ladders.sections.streaks": {
-    "src": "Defense streaks",
-    "out": "Verteidigungsserien"
-  },
-  "stats.ladders.sections.summary": {
-    "src": "Summary",
-    "out": "Übersicht"
-  },
-  "stats.ladders.sections.tenure": {
-    "src": "Tenure",
-    "out": "Zugehörigkeit"
-  },
-  "stats.ladders.sections.upset": {
-    "src": "Upset leaders",
-    "out": "Überraschungssieger"
-  },
-  "stats.ladders.sections.volatility": {
-    "src": "Rank volatility",
-    "out": "Rang-Volatilität"
-  },
-  "stats.ladders.subnavLabel": {
-    "src": "Ladder statistics sections",
-    "out": "Bereiche für Ranglisten-Statistiken"
-  },
-  "stats.ladders.summary.activeLadders": {
-    "src": "Active ladders: {{count}}.",
-    "out": "Aktive Ranglisten: {{count}}."
-  },
-  "stats.ladders.summary.asOf": {
-    "src": "Ladder snapshot from export: {{date}}.",
-    "out": "Ranglisten-Momentaufnahme aus dem Export: {{date}}."
-  },
-  "stats.ladders.summary.uniqueParticipants": {
-    "src": "Unique active participants: {{count}}.",
-    "out": "Einzigartige aktive Teilnehmer: {{count}}."
   },
   "stats.link.copied": {
     "src": "Copied!",
@@ -8767,10 +8571,6 @@
     "src": "Games",
     "out": "Partien"
   },
-  "stats.tabs.ladders": {
-    "src": "Ladders",
-    "out": "Ranglisten"
-  },
   "stats.tabs.players": {
     "src": "Players",
     "out": "Spieler"
@@ -8806,10 +8606,6 @@
   "stats_module_highestSingle": {
     "src": "All individual ratings",
     "out": "Alle Einzelwertungen"
-  },
-  "stats_module_ladderStats": {
-    "src": "Ladder statistics",
-    "out": "Ranglisten-Statistiken"
   },
   "stats_module_numPlays": {
     "src": "Play statistics",
