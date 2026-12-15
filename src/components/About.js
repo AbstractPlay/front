@@ -90,8 +90,16 @@ function About(props) {
       <article className="content">
         <h1 className="has-text-centered title">{t("About")}</h1>
         <p>{t("about.intro")}</p>
-        <p style={{ fontSize: "smaller", textAlign: "right" }}>
-          <span className="tag">{pkgInfo.version}</span>
+        <p className="has-text-right" style={{ fontSize: "smaller" }}>
+          <span className="tags is-right">
+            <span className="tag">{pkgInfo.version}</span>
+            <span className="tag">
+              Gameslib: {pkgInfo.dependencies["@abstractplay/gameslib"]}
+            </span>
+            <span className="tag">
+              Renderer: {pkgInfo.dependencies["@abstractplay/renderer"]}
+            </span>
+          </span>
         </p>
         {highlights === null ? null : <p>{aboutHighlightsLine(t)}</p>}
       </article>
