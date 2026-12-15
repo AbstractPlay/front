@@ -29,7 +29,7 @@ import { EnlargeableUserAvatar } from "./AvatarLightbox";
 import { buildDisplayNameSearchHaystack } from "../lib/displayNameSearch";
 import { queryMatchesHaystack } from "../lib/searchQuery";
 import { useSyncTablePageSize } from "../hooks/useTanstackTableEffects";
-import { fetchUserNames } from "../lib/fetchUserNames";
+import { ensureFullUserDirectory } from "../lib/fetchUserNames";
 
 const allSize = Number.MAX_SAFE_INTEGER;
 
@@ -117,6 +117,12 @@ function Players() {
       hideFilterSetter("none");
     }
   }, [globalMe, hideFilter, hideFilterSetter]);
+
+  useEffect(() => {
+    if (hideFilter === "none") {
+      void ensureFullUserDirectory();
+    }
+  }, [hideFilter]);
 
   useEffect(() => {
     if (globalMe === null && blockedFilter !== "all") {
@@ -452,7 +458,6 @@ function Players() {
                 defaultChecked={hideFilter === "none"}
                 onClick={() => {
                   hideFilterSetter("none");
-                  fetchUserNames({ all: true, force: true });
                 }}
               />
               {t("ShowAll")}
