@@ -9,7 +9,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 **Monthly batching (agents):** Use **one** `## [1.0.0-ci] - YYYY-MM-DD` header per calendar month. Before editing, search this file for `- YYYY-MM-` (today’s year-month); if a section exists, append bullets under `### Added` / `### Changed` / `### Fixed` there and set that header’s date to today — do **not** add a second `##` for the same month. A new ship day is not a new section.
 
-## [1.0.0-ci] - 2026-12-15
+## [1.0.0-ci] - 2026-12-17
 
 ### Added
 
@@ -39,6 +39,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Lab playground:** deep variation focus replays missing branch snapshots and reconciles focus after spine takeback so board and move list stay in sync (e.g. TwixT long `exPath` imports).
 - **Lab playground (Residuel):** alternate opening footprints at ply 0 commit as variations instead of failing silently when `sameMove` cannot compare against the main-line opening.
 - **Challenge opponent picker:** Match and activity filters on the player picker are no longer tied to standing-challenge list filters on `/challenges/:game` (e.g. Zertz).
+- **Customize (global):** An empty palette with only a preferred colour no longer merges gameinfo customization hint defaults into renderer `colours` (fixes Zertz and similar games crashing on `_context_*` tokens); the standard renderer palette is used instead.
 
 ### Removed
 
