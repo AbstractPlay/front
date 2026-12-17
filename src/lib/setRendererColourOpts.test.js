@@ -106,7 +106,7 @@ describe("setRendererColourOpts", () => {
       customizationHints: acityHints,
     });
     expect(options.coloursGlobal).toBe(false);
-    expect(options.colours?.[3]).toBe("#000");
+    expect(options.colours?.[3]).toBe(YELLOW);
     expect(options.colours?.[4]).toBe(YELLOW);
   });
 });
