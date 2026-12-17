@@ -5,8 +5,8 @@ import {
   extractSlot,
   getPlayerSlots,
   resolveMySlot,
-  mergeGameinfoDefaults,
   padPalette,
+  DEFAULT_RENDERER_PALETTE,
   resolveEffectivePalette,
   resolveCustomizePreviewPalette,
 } from "./resolveEffectivePalette.js";
@@ -95,29 +95,6 @@ describe("resolveEffectivePalette helpers", () => {
   it("padPalette extends to 12 slots", () => {
     expect(padPalette([RED, BLUE])).toHaveLength(12);
     expect(padPalette([RED, BLUE])[2]).toBeNull();
-  });
-
-  it("mergeGameinfoDefaults fills null slots from hints", () => {
-    const hints = [
-      { num: 1, default: RED },
-      { num: 3, default: GREEN },
-    ];
-    const merged = mergeGameinfoDefaults([null, BLUE, null], hints);
-    expect(merged[0]).toBe(RED);
-    expect(merged[1]).toBe(BLUE);
-    expect(merged[2]).toBe(GREEN);
-  });
-
-  it("mergeGameinfoDefaults resolves numeric palette-index defaults", () => {
-    const hints = [
-      { num: 1, default: 1 },
-      { num: 2, default: 2 },
-      { num: 4, default: "#000" },
-    ];
-    const merged = mergeGameinfoDefaults([null, null, null, null], hints);
-    expect(merged[0]).toBe(RED);
-    expect(merged[1]).toBe(BLUE);
-    expect(merged[3]).toBe("#000");
   });
 
   it("extractSlot normalizes getPlayerColour return shapes", () => {
@@ -328,12 +305,7 @@ describe("resolveEffectivePalette", () => {
     expect(result[1]).toBe("#1f78b4");
   });
 
-  it("9: mergeGameinfoDefaults fills null slots via full pipeline", () => {
-    const hints = [
-      { num: 1, default: RED },
-      { num: 2, default: BLUE },
-      { num: 3, default: GREEN },
-    ];
+  it("9: null slots in an explicit palette backfill to default colours", () => {
     const result = resolveEffectivePalette({
       globalMe: globalMeWith({
         _default: { palette: [null, null, null] },
@@ -341,7 +313,6 @@ describe("resolveEffectivePalette", () => {
       metaGame: "bide",
       isParticipant: -1,
       numPlayers: 3,
-      customizationHints: hints,
     });
     expect(result.slice(0, 3)).toEqual(BIDE_PALETTE);
   });
@@ -418,12 +389,24 @@ describe("resolveEffectivePalette", () => {
       numPlayers: 2,
       customizationHints: acityHints,
     });
-    expect(result[0]).toBe(RED);
-    expect(result[1]).toBe(BLUE);
-    expect(result[2]).toBe(GREEN);
-    expect(result[3]).toBe("#000");
+    expect(result.slice(0, 3)).toEqual([RED, BLUE, GREEN]);
+    expect(result[3]).toBe("#ffff99");
     expect(result[4]).toBe(YELLOW);
-    expect(result[5]).toBe("#000");
+    expect(result[5]).toBe("#ff7f00");
+  });
+
+  it("Zertz global preferred colour uses default palette only (no hint defaults)", () => {
+    const YELLOW = "#ffff99";
+    const result = resolveEffectivePalette({
+      globalMe: globalMeWith({
+        _default: { palette: [], preferredColour: YELLOW },
+      }),
+      metaGame: "zertz",
+      isParticipant: 0,
+      numPlayers: 2,
+    });
+    expect(result).toEqual([...DEFAULT_RENDERER_PALETTE]);
+    expect(result.every((c) => !String(c).startsWith("_context_"))).toBe(true);
   });
 });
 
@@ -458,7 +441,7 @@ describe("resolveCustomizePreviewPalette", () => {
     expect(result?.[1]).toBe("#1f78b4");
   });
 
-  it("Alien City preview keeps Moon black when preferred colour is yellow", () => {
+  it("Alien City preview preferred yellow swaps only the player slot on default palette", () => {
     const YELLOW = "#ffff99";
     const acityHints = [
       { num: 1, default: 1 },
@@ -474,8 +457,8 @@ describe("resolveCustomizePreviewPalette", () => {
       metaGame: "acity",
       customizationHints: acityHints,
     });
-    expect(result?.[3]).toBe("#000");
+    expect(result?.[3]).toBe("#ffff99");
     expect(result?.[4]).toBe(YELLOW);
-    expect(result?.[5]).toBe("#000");
+    expect(result?.[5]).toBe("#ff7f00");
   });
 });

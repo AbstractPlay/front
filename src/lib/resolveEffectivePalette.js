@@ -38,32 +38,6 @@ export function padPalette(palette) {
   return padded;
 }
 
-/**
- * Hint defaults may be hex strings or 1-based palette indices (standard renderer colours).
- */
-export function normalizeHintDefault(hintDefault) {
-  if (typeof hintDefault === "number" && hintDefault >= 1 && hintDefault <= PALETTE_SIZE) {
-    return DEFAULT_RENDERER_PALETTE[hintDefault - 1];
-  }
-  return hintDefault;
-}
-
-export function mergeGameinfoDefaults(effective, customizationHints = []) {
-  const result = [...effective];
-  for (const hint of customizationHints) {
-    const idx = hint.num - 1;
-    if (
-      idx >= 0 &&
-      idx < result.length &&
-      result[idx] == null &&
-      hint.default != null
-    ) {
-      result[idx] = normalizeHintDefault(hint.default);
-    }
-  }
-  return result;
-}
-
 /** Fill remaining null slots from the standard renderer palette. */
 export function backfillDefaultPalette(effective) {
   const result = [...effective];
@@ -130,7 +104,7 @@ export function getPlayerSlots({ engine, numPlayers, customizationHints = [] }) 
 }
 
 /**
- * Renderer palette slot for the viewer's seat (engine primary; hints + seat fallback).
+ * Renderer palette slot for the viewer's seat (engine primary; hint `player` + seat fallback).
  */
 export function resolveMySlot({
   engine,
@@ -184,15 +158,17 @@ export function resolveEffectivePalette({
   const preferredColour = resolvePreferredColour(globalMe, metaGame);
 
   let basePalette = scope.palette;
-  if (!basePalette || basePalette.length === 0) {
+  const hasExplicitPalette =
+    basePalette && Array.isArray(basePalette) && basePalette.length > 0;
+
+  if (!hasExplicitPalette) {
     if (!preferredColour) {
       return null;
     }
-    basePalette = [];
+    basePalette = [...DEFAULT_RENDERER_PALETTE];
   }
 
   let effective = padPalette(basePalette);
-  effective = mergeGameinfoDefaults(effective, customizationHints);
   effective = backfillDefaultPalette(effective);
 
   if (!preferredColour || isParticipant < 0) {
