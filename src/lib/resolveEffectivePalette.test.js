@@ -1,3 +1,4 @@
+import { gameinfo } from "@abstractplay/gameslib";
 import { describe, expect, it } from "vitest";
 import {
   applyPreferredColourSwap,
@@ -395,19 +396,44 @@ describe("resolveEffectivePalette", () => {
     expect(result[5]).toBe("#ff7f00");
   });
 
-  it("Zertz global preferred colour uses default palette only (no hint defaults)", () => {
+  it("empty palette ignores customization hint defaults (including context tokens)", () => {
     const YELLOW = "#ffff99";
     const result = resolveEffectivePalette({
       globalMe: globalMeWith({
         _default: { palette: [], preferredColour: YELLOW },
       }),
-      metaGame: "zertz",
-      isParticipant: 0,
+      metaGame: "bide",
+      isParticipant: -1,
       numPlayers: 2,
+      customizationHints: [
+        { num: 4, default: "_context_board" },
+        { num: 5, default: "_context_strokes" },
+      ],
     });
     expect(result).toEqual([...DEFAULT_RENDERER_PALETTE]);
     expect(result.every((c) => !String(c).startsWith("_context_"))).toBe(true);
   });
+
+  it.skipIf(!gameinfo.has("zertz"))(
+    "Zertz (experimental): global preferred colour with empty palette",
+    () => {
+      const YELLOW = "#ffff99";
+      const result = resolveEffectivePalette({
+        globalMe: globalMeWith({
+          _default: { palette: [], preferredColour: YELLOW },
+        }),
+        metaGame: "zertz",
+        isParticipant: 0,
+        numPlayers: 2,
+      });
+      expect(result.every((c) => !String(c).startsWith("_context_"))).toBe(
+        true
+      );
+      if (gameinfo.get("zertz").flags?.includes("shared-pieces")) {
+        expect(result).toEqual([...DEFAULT_RENDERER_PALETTE]);
+      }
+    }
+  );
 });
 
 describe("resolveCustomizePreviewPalette", () => {
