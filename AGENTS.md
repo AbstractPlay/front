@@ -49,9 +49,9 @@ Play-page bugs: add a contract object (`metaGame`, `state`, `move`, expected par
 
 ## Internationalization
 
-- Author UI copy in **`public/locales/en/apfront.json`** only.
+- Author UI copy in **`public/locales/en/apfront.json`** only. Use **nested objects** for namespaced keys (`PlayerPersonalNote: { modalTitle: … }`), not flat `"PlayerPersonalNote.modalTitle"` keys — see [gameslib `AGENTS.md` — Internationalization](https://github.com/AbstractPlay/gameslib/blob/develop/AGENTS.md#internationalization).
 - `apgames` / `apresults` English are synced from gameslib via `sync-locales`; do not edit non-English under `public/locales/`.
-- Plural keys: `_one` / `_other`, not `piece(s)`.
+- Plural keys: `_one` / `_other`, not `piece(s)`. After English edits: `npm run prune-locales`, `npm run translate`, commit `public/locales/**` and `locale-src/**`.
 - [docs/subsystems/i18n.md](docs/subsystems/i18n.md).
 
 ## Documentation

@@ -41,6 +41,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Lab playground (Residuel):** alternate opening footprints at ply 0 commit as variations instead of failing silently when `sameMove` cannot compare against the main-line opening.
 - **Challenge opponent picker:** Match and activity filters on the player picker are no longer tied to standing-challenge list filters on `/challenges/:game` (e.g. Zertz).
 - **Customize (global):** An empty palette with only a preferred colour no longer merges gameinfo customization hint defaults into renderer `colours` (fixes Zertz and similar games crashing on `_context_*` tokens); the standard renderer palette is used instead.
+- **i18n:** `PlayerPersonalNote` and `competitionInvite` English keys are nested objects so machine translation updates managed locale files (not only `locale-src` sidecars).
 
 ### Removed
 
