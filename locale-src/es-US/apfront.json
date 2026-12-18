@@ -4529,7 +4529,7 @@
   },
   "competitionInvite.retryAfter": {
     "src": "You can try again after {{when}}.",
-    "out": "Puedes intentar de nuevo después de {{when}}."
+    "out": "Puedes intentarlo de nuevo después de {{when}}."
   },
   "competitionInvite.sent": {
     "src": "Invitation sent.",
