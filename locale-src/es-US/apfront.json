@@ -715,6 +715,22 @@
     "src": "{{game}} — Arena table",
     "out": "{{game}} — Mesa de arena"
   },
+  "Arena.tableTitlePrefix.alert": {
+    "src": "(!)",
+    "out": "(!)"
+  },
+  "Arena.tableTitlePrefix.joined": {
+    "src": "(Joined)",
+    "out": "(Unido)"
+  },
+  "Arena.tableTitlePrefix.ready": {
+    "src": "(Ready)",
+    "out": "(Listo)"
+  },
+  "Arena.tableTitlePrefix.starting": {
+    "src": "(Starting…)",
+    "out": "(Iniciando…)"
+  },
   "Arena.tcDescription": {
     "src": "Fischer {{label}}, hard clock.",
     "out": "Fischer {{label}}, reloj estricto."

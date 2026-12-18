@@ -1108,6 +1108,12 @@
     "actionFailed": "Arena action failed.",
     "loadingTable": "Loading table…",
     "tableTitle": "{{game}} — Arena table",
+    "tableTitlePrefix": {
+      "joined": "(Joined)",
+      "ready": "(Ready)",
+      "alert": "(!)",
+      "starting": "(Starting…)"
+    },
     "backToLobby": "Back to Arena",
     "tableTc": "Time control: {{tc}} ({{label}} Fischer)",
     "seats": "Seats",
