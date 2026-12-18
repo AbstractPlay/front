@@ -467,6 +467,17 @@
   "GameIsOver2_reason": "La partida ha terminado. Los siguientes jugadores ganaron: {{winners}} y {{lastWinner}}. {{reason}}",
   "GameIsOver_reason": "La partida ha terminado. {{reason}}",
   "GameNoteModal": "Nota del juego",
+  "PlayerPersonalNote": {
+    "modalTitle": "Nota privada del jugador",
+    "privacyBlurb": "Solo tú puedes ver esta nota. Es sobre este jugador, no sobre una partida específica.",
+    "placeholder": "Nota en Markdown…",
+    "preview": "Vista previa",
+    "save": "Guardar nota",
+    "clear": "Borrar nota",
+    "loadFailed": "No se pudo cargar tu nota.",
+    "saveFailed": "No se pudo guardar tu nota.",
+    "gameIndicatorTitle": "Ver tu nota privada sobre este jugador"
+  },
   "Games": "Juegos",
   "GameSummary": "Registro del chat",
   "GameComments": "Comentarios de movimientos",
@@ -707,6 +718,11 @@
   "InAppNotifyLabel-feedbackNew": "Nuevos comentarios recibidos",
   "InAppNotifyLabel-announcements": "Anuncios del sitio",
   "InAppNotifyLabel-bots": "Alertas de bots",
+  "competitionInvite": {
+    "invitePlayer": "Invitar jugador",
+    "sent": "Invitación enviada.",
+    "retryAfter": "Puedes volver a intentarlo después de {{when}}."
+  },
   "NotifyLabel-announcements": "Anuncios del sitio",
   "NoWaitingResponse": "No hay desafíos esperando la respuesta del oponente",
   "NoYourMove": "No hay juegos esperando tu movimiento.",
@@ -1092,6 +1108,12 @@
     "actionFailed": "Error en la acción de arena.",
     "loadingTable": "Cargando mesa…",
     "tableTitle": "{{game}} — Mesa de arena",
+    "tableTitlePrefix": {
+      "joined": "(Unido)",
+      "ready": "(Listo)",
+      "alert": "(!)",
+      "starting": "(Iniciando…)"
+    },
     "backToLobby": "Volver a la Arena",
     "tableTc": "Control de tiempo: {{tc}} (Fischer {{label}})",
     "seats": "Asientos",
@@ -2775,21 +2797,5 @@
         "planets": "Planetas"
       }
     }
-  },
-  "PlayerPersonalNote": {
-    "clear": "Borrar nota",
-    "gameIndicatorTitle": "Ver tu nota privada sobre este jugador",
-    "loadFailed": "No se pudo cargar tu nota.",
-    "modalTitle": "Nota privada del jugador",
-    "placeholder": "Nota en Markdown…",
-    "preview": "Vista previa",
-    "privacyBlurb": "Solo tú puedes ver esta nota. Es sobre este jugador, no sobre una partida específica.",
-    "save": "Guardar nota",
-    "saveFailed": "No se pudo guardar tu nota."
-  },
-  "competitionInvite": {
-    "invitePlayer": "Invitar jugador",
-    "retryAfter": "Puedes volver a intentarlo después de {{when}}.",
-    "sent": "Invitación enviada."
   }
 }

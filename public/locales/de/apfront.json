@@ -467,6 +467,17 @@
   "GameIsOver2_reason": "Das Spiel ist beendet. Die folgenden Spieler haben gewonnen: {{winners}} und {{lastWinner}}. {{reason}}",
   "GameIsOver_reason": "Das Spiel ist beendet. {{reason}}",
   "GameNoteModal": "Spielnotiz",
+  "PlayerPersonalNote": {
+    "modalTitle": "Private Spielernotiz",
+    "privacyBlurb": "Nur du kannst diese Notiz sehen. Sie bezieht sich auf diesen Spieler, nicht auf ein bestimmtes Spiel.",
+    "placeholder": "Markdown-Notiz…",
+    "preview": "Vorschau",
+    "save": "Notiz speichern",
+    "clear": "Notiz löschen",
+    "loadFailed": "Deine Notiz konnte nicht geladen werden.",
+    "saveFailed": "Deine Notiz konnte nicht gespeichert werden.",
+    "gameIndicatorTitle": "Deine private Notiz zu diesem Spieler anzeigen"
+  },
   "Games": "Spiele",
   "GameSummary": "Chat-Protokoll",
   "GameComments": "Zugkommentare",
@@ -707,6 +718,11 @@
   "InAppNotifyLabel-feedbackNew": "Neue Feedback-Einsendungen",
   "InAppNotifyLabel-announcements": "Website-Ankündigungen",
   "InAppNotifyLabel-bots": "Bot-Benachrichtigungen",
+  "competitionInvite": {
+    "invitePlayer": "Spieler einladen",
+    "sent": "Einladung gesendet.",
+    "retryAfter": "Du kannst es nach {{when}} erneut versuchen."
+  },
   "NotifyLabel-announcements": "Website-Ankündigungen",
   "NoWaitingResponse": "Keine Herausforderungen, die auf eine Antwort des Gegners warten",
   "NoYourMove": "Keine Spiele warten auf deinen Zug.",
@@ -1092,6 +1108,12 @@
     "actionFailed": "Arena-Aktion fehlgeschlagen.",
     "loadingTable": "Lade Tisch…",
     "tableTitle": "{{game}} — Arena-Tisch",
+    "tableTitlePrefix": {
+      "joined": "(Beigetreten)",
+      "ready": "(Bereit)",
+      "alert": "(!)",
+      "starting": "(Startet…)"
+    },
     "backToLobby": "Zurück zur Arena",
     "tableTc": "Bedenkzeit: {{tc}} ({{label}} Fischer)",
     "seats": "Plätze",
@@ -2775,21 +2797,5 @@
         "planets": "Planeten"
       }
     }
-  },
-  "PlayerPersonalNote": {
-    "clear": "Notiz löschen",
-    "gameIndicatorTitle": "Deine private Notiz zu diesem Spieler anzeigen",
-    "loadFailed": "Deine Notiz konnte nicht geladen werden.",
-    "modalTitle": "Private Spielernotiz",
-    "placeholder": "Markdown-Notiz…",
-    "preview": "Vorschau",
-    "privacyBlurb": "Nur du kannst diese Notiz sehen. Sie bezieht sich auf diesen Spieler, nicht auf ein bestimmtes Spiel.",
-    "save": "Notiz speichern",
-    "saveFailed": "Deine Notiz konnte nicht gespeichert werden."
-  },
-  "competitionInvite": {
-    "invitePlayer": "Spieler einladen",
-    "retryAfter": "Du kannst es nach {{when}} erneut versuchen.",
-    "sent": "Einladung gesendet."
   }
 }

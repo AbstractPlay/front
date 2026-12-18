@@ -715,6 +715,22 @@
     "src": "{{game}} — Arena table",
     "out": "{{game}} — Table d'arène"
   },
+  "Arena.tableTitlePrefix.alert": {
+    "src": "(!)",
+    "out": "(!)"
+  },
+  "Arena.tableTitlePrefix.joined": {
+    "src": "(Joined)",
+    "out": "(Rejoint)"
+  },
+  "Arena.tableTitlePrefix.ready": {
+    "src": "(Ready)",
+    "out": "(Prêt)"
+  },
+  "Arena.tableTitlePrefix.starting": {
+    "src": "(Starting…)",
+    "out": "(Lancement…)"
+  },
   "Arena.tcDescription": {
     "src": "Fischer {{label}}, hard clock.",
     "out": "Fischer {{label}}, pendule stricte."
