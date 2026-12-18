@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useStore } from "../../stores";
 import { formatPlayerDisplayName } from "../Bots/botUtils";
+import PlayerPersonalNoteGameChip from "../PlayerPersonalNoteGameChip";
 import {
   buildStatusGlyphRenderOptions,
   isStatusGlyphLike,
@@ -54,6 +55,7 @@ function GameStatus({
   locked,
   setLocked,
   setRefresh,
+  openPlayerPersonalNote,
 }) {
   const globalMe = useStore((state) => state.globalMe);
   const allUsers = useStore((state) => state.users);
@@ -162,6 +164,10 @@ function GameStatus({
                             game.players[index],
                             allUsers
                           )}
+                          <PlayerPersonalNoteGameChip
+                            subjectId={game.players[index]?.id}
+                            onOpen={openPlayerPersonalNote}
+                          />
                         </td>
                         <td>
                           {Array.isArray(score)
@@ -208,6 +214,10 @@ function GameStatus({
                     </td>
                     <td>
                       {formatPlayerDisplayName(game.players[index], allUsers)}
+                      <PlayerPersonalNoteGameChip
+                        subjectId={game.players[index]?.id}
+                        onOpen={openPlayerPersonalNote}
+                      />
                     </td>
                     {stash.map((s, j) => (
                       <td

@@ -2987,6 +2987,42 @@
     "src": "Player is online",
     "out": "Le joueur est en ligne"
   },
+  "PlayerPersonalNote.clear": {
+    "src": "Clear note",
+    "out": "Effacer la note"
+  },
+  "PlayerPersonalNote.gameIndicatorTitle": {
+    "src": "View your private note about this player",
+    "out": "Consulter votre note privée sur ce joueur"
+  },
+  "PlayerPersonalNote.loadFailed": {
+    "src": "Could not load your note.",
+    "out": "Impossible de charger votre note."
+  },
+  "PlayerPersonalNote.modalTitle": {
+    "src": "Private player note",
+    "out": "Note privée sur le joueur"
+  },
+  "PlayerPersonalNote.placeholder": {
+    "src": "Markdown note…",
+    "out": "Note Markdown…"
+  },
+  "PlayerPersonalNote.preview": {
+    "src": "Preview",
+    "out": "Aperçu"
+  },
+  "PlayerPersonalNote.privacyBlurb": {
+    "src": "Only you can see this note. It is about this player, not a specific game.",
+    "out": "Vous seul pouvez voir cette note. Elle concerne ce joueur et non une partie spécifique."
+  },
+  "PlayerPersonalNote.save": {
+    "src": "Save note",
+    "out": "Enregistrer la note"
+  },
+  "PlayerPersonalNote.saveFailed": {
+    "src": "Could not save your note.",
+    "out": "Impossible d'enregistrer votre note."
+  },
   "Players": {
     "src": "Players",
     "out": "Joueurs"
@@ -4489,11 +4525,11 @@
   },
   "competitionInvite.invitePlayer": {
     "src": "Invite player",
-    "out": "Inviter un joueur"
+    "out": "Inviter le joueur"
   },
   "competitionInvite.retryAfter": {
     "src": "You can try again after {{when}}.",
-    "out": "Vous pouvez réessayer après {{when}}."
+    "out": "Vous pourrez réessayer après {{when}}."
   },
   "competitionInvite.sent": {
     "src": "Invitation sent.",

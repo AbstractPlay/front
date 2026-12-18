@@ -30,6 +30,7 @@ import { buildDisplayNameSearchHaystack } from "../lib/displayNameSearch";
 import { queryMatchesHaystack } from "../lib/searchQuery";
 import { useSyncTablePageSize } from "../hooks/useTanstackTableEffects";
 import { ensureFullUserDirectory } from "../lib/fetchUserNames";
+import PlayerPersonalNoteButton from "./PlayerPersonalNoteButton";
 
 const allSize = Number.MAX_SAFE_INTEGER;
 
@@ -287,6 +288,16 @@ function Players() {
       }),
     ];
     if (globalMe !== null) {
+      cols.push(
+        columnHelper.display({
+          id: "personalNote",
+          header: "",
+          enableSorting: false,
+          cell: (props) => (
+            <PlayerPersonalNoteButton subjectId={props.row.original.id} />
+          ),
+        })
+      );
       cols.push(
         columnHelper.display({
           id: "block",

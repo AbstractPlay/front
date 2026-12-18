@@ -5,6 +5,7 @@ import MoveEntryField from "./MoveEntryField";
 import { GameFactory } from "@abstractplay/gameslib";
 import { useStore } from "../../stores";
 import { formatPlayerDisplayName, isClientBotTurn } from "../Bots/botUtils";
+import PlayerPersonalNoteGameChip from "../PlayerPersonalNoteGameChip";
 import { getPendingSubmitMove } from "../../lib/GameMove/submitMove";
 import Modal from "../Modal";
 import i18n from "../../i18n";
@@ -401,7 +402,13 @@ function MoveEntry(props) {
                   return (
                     <Fragment key={`player${ind}`}>
                       <tr style={onClock ? { fontWeight: "bolder" } : undefined}>
-                        <td>{formatPlayerDisplayName(p, allUsers)}</td>
+                        <td>
+                          {formatPlayerDisplayName(p, allUsers)}
+                          <PlayerPersonalNoteGameChip
+                            subjectId={p.id}
+                            onOpen={props.openPlayerPersonalNote}
+                          />
+                        </td>
                         <td>
                           {showMilliseconds(remainingMs)}
                           <PlayerOnlineIcon playerId={p.id} />

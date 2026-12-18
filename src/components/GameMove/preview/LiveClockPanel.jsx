@@ -3,9 +3,11 @@ import { useStore } from "../../../stores";
 import { getLivePlayerClockChips, isPlayerIndexOnMove } from "./moveEntryUtils";
 import PlayerOnlineIcon from "./PlayerOnlineIcon";
 import PlayerVacationPauseIcon from "./PlayerVacationPauseIcon";
+import PlayerPersonalNoteGameChip from "../../PlayerPersonalNoteGameChip";
 
 function LiveClockPanel({ session, variant = "sidebar" }) {
-  const { t, game, liveClockTicking, liveClockNow } = session;
+  const { t, game, liveClockTicking, liveClockNow, openPlayerPersonalNote } =
+    session;
   const liveToMove = game?.toMove ?? "";
   const users = useStore((state) => state.users);
   const [localNow, setLocalNow] = useState(() => Date.now());
@@ -58,6 +60,10 @@ function LiveClockPanel({ session, variant = "sidebar" }) {
           >
             <span className="game-move-live-context__clock-name">
               {chip.label}
+              <PlayerPersonalNoteGameChip
+                subjectId={chip.playerId}
+                onOpen={openPlayerPersonalNote}
+              />
               <PlayerOnlineIcon
                 playerId={chip.playerId}
                 className="game-move-player-online--chip"
