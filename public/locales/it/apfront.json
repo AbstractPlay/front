@@ -2775,5 +2775,21 @@
         "planets": "Pianeti"
       }
     }
+  },
+  "PlayerPersonalNote": {
+    "clear": "Cancella nota",
+    "gameIndicatorTitle": "Visualizza la tua nota privata su questo giocatore",
+    "loadFailed": "Impossibile caricare la nota.",
+    "modalTitle": "Nota privata sul giocatore",
+    "placeholder": "Nota in Markdown…",
+    "preview": "Anteprima",
+    "privacyBlurb": "Solo tu puoi vedere questa nota. Riguarda questo giocatore, non una partita specifica.",
+    "save": "Salva nota",
+    "saveFailed": "Impossibile salvare la nota."
+  },
+  "competitionInvite": {
+    "invitePlayer": "Invita giocatore",
+    "retryAfter": "Puoi riprovare dopo {{when}}.",
+    "sent": "Invito inviato."
   }
 }

@@ -2775,5 +2775,21 @@
         "planets": "Planeten"
       }
     }
+  },
+  "PlayerPersonalNote": {
+    "clear": "Notiz löschen",
+    "gameIndicatorTitle": "Deine private Notiz zu diesem Spieler anzeigen",
+    "loadFailed": "Deine Notiz konnte nicht geladen werden.",
+    "modalTitle": "Private Spielernotiz",
+    "placeholder": "Markdown-Notiz…",
+    "preview": "Vorschau",
+    "privacyBlurb": "Nur du kannst diese Notiz sehen. Sie bezieht sich auf diesen Spieler, nicht auf ein bestimmtes Spiel.",
+    "save": "Notiz speichern",
+    "saveFailed": "Deine Notiz konnte nicht gespeichert werden."
+  },
+  "competitionInvite": {
+    "invitePlayer": "Spieler einladen",
+    "retryAfter": "Du kannst es nach {{when}} erneut versuchen.",
+    "sent": "Einladung gesendet."
   }
 }
