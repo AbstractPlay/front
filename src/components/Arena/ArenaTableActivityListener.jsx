@@ -72,7 +72,7 @@ export default function ArenaTableActivityListener() {
         return;
       }
       const table = arenaTableFromActivityDetail(detail);
-      if (!table || isViewingArenaTableRoute(pathnameRef.current, table)) {
+      if (!table) {
         return;
       }
       const type = detail.event;
@@ -82,7 +82,9 @@ export default function ArenaTableActivityListener() {
       if (!detail.actorUserId) {
         return;
       }
-      showEventToast({ type, userId: detail.actorUserId }, table);
+      if (!isViewingArenaTableRoute(pathnameRef.current, table)) {
+        showEventToast({ type, userId: detail.actorUserId }, table);
+      }
       window.dispatchEvent(
         new CustomEvent("refresh-arena-table", {
           detail: { tableId: table.tableId },

@@ -36,6 +36,7 @@ import {
 import ArenaLaunchSyncAbort from "./ArenaLaunchSyncAbort";
 import ArenaRealtimeConnectionNotice from "./ArenaRealtimeConnectionNotice";
 import { useRealtimeConnectionReady } from "../../hooks/useRealtimeConnectionReady";
+import { formatArenaTableDocumentTitle } from "../../lib/arena/arenaTableTabTitle";
 import "./arena.css";
 
 export default function ArenaTableLobby() {
@@ -344,9 +345,17 @@ export default function ArenaTableLobby() {
     table.state === "seated" ||
     table.state === "launching";
 
+  const baseTableTitle = t("Arena.tableTitle", { game: gameName });
+  const documentTitle = formatArenaTableDocumentTitle({
+    table,
+    viewerUserId: globalMe?.id,
+    baseTitle: baseTableTitle,
+    t,
+  });
+
   return (
     <>
-      <PageHelmet title={t("Arena.tableTitle", { game: gameName })} />
+      <PageHelmet title={documentTitle} />
       <article className="content">
         <p className="has-text-centered">
           <Link to={arenaLandingPath()}>{t("Arena.backToLobby")}</Link>
