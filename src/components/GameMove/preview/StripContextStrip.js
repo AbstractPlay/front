@@ -9,12 +9,20 @@ import LastMoveChip from "./LastMoveChip";
 import LayoutPickerTrigger from "../LayoutPickerTrigger";
 import PlayerOnlineIcon from "./PlayerOnlineIcon";
 import PlayerVacationPauseIcon from "./PlayerVacationPauseIcon";
+import PlayerPersonalNoteGameChip from "../../PlayerPersonalNoteGameChip";
 
 const MOBILE_PANEL_MAX_WIDTH = 768;
 
 function StripContextStrip({ session, layoutContext }) {
-  const { t, handleNextGame, game, metaGame, liveClockTicking, liveClockNow } =
-    session;
+  const {
+    t,
+    handleNextGame,
+    game,
+    metaGame,
+    liveClockTicking,
+    liveClockNow,
+    openPlayerPersonalNote,
+  } = session;
   const liveToMove = game?.toMove ?? "";
   const users = useStore((state) => state.users);
   const [localNow, setLocalNow] = useState(() => Date.now());
@@ -82,6 +90,10 @@ function StripContextStrip({ session, layoutContext }) {
           >
             <span className="game-move-strip-context__clock-name">
               {chip.label}
+              <PlayerPersonalNoteGameChip
+                subjectId={chip.playerId}
+                onOpen={openPlayerPersonalNote}
+              />
               <PlayerOnlineIcon
                 playerId={chip.playerId}
                 className="game-move-player-online--chip"

@@ -19,7 +19,10 @@ import Joyride from "react-joyride";
 import PageLoading from "../shared/PageLoading";
 import LayoutPickerTrigger from "./LayoutPickerTrigger";
 import MetaGameLinks from "../shared/MetaGameLinks";
-import { buildMoveEntryProps } from "../../lib/GameMove/gameMoveLayoutHelpers";
+import {
+  buildMoveEntryProps,
+} from "../../lib/GameMove/gameMoveLayoutHelpers";
+import PlayerPersonalNoteModal from "../PlayerPersonalNoteModal";
 import { isNarrowViewport } from "../../lib/viewport";
 import { normalizePlayMobileOrder } from "../../lib/GameMove/playMobileOrder";
 
@@ -142,6 +145,9 @@ export default function GameMoveClassicLayout({ session }) {
     interimNote,
     interimNoteSetter,
     handleNoteUpdate,
+    playerPersonalNoteSubjectId,
+    playerPersonalNoteSubjectIdSetter,
+    openPlayerPersonalNote,
     showCustomCSS,
     saveCustomCSS,
     newCSS,
@@ -429,6 +435,7 @@ export default function GameMoveClassicLayout({ session }) {
                         engine={engineRef.current}
                         gameRec={gameRec}
                         globalMe={globalMe}
+                        openPlayerPersonalNote={openPlayerPersonalNote}
                       />
                     ) : key === "chat" ? (
                       <>
@@ -474,6 +481,7 @@ export default function GameMoveClassicLayout({ session }) {
                   locked={locked}
                   setLocked={setLocked}
                   setRefresh={setRefresh}
+                  openPlayerPersonalNote={openPlayerPersonalNote}
                 />
               </div>
               <div className="tourMove">
@@ -582,6 +590,7 @@ export default function GameMoveClassicLayout({ session }) {
                   engine={engineRef.current}
                   gameRec={gameRec}
                   globalMe={globalMe}
+                  openPlayerPersonalNote={openPlayerPersonalNote}
                 />
               </div>
               <div style={{ paddingTop: "1em" }} className="tourChat">
@@ -1003,6 +1012,12 @@ export default function GameMoveClassicLayout({ session }) {
             </label>
           </div>
         </Modal>
+        <PlayerPersonalNoteModal
+          show={playerPersonalNoteSubjectId != null}
+          subjectId={playerPersonalNoteSubjectId}
+          onClose={() => playerPersonalNoteSubjectIdSetter(null)}
+          setError={setError}
+        />
       </article>
     </>
   );

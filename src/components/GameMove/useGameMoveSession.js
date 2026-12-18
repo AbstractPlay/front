@@ -215,6 +215,13 @@ export function useGameMoveSession(props) {
   const [showGameDetails, showGameDetailsSetter] = useState(false);
   const [showGameDump, showGameDumpSetter] = useState(false);
   const [showGameNote, showGameNoteSetter] = useState(false);
+  const [playerPersonalNoteSubjectId, playerPersonalNoteSubjectIdSetter] =
+    useState(null);
+  const openPlayerPersonalNote = useCallback((subjectId) => {
+    if (subjectId) {
+      playerPersonalNoteSubjectIdSetter(subjectId);
+    }
+  }, []);
   const [showInject, showInjectSetter] = useState(false);
   const [injectedState, injectedStateSetter] = useState("");
   const [userSettings, userSettingsSetter] = useState();
@@ -1960,6 +1967,9 @@ export function useGameMoveSession(props) {
     gameRef,
     explorationRef,
     handleGameMoveClickRef,
+    disabled:
+      playerPersonalNoteSubjectId != null ||
+      showGameNote,
   });
 
   function handleReset() {
@@ -3701,6 +3711,9 @@ export function useGameMoveSession(props) {
     interimNote,
     interimNoteSetter,
     handleNoteUpdate,
+    playerPersonalNoteSubjectId,
+    playerPersonalNoteSubjectIdSetter,
+    openPlayerPersonalNote,
     showCustomCSS,
     saveCustomCSS,
     newCSS,

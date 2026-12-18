@@ -132,6 +132,7 @@ export function buildMoveEntryProps(session, { forceUndoRight = false } = {}) {
     setMoveDraft,
     commitMoveDraft,
     handleTextareaModeChange,
+    openPlayerPersonalNote,
   } = session;
 
   const busy = submitting || teachingBusy;
@@ -158,6 +159,7 @@ export function buildMoveEntryProps(session, { forceUndoRight = false } = {}) {
     commitMoveDraft,
     onTextareaModeChange: handleTextareaModeChange,
     clockDisplayNow: clockDisplayNow(session),
+    openPlayerPersonalNote,
   };
 }
 
@@ -201,6 +203,7 @@ export function buildGameStatusProps(session) {
     locked,
     setLocked,
     setRefresh,
+    openPlayerPersonalNote,
   } = session;
 
   return {
@@ -212,6 +215,7 @@ export function buildGameStatusProps(session) {
     locked,
     setLocked,
     setRefresh,
+    openPlayerPersonalNote,
   };
 }
 
@@ -228,6 +232,7 @@ export function buildGameMovesProps(session) {
     handleTeachPositionChallenge,
     engineRef,
     gameRec,
+    openPlayerPersonalNote,
   } = session;
 
   const moveTableMe = sessionPlayerMe ?? globalMe;
@@ -244,6 +249,7 @@ export function buildGameMovesProps(session) {
     engine: engineRef?.current,
     gameRec,
     globalMe: moveTableMe,
+    openPlayerPersonalNote,
   };
 }
 

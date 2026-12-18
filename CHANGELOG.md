@@ -9,10 +9,11 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 **Monthly batching (agents):** Use **one** `## [1.0.0-ci] - YYYY-MM-DD` header per calendar month. Before editing, search this file for `- YYYY-MM-` (today’s year-month); if a section exists, append bullets under `### Added` / `### Changed` / `### Fixed` there and set that header’s date to today — do **not** add a second `##` for the same month. A new ship day is not a new section.
 
-## [1.0.0-ci] - 2026-12-17
+## [1.0.0-ci] - 2026-12-18
 
 ### Added
 
+- **Players:** Private Markdown notes about other players — notepad on `/players` and profiles; highlighted icon on game pages when a note exists (view/edit only, not create from play).
 - **Statistics:** **Ladders** tab at `/stats/ladders` — dominance, defense streaks, tenure, upsets, leapfrog, volatility, activity, and multi-board leaderboards from nightly `ladderStats` (hidden when absent).
 - **About:** Build tags show installed `@abstractplay/gameslib` and `@abstractplay/renderer` versions alongside the front package version.
 - **i18n:** `merge-weblate-branch` imports only locale files reported by `check-weblate-branch` review, not the entire `public/locales/` tree (fixes accidental overwrite of develop-only English keys when Weblate changed a single language).
@@ -40,6 +41,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Lab playground (Residuel):** alternate opening footprints at ply 0 commit as variations instead of failing silently when `sameMove` cannot compare against the main-line opening.
 - **Challenge opponent picker:** Match and activity filters on the player picker are no longer tied to standing-challenge list filters on `/challenges/:game` (e.g. Zertz).
 - **Customize (global):** An empty palette with only a preferred colour no longer merges gameinfo customization hint defaults into renderer `colours` (fixes Zertz and similar games crashing on `_context_*` tokens); the standard renderer palette is used instead.
+- **i18n:** `PlayerPersonalNote` and `competitionInvite` English keys are nested objects so machine translation updates managed locale files (not only `locale-src` sidecars).
 
 ### Removed
 

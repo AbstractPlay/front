@@ -23,6 +23,7 @@ import {
 } from "../../lib/playerProfileSections";
 import GlickoHint from "../shared/GlickoHint";
 import GlickoDisplayNote from "../shared/GlickoDisplayNote";
+import PlayerPersonalNoteButton from "../PlayerPersonalNoteButton";
 
 function ActivitySparkline({ values, count = 12 }) {
   const recent = getRecentActivitySparklineWeeks(values, count);
@@ -195,6 +196,11 @@ function Hero({ handleChallenge }) {
               </div>
             ) : null}
             {hasGlickoStats ? <GlickoDisplayNote /> : null}
+          </div>
+        ) : null}
+        {globalMe && user?.id && globalMe.id !== user.id ? (
+          <div className="player-hero-note has-text-centered">
+            <PlayerPersonalNoteButton subjectId={user.id} />
           </div>
         ) : null}
         {canChallenge ? (

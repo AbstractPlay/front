@@ -8,6 +8,7 @@ import ClipboardCopy from "../../../lib/ClipboardCopy";
 import { getFocusNode } from "../../../lib/GameMove/exploration";
 import MetaGameLinks from "../../shared/MetaGameLinks";
 import ChallengeEntryModals from "../../ChallengeEntryModals";
+import PlayerPersonalNoteModal from "../../PlayerPersonalNoteModal";
 
 export default function GameMoveLayoutModals({ session }) {
   const {
@@ -65,6 +66,8 @@ export default function GameMoveLayoutModals({ session }) {
     interimNote,
     interimNoteSetter,
     handleNoteUpdate,
+    playerPersonalNoteSubjectId,
+    playerPersonalNoteSubjectIdSetter,
     showCustomCSS,
     showCustomCSSSetter,
     saveCustomCSS,
@@ -430,6 +433,12 @@ export default function GameMoveLayoutModals({ session }) {
           </label>
         </div>
       </Modal>
+      <PlayerPersonalNoteModal
+        show={playerPersonalNoteSubjectId != null}
+        subjectId={playerPersonalNoteSubjectId}
+        onClose={() => playerPersonalNoteSubjectIdSetter(null)}
+        setError={setError}
+      />
     </>
   );
 }
