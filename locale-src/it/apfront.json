@@ -2997,7 +2997,7 @@
   },
   "PlayerPersonalNote.loadFailed": {
     "src": "Could not load your note.",
-    "out": "Impossibile caricare la tua nota."
+    "out": "Impossibile caricare la nota."
   },
   "PlayerPersonalNote.modalTitle": {
     "src": "Private player note",
@@ -3013,7 +3013,7 @@
   },
   "PlayerPersonalNote.privacyBlurb": {
     "src": "Only you can see this note. It is about this player, not a specific game.",
-    "out": "Solo tu puoi vedere questa nota. È relativa a questo giocatore, non a una partita specifica."
+    "out": "Solo tu puoi vedere questa nota. Riguarda questo giocatore, non una partita specifica."
   },
   "PlayerPersonalNote.save": {
     "src": "Save note",
@@ -3021,7 +3021,7 @@
   },
   "PlayerPersonalNote.saveFailed": {
     "src": "Could not save your note.",
-    "out": "Impossibile salvare la tua nota."
+    "out": "Impossibile salvare la nota."
   },
   "Players": {
     "src": "Players",
