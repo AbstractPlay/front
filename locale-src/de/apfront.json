@@ -2987,6 +2987,42 @@
     "src": "Player is online",
     "out": "Spieler ist online"
   },
+  "PlayerPersonalNote.clear": {
+    "src": "Clear note",
+    "out": "Notiz löschen"
+  },
+  "PlayerPersonalNote.gameIndicatorTitle": {
+    "src": "View your private note about this player",
+    "out": "Deine private Notiz zu diesem Spieler anzeigen"
+  },
+  "PlayerPersonalNote.loadFailed": {
+    "src": "Could not load your note.",
+    "out": "Deine Notiz konnte nicht geladen werden."
+  },
+  "PlayerPersonalNote.modalTitle": {
+    "src": "Private player note",
+    "out": "Private Spielernotiz"
+  },
+  "PlayerPersonalNote.placeholder": {
+    "src": "Markdown note…",
+    "out": "Markdown-Notiz…"
+  },
+  "PlayerPersonalNote.preview": {
+    "src": "Preview",
+    "out": "Vorschau"
+  },
+  "PlayerPersonalNote.privacyBlurb": {
+    "src": "Only you can see this note. It is about this player, not a specific game.",
+    "out": "Nur du kannst diese Notiz sehen. Sie bezieht sich auf diesen Spieler, nicht auf ein bestimmtes Spiel."
+  },
+  "PlayerPersonalNote.save": {
+    "src": "Save note",
+    "out": "Notiz speichern"
+  },
+  "PlayerPersonalNote.saveFailed": {
+    "src": "Could not save your note.",
+    "out": "Deine Notiz konnte nicht gespeichert werden."
+  },
   "Players": {
     "src": "Players",
     "out": "Spieler"

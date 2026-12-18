@@ -16,6 +16,7 @@ import {
 import { compareStrings } from "../../lib/compareStrings";
 import { useStore } from "../../stores";
 import BotAwareName from "../Bots/BotAwareName";
+import PlayerPersonalNoteGameChip from "../PlayerPersonalNoteGameChip";
 import { ExplorationOutcomeIndicator } from "./ExplorationOutcomeIndicator.js";
 import {
   getRoundsForLayout,
@@ -225,6 +226,10 @@ function GameMoves(props) {
                 )}
                 <span className="playerName">
                   <BotAwareName id={p.id} name={p.name} users={allUsers} link />
+                  <PlayerPersonalNoteGameChip
+                    subjectId={p.id}
+                    onOpen={props.openPlayerPersonalNote}
+                  />
                 </span>
                 {i < game.numPlayers - 1 ? <span>,&nbsp;</span> : ""}
               </Fragment>
@@ -261,6 +266,10 @@ function GameMoves(props) {
                   name={playerRec.name}
                   users={allUsers}
                   link
+                />
+                <PlayerPersonalNoteGameChip
+                  subjectId={playerRec.id}
+                  onOpen={props.openPlayerPersonalNote}
                 />
               </span>
             </div>

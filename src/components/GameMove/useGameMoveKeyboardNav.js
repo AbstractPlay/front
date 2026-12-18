@@ -10,14 +10,20 @@ export function useGameMoveKeyboardNav({
   gameRef,
   explorationRef,
   handleGameMoveClickRef,
+  disabled = false,
 }) {
   const focusRef = useRef(focus);
   focusRef.current = focus;
   const handleGameMoveClickLatestRef = useRef(handleGameMoveClickRef.current);
   handleGameMoveClickLatestRef.current = handleGameMoveClickRef.current;
+  const disabledRef = useRef(disabled);
+  disabledRef.current = disabled;
 
   const onKeyDown = useCallback(
     (event) => {
+      if (disabledRef.current) {
+        return;
+      }
       const exploration = explorationRef.current?.nodes ?? null;
       const game = gameRef.current;
       const handleGameMoveClick = handleGameMoveClickLatestRef.current;

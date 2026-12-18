@@ -11,6 +11,7 @@ export const MOVE_TREE_KEYBOARD_INPUT_IDS = new Set([
   "playgroundMoveComment",
   "labSaveName",
   "labSaveNameUpdate",
+  "playerPersonalNoteInput",
 ]);
 
 export function isInsideMoveTreeKeyboardSkipRoot(activeElement) {
