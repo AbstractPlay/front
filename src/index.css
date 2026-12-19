@@ -1509,6 +1509,14 @@ th .player {
 
 .winningColorButton {
   display: inline-block;
+  cursor: pointer;
+  user-select: none;
+}
+
+.winningColorButton * {
+  cursor: inherit;
+  user-select: none;
+  pointer-events: none;
 }
 
 .error {
