@@ -2107,6 +2107,10 @@
     "src": "Game started",
     "out": "Partie commencée"
   },
+  "InAppNotifyLabel-ladderActive": {
+    "src": "Ladder is active",
+    "out": "Le ladder est actif"
+  },
   "InAppNotifyLabel-ladderBoot": {
     "src": "Removed from ladder",
     "out": "Retiré de l'échelle"
@@ -7346,6 +7350,10 @@
   "me.notifications.message.gameStart": {
     "src": "{{opponentName}} started a game of <gameLink>{{metaGame}}</gameLink> with you",
     "out": "{{opponentName}} a commencé une partie de {{metaGame}} avec vous"
+  },
+  "me.notifications.message.ladderActive": {
+    "src": "<ladderLink>{{displayName}}</ladderLink> is now active — challenges and matchmaking are open",
+    "out": "<ladderLink>{{displayName}}</ladderLink> est désormais actif — les défis et le matchmaking sont ouverts"
   },
   "me.notifications.message.ladderBoot": {
     "src": "You were removed from <ladderLink>{{metaGame}}</ladderLink>{{reasonSuffix}}",

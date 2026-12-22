@@ -31,6 +31,7 @@ export const IN_APP_NOTIFICATION_KEYS = [
   "ladderBoot",
   "ladderJoin",
   "ladderLeave",
+  "ladderActive",
   "feedbackReply",
   "feedbackStatus",
   "feedbackDeleted",
