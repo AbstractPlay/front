@@ -514,6 +514,16 @@ export function NotificationMessage({ body }) {
           }}
         />
       );
+    case "ladderActive":
+      return (
+        <Trans
+          i18nKey="me.notifications.message.ladderActive"
+          values={{ displayName: body.displayName ?? metaGame }}
+          components={{
+            ladderLink: <Link to={ladderDetailPathActive(body.ladderId)} />,
+          }}
+        />
+      );
     case "botMoveFailed":
       return (
         <>

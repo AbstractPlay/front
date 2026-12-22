@@ -9,7 +9,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 **Monthly batching (agents):** Use **one** `## [1.0.0-ci] - YYYY-MM-DD` header per calendar month. Before editing, search this file for `- YYYY-MM-` (today’s year-month); if a section exists, append bullets under `### Added` / `### Changed` / `### Fixed` there and set that header’s date to today — do **not** add a second `##` for the same month. A new ship day is not a new section.
 
-## [1.0.0-ci] - 2026-12-18
+## [1.0.0-ci] - 2026-12-22
 
 ### Added
 
@@ -22,6 +22,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Tournaments:** Registration detail at `/tournament/{id}` (participants, join/withdraw, invite) and **Visit** link on the open-registration list tab.
 - **Challenges:** New challenge modal shows a dismissible banner with joinable open-challenge counts for the selected game and variants (`open_challenge_counts`); links to the game’s open-challenges list.
 - **Ladders (OGS rank mode):** Hub leaderboard challenges only when `canChallenge`; defense slot/streak UI; membership activity log; in-app notification prefs/messages for `ladderRankChange` and `ladderBoot`.
+- **Ladders:** In-app notification when a ladder becomes active (`ladderActive` pref, message, and filter).
 - **Arena:** Table lobby browser tab title prefixes `(Joined)`, `(Ready)`, `(!)`, or `(Starting…)` when you are seated so crowded tab bars show opponent activity on the left; the on-page heading stays unchanged.
 
 ### Changed
