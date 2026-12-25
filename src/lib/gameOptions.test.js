@@ -140,7 +140,7 @@ describe("buildGameOptions", () => {
 
   it("excludes experimental games in production", () => {
     const experimental = [...gameinfo.values()].find((info) =>
-      info.flags.includes("experimental")
+      info.flags?.includes("experimental")
     );
     if (!experimental) {
       return;
