@@ -87,6 +87,8 @@ Backend semantics: [Games and moves](/backend/subsystems/games-and-moves/), [Rea
 
 Private and public move exploration (what-if analysis) lives in [`exploration.js`](../src/lib/GameMove/exploration.js). Users can branch from historical positions, comment on nodes, and publish exploration trees.
 
+**Persistence:** In-game private exploration saves go through [`saveExplorationScheduler.js`](../src/lib/GameMove/saveExplorationScheduler.js) — coalesced per game and move (trailing debounce with a max wait). Pending saves flush before `submit_move` and when leaving the game page. Post-game comments, publish merges, and version-conflict retries call `save_exploration` immediately.
+
 **Local replay (contributors):** frozen snapshots and `?replay=` on `/move` for seat-specific UI debugging — see [Game Move replay (local)](/front/guides/gamemove-replay/).
 
 ## Settings and display
