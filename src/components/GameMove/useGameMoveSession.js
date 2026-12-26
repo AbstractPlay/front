@@ -88,6 +88,11 @@ import {
   explorationTreeForSave,
 } from "../../lib/GameMove/exploration";
 import {
+  cancelSaveExplorationScheduler,
+  flushSaveExploration,
+  scheduleSaveExploration,
+} from "../../lib/GameMove/saveExplorationScheduler";
+import {
   processNewSettings,
   setupColors,
   resolveDisplay,
@@ -466,6 +471,13 @@ export function useGameMoveSession(props) {
       if (!isGameMovePageReload()) {
         clearSessionDisplayOverride(gameID);
       }
+    };
+  }, [gameID]);
+
+  useEffect(() => {
+    const id = gameID;
+    return () => {
+      void cancelSaveExplorationScheduler(id);
     };
   }, [gameID]);
   // these are the details that appear in the `i` icon modal
@@ -2578,7 +2590,7 @@ export function useGameMoveSession(props) {
     node.SetOutcome(mark);
     if (gameRef.current.gameOver)
       fixMoveOutcomes(explorationRef.current.nodes, focus.moveNumber);
-    saveExploration(
+    scheduleSaveExploration(
       explorationRef.current.nodes,
       focus.moveNumber + 1,
       game,
@@ -2700,6 +2712,7 @@ export function useGameMoveSession(props) {
         );
         const moveSentAt =
           moveQuery === "submit_arena_move" ? Date.now() : undefined;
+        await flushSaveExploration(gameRef.current.id);
         const res = await callAuthApi(moveQuery, {
           id: gameRef.current.id,
           metaGame: gameRef.current.metaGame,
@@ -2945,7 +2958,7 @@ export function useGameMoveSession(props) {
     foc.exPath.pop();
     if (gameRef.current.gameOver)
       fixMoveOutcomes(explorationRef.current.nodes, focus.moveNumber);
-    saveExploration(
+    scheduleSaveExploration(
       explorationRef.current.nodes,
       focus.moveNumber + 1,
       game,
@@ -2988,7 +3001,7 @@ export function useGameMoveSession(props) {
     // If already a premove, just toggle it off without confirmation
     if (node.premove) {
       node.SetPremove(false);
-      saveExploration(
+      scheduleSaveExploration(
         explorationRef.current.nodes,
         focus.moveNumber + 1,
         game,
@@ -3037,7 +3050,7 @@ export function useGameMoveSession(props) {
     showPremoveConfirmSetter(false);
     if (pendingPremoveAction && pendingPremoveAction.node) {
       pendingPremoveAction.node.SetPremove(true);
-      saveExploration(
+      scheduleSaveExploration(
         explorationRef.current.nodes,
         focus.moveNumber + 1,
         game,

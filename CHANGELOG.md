@@ -9,7 +9,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 **Monthly batching (agents):** Use **one** `## [1.0.0-ci] - YYYY-MM-DD` header per calendar month. Before editing, search this file for `- YYYY-MM-` (today’s year-month); if a section exists, append bullets under `### Added` / `### Changed` / `### Fixed` there and set that header’s date to today — do **not** add a second `##` for the same month. A new ship day is not a new section.
 
-## [1.0.0-ci] - 2026-12-22
+## [1.0.0-ci] - 2026-12-26
 
 ### Added
 
@@ -27,6 +27,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Changed
 
+- **Game move:** Coalesce `save_exploration` while analyzing branches (`saveExplorationScheduler`); flush before correspondence/arena submit and on page leave; comments and publish/conflict paths save immediately.
 - **Ladders:** Rank-only UI — removed match pool, pending accept flow, and points columns; dashboard and hub always show integer rank; outcome log shows rank shifts only.
 - **Ladders:** English list-page and shared intro copy (`Ladder.intro*`, create ladder help) describes OGS rank ladders; `/ladders/all` uses `introOgs`; player profile ladder module hides the points column when `rankMode=ogs`. Hub hides Challenge immediately after click; restores on API failure.
 - **Ladders (OGS rank mode):** When API returns `matchmaking.rankMode=ogs`, hide match pool and pending accept UX; auto-navigate to the game after challenge; dashboard table shows rank without pool/points columns; `introOgs` rules copy (dev API + rollover).
