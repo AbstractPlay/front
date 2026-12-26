@@ -13,8 +13,8 @@ import {
   createEngineAtFocus,
   invalidateExplorationSpineStates,
   fixMoveOutcomes,
-  saveExploration,
 } from "./exploration";
+import { scheduleSaveExploration } from "./saveExplorationScheduler";
 import {
   explorationMoveContext,
   explorationEngineMoveOpts,
@@ -552,7 +552,7 @@ function doView(
         const pos = node.AddChild(simMove ? move.move : m, gameEngineTmp);
         if (game.gameOver) fixMoveOutcomes(exploration, newfocus.moveNumber + 1);
         newfocus.exPath.push(pos);
-        saveExploration(
+        scheduleSaveExploration(
           exploration,
           newfocus.moveNumber + 1,
           game,
