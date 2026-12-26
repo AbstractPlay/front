@@ -34,6 +34,25 @@ describe("variantConstraints (gameslib)", () => {
     expect(map.get("scrambled")?.selectable).toBe(false);
   });
 
+  it("evaluateAvailability disables group-default sentinels gated by enabledWhen", () => {
+    const variants = [
+      { uid: "single", group: "length", default: true },
+      { uid: "multi-open", group: "length" },
+      {
+        uid: "#campaign-end",
+        group: "campaign-end",
+        default: true,
+        enabledWhen: { length: ["multi-open"] },
+      },
+    ];
+    expect(evaluateAvailability(variants, []).get("#campaign-end")?.selectable).toBe(
+      false,
+    );
+    expect(
+      evaluateAvailability(variants, ["multi-open"]).get("#campaign-end")?.selectable,
+    ).toBe(true);
+  });
+
   it("evaluateAvailability disables hex boards under scrambled (back-pressure)", () => {
     const map = evaluateAvailability(loaVariants, ["classic", "scrambled"]);
     expect(map.get("hex5")?.selectable).toBe(false);
