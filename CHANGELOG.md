@@ -9,7 +9,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 **Monthly batching (agents):** Use **one** `## [1.0.0-ci] - YYYY-MM-DD` header per calendar month. Before editing, search this file for `- YYYY-MM-` (today’s year-month); if a section exists, append bullets under `### Added` / `### Changed` / `### Fixed` there and set that header’s date to today — do **not** add a second `##` for the same month. A new ship day is not a new section.
 
-## [1.0.0-ci] - 2026-12-26
+## [1.0.0-ci] - 2026-12-28
 
 ### Added
 
@@ -24,6 +24,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Ladders (OGS rank mode):** Hub leaderboard challenges only when `canChallenge`; defense slot/streak UI; membership activity log; in-app notification prefs/messages for `ladderRankChange` and `ladderBoot`.
 - **Ladders:** In-app notification when a ladder becomes active (`ladderActive` pref, message, and filter).
 - **Arena:** Table lobby browser tab title prefixes `(Joined)`, `(Ready)`, `(!)`, or `(Starting…)` when you are seated so crowded tab bars show opponent activity on the left; the on-page heading stays unchanged.
+- **i18n:** Swedish (**Svenska**) in the footer language picker; game/EOG strings still fall back to English until gameslib ships `sv` bundles.
 
 ### Changed
 

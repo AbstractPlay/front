@@ -5,6 +5,7 @@ import fr from "javascript-time-ago/locale/fr.json";
 import de from "javascript-time-ago/locale/de.json";
 import it from "javascript-time-ago/locale/it.json";
 import es from "javascript-time-ago/locale/es.json";
+import sv from "javascript-time-ago/locale/sv.json";
 
 export const TIME_AGO_LOCALE_DATA_BY_FILE = {
   "en": en,
@@ -13,4 +14,5 @@ export const TIME_AGO_LOCALE_DATA_BY_FILE = {
   "de": de,
   "it": it,
   "es": es,
+  "sv": sv,
 };

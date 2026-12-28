@@ -1,4 +1,5 @@
 {
+  "404": "404 hittades inte",
   "About": "Om",
   "AccountLoginPassword": "Lösenord",
   "AccountPageLogin": "Logga in",
@@ -1658,7 +1659,6 @@
       "publicRivalriesOptIn": "Visa mitt namn i den offentliga rivalitetstabellen (båda spelarna måste välja det)"
     }
   },
-  "404": "404 hittades inte",
   "AccountBackHome": "Tillbaka till startsidan",
   "AccountLoginFieldsRequired": "Ange ditt inloggningsnamn och lösenord.",
   "AccountLoginHostedUiFallback": "Föredrar du den tidigare inloggningen?",

@@ -4,5 +4,6 @@
   { "code": "fr", "label": "Français" },
   { "code": "de", "label": "Deutsch" },
   { "code": "it", "label": "Italiano" },
-  { "code": "es", "label": "Español" }
+  { "code": "es", "label": "Español" },
+  { "code": "sv", "label": "Svenska" }
 ]
