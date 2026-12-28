@@ -313,16 +313,43 @@
     "refresh": "Uppdatera",
     "emptySeat": "Öppna",
     "realtimeConnection": {
-      "signIn": "Logga in"
+      "signIn": "Logga in",
+      "connecting": "Ansluter till tjänsten för direktspel …",
+      "reconnecting": "Direktanslutningen bröts. Platser, redostatus och synkronisering under arenaspel kräver en fungerande anslutning. Återansluter …",
+      "offline": "Du är inte ansluten till tjänsten för direktspel. Logga in och återanslut för att använda arenan.",
+      "actionBlockedHint": "Tillgängligt när direktanslutningen har återställts.",
+      "reconnectNow": "Återanslut nu"
     },
     "lobbyState": {
-      "open": "Öppna"
+      "open": "Öppna",
+      "seated": "På plats",
+      "launching": "Startar …",
+      "playing": "Pågår",
+      "ended": "Avslutat",
+      "abandoned": "Övergivet"
     },
     "feedback": {
       "unfairNo": "Nej",
       "unfairYes": "Ja",
       "queueYes": "Ja",
-      "queueNo": "Nej"
+      "queueNo": "Nej",
+      "title": "Hur var det här arenaspelet?",
+      "intro": "Frivillig återkoppling hjälper oss att justera klockor och svarstider under betatestet. En gång per spel.",
+      "clockFairness": "Hur rättvis kändes klockan?",
+      "responsiveness": "Hur snabbt reagerade dragen (fördröjning och väntetid)?",
+      "tcFit": "Passade tidsinställningen för det här spelet?",
+      "unfairFlag": "Förlorade du på tid på ett sätt som kändes orättvist?",
+      "unfairNa": "Ej tillämpligt (förlorade inte på tid)",
+      "queueAgain": "Skulle du spela i arenan igen med det här spelet och den här tidsinställningen?",
+      "queueMaybe": "Kanske",
+      "comment": "Något mer? (valfritt)",
+      "submit": "Skicka återkoppling",
+      "dismiss": "Inte nu",
+      "likert_1": "1 – Dåligt",
+      "likert_2": "2",
+      "likert_3": "3 – Okej",
+      "likert_4": "4",
+      "likert_5": "5 – Utmärkt"
     },
     "navTitle": "Arena (direktspel)",
     "pageTitle": "Arena",
@@ -331,7 +358,97 @@
     "introCollapse": "Visa mindre",
     "clockCopy": "Arenan använder strikta Fischerklockor från webbplatsens katalog. Semester för korrespondensspel pausar inte arenaklockorna.",
     "findGame": "Hitta ett direktsänt spel",
-    "metaGame": "Spel"
+    "metaGame": "Spel",
+    "selectedVariants": "Varianter: {{label}}",
+    "chooseGameFirst": "Välj ett spel först.",
+    "timeControl": "Tidsinställning",
+    "tcDescription": "Fischer {{label}}, strikt tidsgräns.",
+    "createTable": "Skapa öppet bord",
+    "createClosedTable": "Skapa stängt bord",
+    "closedTableInviteLabel": "Inbjudan till stängt bord (valfritt)",
+    "closedTableHelp": "Välj en spelare och använd sedan Skapa stängt bord. Bara den spelaren kan ta den lediga platsen. Alla kan öppna bordssidan för att titta eller kommentera i lobbyns chatt.",
+    "closedTablePickInvite": "Välj vem som får ta platsen vid ett stängt bord.",
+    "closedTableSelfInvite": "Vid ett stängt bord måste du bjuda in någon annan än dig själv.",
+    "closedTableBadge": "Endast inbjudna",
+    "closedTableLobbyInvite": "Platsen är bara öppen för {{name}}. Andra kan titta och använda bordschatten.",
+    "closedTableSpectateOnly": "Du kan titta och kommentera här. Bara den inbjudna spelaren kan ta en plats.",
+    "viewTable": "Visa",
+    "openTables": "Direktspelsbord",
+    "filterMetaPlaceholder": "Filtrera efter spel-id …",
+    "loadingTables": "Läser in bord …",
+    "colGame": "Spel",
+    "colTc": "Tid",
+    "colState": "Tillstånd",
+    "colSeats": "Platser",
+    "noTables": "Det finns inga öppna arenabord just nu.",
+    "join": "Gå med",
+    "watch": "Titta",
+    "returnToGame": "Tillbaka till spelet",
+    "activeGameBanner": "Du har ett pågående direktspel i arenan.",
+    "activeTableBanner": "Du sitter redan vid ett arenabord. Gå tillbaka till det innan du skapar eller går med vid ett annat.",
+    "returnToTable": "Tillbaka till mitt bord",
+    "joinBlockedActiveTable": "Lämna ditt nuvarande bord först",
+    "createSectionLockedHint": "Avsluta eller lämna ditt nuvarande arenabord innan du startar ett nytt.",
+    "twoPlayerOnly": "Det här spelet stöder inte arenaspel för två spelare.",
+    "actionFailed": "Åtgärden i arenan misslyckades.",
+    "loadingTable": "Läser in bord …",
+    "tableTitle": "{{game}} – arenabord",
+    "tableTitlePrefix": {
+      "joined": "(Med)",
+      "ready": "(Redo)",
+      "alert": "(!)",
+      "starting": "(Startar …)"
+    },
+    "backToLobby": "Tillbaka till arenan",
+    "tableTc": "Tidsinställning: {{tc}} ({{label}} Fischer)",
+    "seats": "Platser",
+    "seat": "Plats {{n}}",
+    "ready": "Redo",
+    "notReady": "Inte redo",
+    "joinTable": "Ta en plats",
+    "leaveTable": "Lämna",
+    "readyUp": "Redo",
+    "unready": "Avbryt redo",
+    "start": {
+      "waitingOpponent": "Väntar på motståndarens spelbräde …",
+      "countdown": "Startar om {{count}} …",
+      "countdownHint": "Klockan startar när nedräkningen når noll."
+    },
+    "syncStallNotice": "Din motståndare har ännu inte anslutit till spelbrädet. Ni kan gå tillbaka till bordets lobby och markera er som redo igen när båda är klara.",
+    "abortLaunchSync": "Tillbaka till lobbyn",
+    "abortLaunchSyncWorking": "Återvänder …",
+    "abortLaunchSyncFailed": "Det gick inte att återvända till lobbyn.",
+    "cancelTable": "Avbryt bordet",
+    "proposeSwap": "Föreslå platsbyte",
+    "offerSwap": "Erbjud platsbyte",
+    "acceptSwap": "Acceptera byte",
+    "rejectSwap": "Avböj byte",
+    "swapWaitingOpponent": "Platsbyte erbjudet – väntar på att motståndaren ska acceptera eller avböja.",
+    "swapRespond": "Din motståndare erbjöd ett platsbyte. Acceptera eller avböj och markera dig sedan som redo igen.",
+    "swapPending": "Platsbyte föreslaget – båda spelarna måste acceptera och markera sig som redo igen.",
+    "tableActivityToast": {
+      "joined": "{{name}} gick med vid ditt arenabord.",
+      "left": "{{name}} lämnade ditt arenabord.",
+      "ready": "{{name}} är redo.",
+      "clickHint": "Klicka för att öppna ditt bord."
+    },
+    "tableChat": "Bordschatt",
+    "lobbyLayout": {
+      "title": "Spelsidans layout",
+      "intro": "Välj hur brädet öppnas när spelet börjar. Inställningen sparas separat från korrespondensspel på den här enheten.",
+      "switcherAria": "Layout för arenans spelsida"
+    },
+    "tier": {
+      "bullet": "Blixtsnabbt",
+      "blitz": "Blixt",
+      "rapid": "Snabb",
+      "live": "Direktspel"
+    },
+    "tableState": {
+      "waiting": "Väntar",
+      "seated": "Förhandlar",
+      "playing": "Pågår"
+    }
   },
   "UserSettingsTabNotifications": "Aviseringar",
   "vacation": {
@@ -1200,5 +1317,14 @@
       "status": "I statusfältet ser du om några varianter är aktiva samt annan spelspecifik information, som poäng eller antal pjäser på handen.",
       "welcome": "Här spelas spelet! Spelskärmen är utformad på samma sätt för alla spel. Spelets namn visas alltid tydligt här tillsammans med information som om spelet ingår i en turnering."
     }
+  },
+  "Ladder": {
+    "listTitle": "Stegar",
+    "listLink": "Stegar",
+    "badge": "Stege",
+    "loading": "Läser in stege …",
+    "loadingList": "Läser in stegar …",
+    "name": "Stege",
+    "rank": "Placering"
   }
 }
