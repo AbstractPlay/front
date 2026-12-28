@@ -1055,19 +1055,152 @@
       "noSecretReturned": "Servern returnerade ingen ny klienthemlighet.",
       "rotationRefreshFailed": "Bytet av hemlighet startade men botens status kunde inte uppdateras.",
       "finalizeFailed": "Det gick inte att slutföra bytet av hemlighet.",
-      "finalizeRefreshFailed": "Bytet slutfördes men botens status kunde inte uppdateras."
+      "finalizeRefreshFailed": "Bytet slutfördes men botens status kunde inte uppdateras.",
+      "supportedMetaRequired": "Välj ett spel att lägga till.",
+      "supportedVariantsInvalid": "Rätta variantvalet innan du lägger till spelet.",
+      "supportedDuplicate": "Den här kombinationen av spel och variant finns redan."
     }
   },
   "gameMove": {
     "explore": {
       "resetShort": "Tillbaka"
+    },
+    "loading": "Läser in spel …",
+    "replay": {
+      "banner": "Uppspelningsläge – visar en sparad ögonblicksbild. Drag och redigering är avstängda.",
+      "loadFailed": "Det gick inte att läsa in uppspelningsunderlaget för den här adressen."
+    },
+    "dev": {
+      "copyHomeworldsDiagram": "Kopiera Homeworlds-diagram",
+      "injectState": "Infoga tillstånd",
+      "debugIntro": "Om du har problem med spelet kan en utvecklare be dig gå till den här sidan och skicka det aktuella speltillståndet. Klicka på länken ”Kopiera” nedan för att kopiera texten till Urklipp och klistra sedan in den någonstans. Du kan också klicka på ”Hämta” för att spara en textfil på datorn och sedan skicka den till utvecklarna. Tack!",
+      "copyRendererJson": "Kopiera renderarens JSON",
+      "copyRendererJsonHelp": "Indata till renderaren för den visade brädvyn (för anpassning eller felsökning).",
+      "injectNonDevWarning": "Om du ser det här och inte är utvecklare, meddela genast en administratör.",
+      "injectDestructiveWarning": "Den här funktionen raderar data. Kod som klistras in här skriver över det befintliga speltillståndet och det går inte att ångra. Var uppmärksam på risken.",
+      "jsonToInject": "JSON att infoga",
+      "pasteJsonPlaceholder": "Klistra in JSON här",
+      "injectJson": "Infoga JSON!",
+      "customCssWarning1": "Det går att anpassa CSS för alla instanser av just det här spelet. <0>Var försiktig med detta!</0> Infoga inte kod som du själv inte förstår eller som ingen du litar på har granskat. Abstract Play och dess utvecklare ansvarar inte för eventuella problem när du använder funktionen.",
+      "customCssWarning2": "Om du är säker på att du vill fortsätta, klistra in CSS-koden nedan och klicka på Spara. CSS som sparats under Anpassa (penseln) lagras på ditt konto och åsidosätter den här enhetsspecifika redigeraren. Återställ äldre lokal CSS genom att rensa nyckeln <0>custom-css</0> i det lokala lagret. Se wikin för dokumentation och diskutera gärna med oss på Discord.",
+      "accountCssOverridesLocal": "Anpassad CSS från ditt konto (sidan Anpassa) används för det här spelet. Ändringar här sparas bara på den här enheten och tillämpas först när kontots CSS har tagits bort.",
+      "pasteCssPlaceholder": "Klistra in CSS-kod här",
+      "activateCustomCss": "Aktivera anpassad CSS?"
+    },
+    "unrated": "orankad",
+    "teaching": "undervisning",
+    "explorationDisabled": "utforskning avstängd",
+    "tournamentLink": "turnering",
+    "ladderLink": "stege",
+    "arenaLobbyLink": "Arena",
+    "eventLink": "evenemang",
+    "chats": {
+      "inGame": ", under spelet",
+      "postGame": ", efter spelet",
+      "moveLink": "drag"
+    },
+    "moveEntry": {
+      "textareaMode": "Flerradsinmatning",
+      "textareaModeTooltip": "Växla flerradsinmatning för drag. Klicka på Bearbeta drag när du är klar. Skift+Enter lägger till en rad.",
+      "commitDraft": "Bearbeta drag",
+      "unappliedEdits": "Dragtexten har ännu inte tillämpats. Klicka på Bearbeta drag för att kontrollera den.",
+      "discardUnappliedConfirm": "Du har dragtext som inte tillämpats. Vill du kasta den och växla till enradig inmatning?",
+      "commitBeforeSubmit": "Bearbeta dragtexten innan du skickar den."
+    },
+    "layout": {
+      "pickerTitle": "Välj layout för spelsidan",
+      "pickerIntro": "Välj hur spelsidan ordnas på den här enheten. Korrespondensspel och direktspelet i arenan sparar var sitt val i webbläsaren.",
+      "pickerOpen": "Ändra layout (nu {{layout}})",
+      "hintBody": "Du använder Remsa och panel.",
+      "hintChange": "Ändra layout",
+      "hintDismiss": "Stäng",
+      "pageZoomHint": {
+        "body": "Webbläsarens zoom ändrar sidans layout och kan göra brädet mindre. Använd förstoringsglaset under brädet för att zooma i positionen.",
+        "dismissAria": "Stäng tipset om webbläsarzoom"
+      },
+      "classicName": "Klassisk",
+      "classicDescription": "Den ursprungliga trekolumnslayouten",
+      "stripName": "Remsa och panel",
+      "cardName": "Kökort",
+      "narrativeName": "Berättelse",
+      "liveName": "Direktspel",
+      "stripDescription": "Stort spelbräde med fast åtgärdspanel och flikar",
+      "liveDescription": "Klockan i fokus för direktspel och arenaspel",
+      "cardDescription": "Ett enda inkorgskort för att snabbt spela igenom kön",
+      "narrativeDescription": "Textkolumn med spelbrädet bredvid",
+      "recentMoves": "Senaste dragen",
+      "moreActions": "Mer",
+      "fullHistory": "Fullständig draghistorik",
+      "switchLayout": "Layout",
+      "switcherAria": "Välj layout för spelsidan",
+      "eventLog": "Händelselogg",
+      "goToPly": "Gå till halvdrag {{n}}",
+      "lastMove": "Senaste drag: {{move}}",
+      "lastMoveBy": "{{player}} spelade {{move}}",
+      "lastMoveLabel": "Senaste drag:",
+      "lastMoveByPrefix": "{{player}} spelade",
+      "chatUnread": "Nya chattmeddelanden",
+      "queueWaiting": "{{count}} till i kön",
+      "movePly": "Drag {{n}}",
+      "liveClocksAria": "Spelarnas klockor",
+      "youAreColour": "Du är spelare {{colour}}",
+      "showMoves": "Visa draglista",
+      "hideMoves": "Dölj draglista",
+      "showEventLog": "Visa händelselogg",
+      "hideEventLog": "Dölj händelselogg",
+      "dockExpand": "Fler alternativ",
+      "dockCollapse": "Färre alternativ",
+      "moveTableDensityAuto": "Kompakta dragrader (klicka för en rad per drag)",
+      "moveTableDensitySparse": "En rad per drag (klicka för kompakta rader)"
+    },
+    "moveTree": {
+      "legendMainline": "Spelade drag",
+      "legendExploration": "Utforskning"
+    },
+    "boardNav": {
+      "jumpToFirst": "Hoppa till första bildrutan",
+      "jumpToLast": "Hoppa till sista bildrutan",
+      "previousFrame": "Föregående bildruta",
+      "nextFrame": "Nästa bildruta"
     }
   },
   "Back": "Tillbaka",
   "theme": {
     "preview": {
-      "notifications": "Aviseringar"
-    }
+      "notifications": "Aviseringar",
+      "legend": "Varje kort visar ett verkligt gränssnittsmönster. Fältet längst ned visar vilka temavariabler som påverkar kortet.",
+      "usesVariables": "Temavariabler",
+      "typography": "Typografi",
+      "sectionTitle": "Avsnittsrubrik",
+      "linedTitle": "Drag",
+      "buttons": "Knappar",
+      "neutralButton": "Neutral",
+      "accents": "Varningar och märken",
+      "alertText": "Åtgärd krävs",
+      "bulletSample": "Instrumentpanelspost",
+      "badgeHint": "Antal aviseringar",
+      "moveTree": "Dragträd",
+      "focusedMove": "e4",
+      "newsCallout": "Webbplatsnyheter"
+    },
+    "title": "Anpassa webbplatsens tema",
+    "pageIntro": "Justera webbplatsens gränssnittsfärger för ljust och mörkt läge. Ändringarna börjar gälla när du sparar. Förhandsvisningen använder samma stilar som resten av webbplatsen.",
+    "saved": "Webbplatsens tema sparades.",
+    "lightMode": "Ljust läge",
+    "darkMode": "Mörkt läge",
+    "cssVariable": "CSS-variabel",
+    "customizationsJson": "Anpassningar (JSON)",
+    "resetCurrent": "Återställ aktuellt tema",
+    "resetBoth": "Återställ båda teman",
+    "resetAll": "Återställ alla teman",
+    "sampleHeading": "Exempelrubrik",
+    "sampleText": "Det här är exempeltext.",
+    "sampleLink": "Det här är en länk.",
+    "secondaryFontColor": "Det här är sekundär textfärg.",
+    "primaryButton": "Primär knapp",
+    "alertButton": "Varningsknapp",
+    "tag1": "Tagg 1",
+    "tag2": "Tagg 2"
   },
   "customize": {
     "defaultSwatch": "Standard",
