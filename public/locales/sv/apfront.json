@@ -1181,7 +1181,15 @@
       "badgeHint": "Antal aviseringar",
       "moveTree": "Dragträd",
       "focusedMove": "e4",
-      "newsCallout": "Webbplatsnyheter"
+      "newsCallout": "Webbplatsnyheter",
+      "notificationTitle": "Din tur i schack",
+      "notificationTime": "För 2 timmar sedan",
+      "selection": "Val",
+      "selectedGame": "Valt spelkort",
+      "tags": "Taggar",
+      "boardSvg": "Brädets SVG (anpassad CSS)",
+      "svgDefaultFill": "Fyllning för blockerad ruta",
+      "svgVolcanoCaps": "Kontur för pjäsens topp"
     },
     "title": "Anpassa webbplatsens tema",
     "pageIntro": "Justera webbplatsens gränssnittsfärger för ljust och mörkt läge. Ändringarna börjar gälla när du sparar. Förhandsvisningen använder samma stilar som resten av webbplatsen.",
@@ -1205,10 +1213,140 @@
   "customize": {
     "defaultSwatch": "Standard",
     "strokeWeightDefault": "Standard",
-    "applyConfirmAction": "Verkställ"
+    "applyConfirmAction": "Verkställ",
+    "title": "Anpassa inställningar för {{gameName}}",
+    "globalDefaults": "Globala standardvärden",
+    "globalDefaultsSectionNotice": "Du redigerar globala standardvärden. De gäller alla spel utan egen anpassning. Ändringar här passar sällan alla bräden. Använd helst spelspecifika inställningar när layout eller CSS gäller ett enda spel.",
+    "boardStyleGlobalDisabled": "Brädstil kan inte anges globalt eftersom varje spel använder en egen typ av bräde.",
+    "preferredColour": "Min önskade färg",
+    "preferredColourHelpGlobal": "När du spelar får dina pjäser den här färgen om möjligt. Övriga spelare behåller skilda färger.",
+    "preferredColourHelpGame": "Åsidosätter din globala färg för bara det här spelet. Ange ditt standardvärde på",
+    "clearPreferredColour": "Rensa önskad färg",
+    "playerColours": "Spelarfärger",
+    "addColour": "Lägg till färg",
+    "addColourHelp": "Välj en färg och klicka på ”Lägg till färg”. Standardfärgerna kan väljas genom att klicka på färgrutan. Om paletten är tom används standardpaletten.",
+    "addColourBtn": "Lägg till färg",
+    "selectDefaultColours": "Välj standardfärger",
+    "selectColourBlind": "Välj färger för färgblindhet",
+    "selectPatterns": "Välj mönster",
+    "clearColours": "Rensa färger",
+    "developerHints": "Utvecklartips:",
+    "paletteHint": "Palett nr {{num}}",
+    "paletteHintPlayer": "(Spelare {{player}})",
+    "defaultValue": "(Standard: {{value}})",
+    "boardColours": "Brädfärger",
+    "selectProperty": "Välj egenskap",
+    "context": {
+      "background": {
+        "label": "Bakgrund",
+        "help": "Färgen på området runt brädet."
+      },
+      "board": {
+        "label": "Bräde",
+        "help": "Färgen på själva brädet. Om den inte anges används bakgrundsfärgen."
+      },
+      "strokes": {
+        "label": "Linjer",
+        "help": "Färgen på linjer som ritas på brädet."
+      },
+      "borders": {
+        "label": "Kanter",
+        "help": "Färgen på fasta pjäsers kanter."
+      },
+      "labels": {
+        "label": "Etiketter",
+        "help": "Färgen på koordinatetiketterna."
+      },
+      "annotations": {
+        "label": "Markeringar",
+        "help": "Färgen på dragmarkeringarna."
+      },
+      "fill": {
+        "label": "Fyllning",
+        "help": "Färgen som används för att fylla vissa brädelement. I princip bakgrundens motsats."
+      }
+    },
+    "renderSection": "Bräde och pjäser",
+    "renderSectionHelp": "Åsidosättningar av brädlayout gäller kompatibla fyrkants- och hörnpunktsrutnät. Ersättningar av pjäsfigurer använder samma sparade renderingsinställningar som direktspelet.",
+    "renderSectionConfigured": "Konfigurerat",
+    "renderSectionNeedsAttention": "Rätta felen för att spara",
+    "boardStyle": "Brädstil",
+    "boardStyleGameDefault": "Spelets standard",
+    "strokeWeight": "Linjetjocklek",
+    "labelScale": "Storlek på koordinatetiketter",
+    "labelScaleHelp": "Skalar bokstäver och siffror för rader och kolumner på brädet (1 är spelets standard). Reglaget går från {{min}} till {{max}}. Använd sifferfältet eller inställningarnas JSON för andra positiva värden.",
+    "renderOptionsLabel": "Renderingsalternativ",
+    "renderOptionsHelp": "Ersätter förhandsvisningsspelets alternativ när du sparar. Om du ännu inte sparat alternativ motsvarar de markerade rutorna förhandsvisningens JSON.",
+    "renderOptions": {
+      "hide-labels": "Dölj koordinatetiketter",
+      "hide-labels-half": "Dölj hälften av koordinatetiketterna",
+      "no-border": "Inga brädkanter",
+      "hide-star-points": "Dölj stjärnpunkter"
+    },
+    "resetBoardRender": "Återställ åsidosatt brädlayout",
+    "boardStyleNotAvailable": "Brädstilen för det här spelet kan inte ändras. Du kan fortfarande justera linjetjocklek, storlek på koordinatetiketter, renderingsalternativ och figurer nedan.",
+    "boardFieldsNotAvailable": "Förhandsvisningen saknar en bräddefinition som stöder linjetjocklek eller etikettstorlek. Renderingsalternativ och ersättning av figurer fungerar ändå.",
+    "renderTooLarge": "Renderingsavsnittet är för stort för att sparas (gräns 8 KiB). Ta bort poster i figurkartan eller åsidosättningar av brädet.",
+    "renderPreflightErrors": "Rätta följande innan du sparar:",
+    "renderPreflightWarnings": "Varningar (vissa åsidosatta markeringar kan tas bort när du spelar):",
+    "boardStyles": {
+      "vertex": "Hörnpunktsrutnät",
+      "vertex-cross": "Hörnpunktsrutnät (kors)",
+      "squares": "Fyrkanter",
+      "squares-checkered": "Rutigt mönster",
+      "squares-beveled": "Fasade fyrkanter",
+      "squares-stacked": "Staplade fyrkanter",
+      "hex-of-hex": "Hexagonceller",
+      "hex-of-tri": "Triangelhörn"
+    },
+    "glyphReplacements": "Ersättningar av figurer",
+    "addReplacement": "Lägg till ersättning",
+    "selectOriginal": "-- Välj original --",
+    "with": "med",
+    "selectReplacement": "-- Välj ersättning --",
+    "atScale": "i skala",
+    "scaleSuffix": "(@ {{scale}}x)",
+    "output": "Utdata",
+    "settingsJson": "Inställningar i JSON",
+    "pasteSettingsHelp": "Klistra in fullständiga inställningar i JSON här. Brädet och figurernas åsidosättningar finns under render (render.board, render.glyphmap, render.options).",
+    "saveSettings": "Spara inställningar",
+    "resetToDefaults": "Återställ till standard",
+    "deleteCustomization": "Ta bort anpassning",
+    "customCss": "Anpassad CSS",
+    "customCssHelp": "Lagras på ditt konto när du sparar. Riktar sig till brädelement via selektorerna div._meta_<game>. Äldre CSS som bara finns på enheten importeras hit automatiskt från brädets verktygsfält om den finns.",
+    "customCssConfiguredActive": "Aktiv",
+    "customCssConfiguredInactive": "Inaktiv",
+    "customCssImportedTag": "Importerad",
+    "importedLegacyCss": "CSS importerad från den här enheten. Spara för att lagra den på ditt konto.",
+    "applyToOtherGames": "Tillämpa på andra spel …",
+    "applyIntro": "Kopiera valda avsnitt från den sparade anpassningen till andra spel.",
+    "applySaveFirst": "Spara ändringarna innan du tillämpar dem.",
+    "applySectionsLabel": "Avsnitt att kopiera",
+    "applySections": {
+      "palette": "Spelarfärger (palett)",
+      "colourContext": "Brädfärger",
+      "render": "Renderare (bräde, figurer, alternativ)",
+      "preferredColour": "Önskad färg",
+      "customCss": "Anpassad CSS"
+    },
+    "applyOverwriteWarning": "Det här skriver över valda avsnitt för {{count}} spel som redan har anpassningar.",
+    "applySelectFiltered": "Välj filtrerade",
+    "applySelectCustomized": "Välj spel jag anpassat",
+    "applyClearSelection": "Rensa urval",
+    "applySelectedCount": "{{count}} spel valda",
+    "applyHasCustomization": "Anpassat",
+    "applyProgress": "Sparar … {{done}} / {{total}}",
+    "applyDone": "Tillämpat på {{success}} av {{total}} spel.",
+    "applyFailures": "Misslyckades för: {{games}}"
   },
   "playerPicker": {
-    "searchLabel": "Sök"
+    "searchLabel": "Sök",
+    "choose": "Välj en spelare …",
+    "searchPlaceholder": "Skriv för att filtrera spelare …",
+    "searchAliasTitle": "Söker med: {{alias}}",
+    "noResults": "Inga spelare matchar din sökning.",
+    "noEligible": "Inga spelare matchar dina filter. Prova att lätta på aktivitets- eller matchningsinställningarna.",
+    "loadingQuickPicks": "Läser in dina motståndare …"
   },
   "gamePicker": {
     "searchLabel": "Sök"
