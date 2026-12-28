@@ -836,7 +836,7 @@
       "adminSuggestions": "Väntande taggförslag från inlägg: {{tags}}"
     },
     "status": {
-      "open": "Öppna",
+      "open": "Öppet",
       "triaged_urgent": "Bedömt (äldre status)",
       "triaged_normal": "Bedömt (äldre status)",
       "triaged_low": "Bedömt (äldre status)",
