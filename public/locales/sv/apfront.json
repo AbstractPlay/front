@@ -516,7 +516,79 @@
   "explore": {
     "tagFilter": {
       "apply": "Verkställ",
-      "quickLabel": "Filtrera efter tagg"
+      "quickLabel": "Filtrera efter tagg",
+      "advancedButton": "Avancerade filter …",
+      "advancedActive_one": "{{count}} avancerad regel",
+      "advancedActive_other": "{{count}} avancerade regler",
+      "modalTitle": "Avancerade taggfilter",
+      "modalIntro": "Kombinera kategoritaggar med valfri, alla eller inga taggar per grupp, valfria ELLER-grupper och globala undantag. Det snabba taggfiltret i tabellhuvudet gäller fortfarande också.",
+      "clearAdvanced": "Rensa avancerade filter",
+      "copyLink": "Kopiera länk",
+      "copyLinkPrompt": "Kopiera länken för att dela de här taggfiltren:",
+      "addTag": "Lägg till tagg …",
+      "modeLabel": "Matchningsläge för {{dimension}}",
+      "modeAny": "Någon av",
+      "modeAll": "Alla av",
+      "modeNone": "Ingen av",
+      "dimensionGoal": "Mål",
+      "dimensionMech": "Mekanik",
+      "dimensionBoard": "Spelbräde",
+      "dimensionOther": "Övriga taggar",
+      "dimensionsDisabled": "Dimensionsfilter ignoreras medan ELLER-grupper är aktiva.",
+      "globalExclude": "Uteslut spel med någon av",
+      "showGroups": "Visa ELLER-grupper",
+      "hideGroups": "Dölj ELLER-grupper",
+      "groupsHelp": "Ett spel matchar om det uppfyller villkoren i någon grupp. Globala undantag gäller fortfarande.",
+      "addGroup": "Lägg till grupp",
+      "removeGroup": "Ta bort grupp",
+      "groupModeAll": "Alla taggar i gruppen",
+      "groupModeAny": "Valfri tagg i gruppen",
+      "emptyGroup": "Lägg till minst en tagg i gruppen."
+    },
+    "intro": "Här kan du sortera spellistan på olika sätt. Välj önskad vy nedan. Klicka på ett spelnamn för att gå till spelets sida med mer information.",
+    "loadingCounts": "Läser in antal spel …",
+    "filterRecommended": "Bara rekommenderade spel",
+    "expandAllDescriptions": "Visa alla beskrivningar",
+    "views": {
+      "all": {
+        "title": "Alla spel"
+      },
+      "newest": {
+        "title": "Nyaste",
+        "description": "När spelet lades till på webbplatsen."
+      },
+      "hotRaw": {
+        "title": "Mest aktiva (drag/dag)",
+        "description": "Genomsnittligt antal drag per dag under perioden."
+      },
+      "hotPlayers": {
+        "title": "Mest aktiva (spelare/dag)",
+        "description": "Genomsnittligt antal unika spelare per dag under perioden."
+      },
+      "playerSum": {
+        "title": "Flest spelare",
+        "description": "Totalt antal unika spelare som spelade spelet under perioden."
+      },
+      "hindex": {
+        "title": "Högst h-index",
+        "description": "Ett spels h-index är antalet olika spelare som har spelat det minst så många gånger. Ett h-index på 5 innebär alltså att 5 olika spelare har spelat spelet minst 5 gånger."
+      },
+      "stars": {
+        "title": "Flest stjärnor",
+        "description": "Antal spelare som har stjärnmärkt spelet."
+      },
+      "completed": {
+        "title": "Flest avslutade spel per vecka (alla tider)",
+        "description": "Antalet avslutade spel delat med det totala antalet veckor, eller delar av veckor, som spelet har varit tillgängligt."
+      },
+      "completedRecent": {
+        "title": "Flest avslutade spel per vecka (senaste tiden)",
+        "description": "Antalet spel som avslutats per vecka under ungefär de senaste tre månaderna."
+      },
+      "random": {
+        "title": "Slumpmässig ordning",
+        "description": "Spelen i slumpmässig ordning. Klicka på knappen för att blanda om dem."
+      }
     }
   },
   "me": {
@@ -629,6 +701,74 @@
   "stats": {
     "siteStats": {
       "numberOfPlayers": "Antal spelare"
+    },
+    "selectStatistic": "Välj statistik",
+    "downloadSummary": "Hämta all sammanfattande statistik",
+    "loadingSummary": "Läser in statistik …",
+    "summaryLoadError": "Statistiken kunde inte läsas in. Försök igen senare eller hämta rådata.",
+    "downloadReports": "Hämta alla spelrapporter",
+    "generatedDaily": "Statistiken tas fram dagligen kl. 06.00 UTC.",
+    "recordsBetween": "Analysen omfattar spel som avslutades mellan {{oldest}} och {{newest}} ({{days}}).",
+    "day_one": "{{count}} dag",
+    "day_other": "{{count}} dagar",
+    "year_one": "{{count}} år",
+    "year_other": "{{count}} år",
+    "playersPlayedGames": "Under den tiden har {{numPlayers}} spelare spelat {{numGames}} spel.",
+    "histogramFor": "Histogram för {{name}}",
+    "link": {
+      "copy": "Kopiera länk till det här avsnittet",
+      "copied": "Kopierad!"
+    },
+    "tabs": {
+      "ratings": "Rankningar",
+      "games": "Spel",
+      "players": "Spelare",
+      "tournaments": "Turneringar",
+      "ladders": "Stegar",
+      "site": "Webbplats"
+    },
+    "table": {
+      "page": "Sida",
+      "of": "av",
+      "rows": "totalt antal rader",
+      "showAll": "Visa alla",
+      "showCount": "Visa {{count}}",
+      "filter": "Filtrera",
+      "filterPlaceholder": "Filtrera …",
+      "minNumRecordsLabel": "Minsta antal poster"
+    },
+    "site": {
+      "subnavLabel": "Avsnitt i webbplatsstatistiken",
+      "sections": {
+        "growth": "Tillväxt och aktivitet",
+        "geo": "Geografi",
+        "seasonality": "Säsongsvariation",
+        "reliability": "Tillförlitlighet",
+        "pace": "Speltempo"
+      }
+    },
+    "explanations": {
+      "highestSingle": "Lista över alla registrerade rankningar. Systemet bortser från spel som uttryckligen markerats som orankade och spel som avslutats innan tre drag gjorts. Rankningen använder konservativ Glicko-2 (95 % konfidens, rankning − 2×RD). Både Glicko och äldre Elo visas. Glicko börjar på 1 200 med RD 350, medan Elo börjar på 1 200 med konstant *K* på 30. TrueSkill använder Microsofts standardinställningar (intervall 0–50, startvärde 25).",
+      "avgRatings": "Kolumnerna visar viktade medelvärden för din Glicko- och Elo-rankning på hela webbplatsen.",
+      "topPlayers": "Tabellen visar varje tillgänglig kombination av spel och variant samt den högst rankade spelaren för kombinationen enligt konservativ Glicko-2 (rankning − 2×RD). Elo visas som referens.",
+      "numPlays": "Tabellen visar varje spel, hur många gånger det spelats, antalet unika spelare och spelets h-index. Ett spels h-index är antalet spelare som har spelat det minst så många gånger (ett h-index på 5 innebär att 5 olika spelare har spelat det minst 5 gånger). Här finns också ett histogram över avslutade spel. Förhandsvisningen visar de senaste 10 veckorna med den senaste veckan till höger. Klicka på den för hela historiken över avslutade spel, indelad i sjudagarsperioder med den senaste veckan till höger.",
+      "playerStats": "Här visas varje registrerad spelare med totalt antal spelade spel, antal unika spel och antal olika motståndare. Här finns också ett h-index som anger hur många spel du har spelat minst så många gånger (om du har spelat tre olika spel en gång var är index 1. När du har spelat vart och ett minst tre gånger blir index 3). Det finns även ett h-index för motståndare du mött. Aktivitetshistogrammet visar antalet avslutade spel per vecka med den senaste veckan till höger. Förhandsvisningen visar de senaste tio veckorna. Klicka på den för hela historiken.",
+      "gameStats": "Tabellen visar varje kombination av spel och variant, antal registrerade spel, genomsnittlig längd i drag, medianlängd, andel vinster för första spelaren och remifrekvens (endast tvåspelarspel med fler än två drag). **Var försiktig med statistiken över vinster för första spelaren och remier!** Underlaget är litet och snedfördelat. Många andra faktorer kan förklara extrema värden. Andelen vinster för första spelaren tar inte hänsyn till om bytesregeln användes. Vid beräkningen räknas remi som en halv vinst för första spelaren.",
+      "pieStats": "Spel som stöder bytesregeln, med uppgift om hur ofta den användes.",
+      "rivalryStats": "Spelarpar med minst femtio gemensamma tvåspelarspel, sorterade efter antal spelade spel. Paren anonymiseras tills spelarna väljer att visas med namn.",
+      "tourneyStats": "Visar varje spelare som deltagit i automatiska turneringar och sammanfattande statistik, inklusive antal vinster, antal placeringar bland de bästa 50 procenten och poäng. Din poäng är summan av poängen från varje turnering. Högst 100 poäng delas ut efter placering: första plats ger 100 poäng och sista plats inga.",
+      "ladderStats": "Topplistor och ögonblicksbilder för enbart **aktiva** rankningsstegar. Stegar under bildande eller avstängda undantas. Data byggs om varje natt från databasexporten och förs in i webbplatssammanfattningen kl. 06.00 UTC."
+    },
+    "ladders": {
+      "subnavLabel": "Avsnitt i stegstatistiken",
+      "scopeLabel": "Topplistans omfattning",
+      "scopeSite": "Alla aktiva stegar (hela webbplatsen)",
+      "scopeSiteHelp": "Tabeller för hela webbplatsen sammanställer värden eller väljer de bästa per stege enligt beskrivningen i varje avsnitt.",
+      "sections": {
+        "summary": "Sammanfattning",
+        "boards": "Aktivitet på stegar",
+        "dominance": "Dominans"
+      }
     }
   },
   "404": "404 hittades inte",
@@ -1580,6 +1720,28 @@
     "suspend": "Pausa",
     "deleteTitle": "Ta bort stående utmaning",
     "yesDelete": "Ja, ta bort den",
-    "noCancel": "Nej, avbryt"
+    "noCancel": "Nej, avbryt",
+    "missingEntry": "Ingen stående utmaning angavs. Det här ska aldrig hända.",
+    "deleteConfirm": "Du är på väg att ta bort följande stående utmaning: <0>{{description}}</0>. Är du säker?",
+    "noVariants": "inga varianter"
+  },
+  "about": {
+    "intro": "På Abstract Play kan du spela abstrakta strategispel mot andra utan att ni behöver vara inloggade samtidigt. Vi är särskilt inriktade på ovanliga spel med fullständig information och utan turmoment, men har också spel med slump, till exempel tärningar och kort. Det är helt gratis att gå med och spela.",
+    "highlights": "Här är några av veckans mest aktiva spel. Besök <1>hela spellistan</1> för mer information.",
+    "highlightsLink": "hela spellistan"
+  },
+  "notFound": {
+    "body": "Ingen sida hittades på <pathCode>{{path}}</pathCode>. Försök igen via navigeringsfältet. Du kan också <bugLink>rapportera ett fel i appen</bugLink> eller <discordLink>skriva på vår Discord-server</discordLink>.",
+    "reportLink": "publicera en felrapport på vår Discord-server"
+  },
+  "footer": {
+    "wiki": "Wiki",
+    "discord": "Discord",
+    "boardGameGeek": "BoardGameGeek",
+    "wishlist": "Önskelista",
+    "github": "GitHub",
+    "legalLink": "Användarvillkor och integritetspolicy",
+    "betaBanner": "Webbplatsen betatestas just nu!",
+    "feedbackCta": "Bläddra bland <bugsLink>felrapporter</bugsLink> och <ideasLink>funktionsförslag</ideasLink>, <reportLink>rapportera ett fel</reportLink> eller chatta med oss på <discordLink>Discord</discordLink>."
   }
 }
