@@ -595,9 +595,57 @@
     "notifications": {
       "title": "Aviseringar",
       "columns": {
-        "time": "Tid"
+        "time": "Tid",
+        "message": "Meddelande",
+        "note": "Kommentar"
+      },
+      "dismiss": "Avfärda",
+      "message": {
+        "gameStart": "{{opponentName}} startade ett spel i <gameLink>{{metaGame}}</gameLink> med dig",
+        "gameEnd_win": "Du vann ditt spel i <gameLink>{{metaGame}}</gameLink>",
+        "gameEnd_lose": "Du förlorade ditt spel i <gameLink>{{metaGame}}</gameLink>",
+        "gameEnd_draw": "Ditt spel i <gameLink>{{metaGame}}</gameLink> slutade remi",
+        "gameEnd_win_vsOpponent": "Du vann ditt spel i <gameLink>{{metaGame}}</gameLink> mot <opponentLink>{{opponentName}}</opponentLink>",
+        "gameEnd_lose_vsOpponent": "Du förlorade ditt spel i <gameLink>{{metaGame}}</gameLink> mot <opponentLink>{{opponentName}}</opponentLink>",
+        "gameEnd_draw_vsOpponent": "Ditt spel i <gameLink>{{metaGame}}</gameLink> mot <opponentLink>{{opponentName}}</opponentLink> slutade remi",
+        "gameEnd_scores": "Slutpoängen var följande: {{scores}}.",
+        "gameEnd_solo": "Ditt spel i <gameLink>{{metaGame}}</gameLink> har avslutats",
+        "ratingChange": "Din rankning för <gameLink>{{metaGame}}</gameLink>{{variantsInline}} ändrades med {{delta}} poäng från {{oldRatingDisplay}} till {{newRatingDisplay}}.",
+        "challengeIssued": "{{challengerName}} utmanade dig i <gameLink>{{metaGame}}</gameLink>",
+        "challengeDeclined": "{{declinerName}} avböjde din utmaning i <gameLink>{{metaGame}}</gameLink>",
+        "challengeSlotOpened": "{{participantName}} lämnade din utmaning i <gameLink>{{metaGame}}</gameLink>. {{count}} platser är öppna för alla",
+        "challengeParticipantLeft": "{{participantName}} lämnade utmaningen i <gameLink>{{metaGame}}</gameLink>. Den är fortfarande öppen för andra spelare",
+        "challengeRevoked": "{{revokerName}} återkallade utmaningen i <gameLink>{{metaGame}}</gameLink>",
+        "eventInvitation": "{{organizerName}} har bjudit in dig till evenemanget <eventLink>{{eventName}}</eventLink>.",
+        "ladderInvitation": "{{inviterName}} bjöd in dig till <ladderLink>{{displayName}}</ladderLink>.",
+        "tournamentInvitation": "{{inviterName}} bjöd in dig att anmäla dig till turnering {{number}} i <tournamentLink>{{metaGame}}</tournamentLink>.",
+        "eventEnd": "Evenemanget <eventLink>{{eventName}}</eventLink> har avslutats.",
+        "eventEnd_withWinner": "Evenemanget <eventLink>{{eventName}}</eventLink> har avslutats. {{winnerName}} vann.",
+        "eventEnd_withWinners": "Evenemanget <eventLink>{{eventName}}</eventLink> har avslutats. Vinnare: {{winnerNames}}.",
+        "tournamentStart": "Turnering {{number}} i <tournamentLink>{{metaGame}}</tournamentLink> har startat.",
+        "tournamentEnd": "Turnering {{number}} i <tournamentLink>{{metaGame}}</tournamentLink> har avslutats.",
+        "tournamentEnd_withWinner": "Turnering {{number}} i <tournamentLink>{{metaGame}}</tournamentLink> har avslutats. {{winnerName}} vann.",
+        "completedGameChat": "{{commenterName}} har skrivit något i ditt avslutade spel i <gameLink>{{metaGame}}</gameLink>",
+        "completedGameChat_backfill": "Du har oläst chatt i ditt avslutade spel i <gameLink>{{metaGame}}</gameLink>",
+        "tournamentChat": "{{commenterName}} skrev i turneringschatten för <tournamentLink>{{metaGame}}</tournamentLink>",
+        "ladderChat": "{{commenterName}} skrev i stegchatten för <ladderLink>{{metaGame}}</ladderLink>",
+        "ladderDecay": "Dina stegpoäng på <ladderLink>{{metaGame}}</ladderLink> minskade med {{pointsLost}} på grund av inaktivitet (nu {{pointsAfter}})",
+        "ladderPointsGain": "Du fick {{delta}} stegpoäng på <ladderLink>{{metaGame}}</ladderLink> efter ett <gameLink>rankat spel</gameLink> (nu {{pointsAfter}})",
+        "ladderPointsLoss": "Du förlorade {{pointsLost}} stegpoäng på <ladderLink>{{metaGame}}</ladderLink> efter ett <gameLink>rankat spel</gameLink> (nu {{pointsAfter}})",
+        "ladderRankUp": "Du klättrade till plats #{{rankAfter}} på <ladderLink>{{metaGame}}</ladderLink> (tidigare #{{rankBefore}}) efter ett <gameLink>rankat spel</gameLink>",
+        "ladderRankDown": "Du föll till plats #{{rankAfter}} på <ladderLink>{{metaGame}}</ladderLink> (tidigare #{{rankBefore}}) efter ett <gameLink>rankat spel</gameLink>",
+        "ladderBoot": "Du togs bort från <ladderLink>{{metaGame}}</ladderLink>{{reasonSuffix}}",
+        "ladderBootReasonSuffix": " ({{reason}})",
+        "ladderJoin": "Du gick med i <ladderLink>{{displayName}}</ladderLink>",
+        "ladderLeave": "Du lämnade <ladderLink>{{displayName}}</ladderLink>",
+        "ladderActive": "<ladderLink>{{displayName}}</ladderLink> är nu aktiv – utmaningar och matchning är öppna",
+        "botMoveFailed": "{{botName}} kunde inte skicka ett giltigt drag i <gameLink>{{metaGame}}</gameLink>{{detailSuffix}}",
+        "botOwnerPing": "Meddelande från din bot {{botName}}{{gameSuffix}}: {{message}}",
+        "feedbackReply": "Nytt svar på <feedbackLink>{{title}}</feedbackLink>{{preview}}"
       }
-    }
+    },
+    "challengedNotice": "Du har blivit utmanad!",
+    "downloadCompletedReports": "Hämta alla dina rapporter för avslutade spel"
   },
   "feedback": {
     "search": {
@@ -1879,6 +1927,104 @@
       "history": "Spelhistorik",
       "highlights": "Höjdpunkter"
     },
-    "pastDisplayNames": "Tidigare känd som: {{names}}"
+    "pastDisplayNames": "Tidigare känd som: {{names}}",
+    "tabs": {
+      "competition": "Tävling",
+      "activity": "Aktivitet",
+      "games": "Spel",
+      "record": "Resultatrad",
+      "empty": "Ingen information finns för det här avsnittet."
+    },
+    "hero": {
+      "siteGlicko": "Glicko på webbplatsen",
+      "topRatings": "Högsta rankningar",
+      "hIndex": "H-index",
+      "medianResponse": "Mediansvarstid",
+      "recentActivity": "Senaste aktivitet"
+    },
+    "pin": {
+      "add": "Fäst det här avsnittet överst",
+      "remove": "Lossa det här avsnittet"
+    },
+    "stats": {
+      "response": {
+        "average": "Genomsnittlig svarstid: {{hours}} timmar",
+        "median": "Median för svarstiden: {{hours}} timmar",
+        "middleHalf": "Mitten av svarstidsfördelningen: {{q1}} till {{q3}} timmar"
+      },
+      "timeouts": {
+        "total": "Totalt antal tidsöverdrag: {{count}}",
+        "gamesSince": "Avslutade spel sedan senaste tidsöverdraget: {{count}}",
+        "axisY": "Tidsöverdrag"
+      },
+      "activity": {
+        "axisY": "Avslutade spel"
+      }
+    }
+  },
+  "meta": {
+    "tabs": {
+      "summary": "Sammanfattning",
+      "challenges": "Utmaningar",
+      "currentGames": "Pågående spel",
+      "completedGames": "Avslutade spel",
+      "players": "Spelare",
+      "tournaments": "Turneringar",
+      "ladders": "Stegar",
+      "historicalData": "Historiska data"
+    },
+    "wikiLink": "Abstract Play Wiki",
+    "rulesMirrorLink": "Lokal kopia av reglerna (PDF)",
+    "dateAdded": "Tillagt {{date}}",
+    "launchPlayground": "Öppna i lekplatsen",
+    "historicalIntro": "Statistiken nedan hämtas från dagssammanfattningen och uppdateras kl. 06.00 UTC.",
+    "playCounts": "Antal spelomgångar",
+    "gameStatistics": "Spelstatistik",
+    "ratings": "Rankningar",
+    "recommendedGames": "Rekommenderade spel",
+    "recommendedBy": "Rekommenderat av {{name}}"
+  },
+  "solo": {
+    "badge": "Solospel",
+    "badgeHelp": "Det här spelet kan spelas av en person",
+    "playTitle": "Spela solo",
+    "playAction": "Spela solo",
+    "seedLabel": "Utmaningsfrö",
+    "seedPlaceholder": "Lämna tomt för ett nytt slumpmässigt pussel",
+    "seedHelp": "Använd samma frö för att spela igen eller tävla med samma utgångsläge. Servern tilldelar ett om du lämnar fältet tomt.",
+    "rematch": "Spela igen (samma frö)",
+    "rematchNewSeed": "Spela igen (annat frö)",
+    "copyShareLink": "Dela pussellänk",
+    "outcome": {
+      "passed": "Godkänt",
+      "failed": "Underkänt",
+      "grade": "Betyg: {{grade}}",
+      "timed": "Tid: {{time}}",
+      "score": "{{score}} {{label}} ({{hint}})",
+      "scoreShort": "Poäng: {{score}}",
+      "scoreFallback": "poäng",
+      "higherIsBetter": "högre är bättre",
+      "lowerIsBetter": "lägre är bättre"
+    },
+    "stats": {
+      "title": "Solostatistik",
+      "empty": "Inga soloomgångar har registrerats än.",
+      "attempts": "Försök",
+      "uniquePlayers": "Spelare",
+      "repeatRate": "Andel omförsök",
+      "medianBestScore": "Median för bästa poäng",
+      "commonGrade": "Högsta betyg"
+    },
+    "leaderboard": {
+      "title": "Topplistor per frö",
+      "empty": "Inga topplistor för solospel med frö än.",
+      "seedSelect": "Utmaningsfrö",
+      "poolSummary": "{{players}} spelare, {{attempts}} försök",
+      "boardHelp": "Variant: {{variant}}. {{direction}}.",
+      "score": "Poäng",
+      "grade": "Betyg",
+      "attempts": "Försök",
+      "date": "Bästa omgång"
+    }
   }
 }
