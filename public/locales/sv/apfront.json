@@ -1,1 +1,532 @@
-{}
+{
+  "About": "Om",
+  "AccountLoginPassword": "Lösenord",
+  "AccountPageLogin": "Logga in",
+  "All": "Alla",
+  "Cancel": "Avbryt",
+  "ChallengeTypeOpen": "Öppna",
+  "Close": "Stäng",
+  "common": {
+    "loading": "Läser in …"
+  },
+  "Delete": "Ta bort",
+  "Download": "Hämta",
+  "EMail": "E-postadress",
+  "History": "Historik",
+  "news": {
+    "loadingMore": "Läser in …"
+  },
+  "announcements": {
+    "admin": {
+      "filterStatus": "Status",
+      "colTitle": "Titel",
+      "colStatus": "Status",
+      "saveDraft": "Spara",
+      "fieldTitle": "Titel"
+    }
+  },
+  "notifications": {
+    "filterAll": "Alla"
+  },
+  "No": "Nej",
+  "NotificationSettings": "Aviseringar",
+  "NotificationSettingsEmail": "E-post",
+  "Save": "Spara",
+  "Search": "Sök",
+  "Select": "Välj",
+  "Status": "Status",
+  "tables": {
+    "description": "Beskrivning",
+    "name": "Namn",
+    "clear": "Rensa",
+    "status": "Status"
+  },
+  "Tournament": {
+    "History": "Historik",
+    "tabs": {
+      "all": "Alla"
+    }
+  },
+  "Arena": {
+    "refresh": "Uppdatera",
+    "emptySeat": "Öppna",
+    "realtimeConnection": {
+      "signIn": "Logga in"
+    },
+    "lobbyState": {
+      "open": "Öppna"
+    },
+    "feedback": {
+      "unfairNo": "Nej",
+      "unfairYes": "Ja",
+      "queueYes": "Ja",
+      "queueNo": "Nej"
+    }
+  },
+  "UserSettingsTabNotifications": "Aviseringar",
+  "vacation": {
+    "saveChanges": "Spara ändringar"
+  },
+  "Yes": "Ja",
+  "a11y": {
+    "language": "Språk",
+    "notifications": "Aviseringar"
+  },
+  "None": "Ingen",
+  "Unknown": "Okänd",
+  "Refresh": "Uppdatera",
+  "fatalError": {
+    "title": "Något gick fel"
+  },
+  "explore": {
+    "tagFilter": {
+      "apply": "Verkställ",
+      "quickLabel": "Filtrera efter tagg"
+    }
+  },
+  "me": {
+    "notifications": {
+      "title": "Aviseringar",
+      "columns": {
+        "time": "Tid"
+      }
+    }
+  },
+  "feedback": {
+    "search": {
+      "label": "Sök"
+    },
+    "mine": {
+      "all": "Alla"
+    },
+    "admin": {
+      "status": "Status",
+      "kind": "Typ",
+      "sortDefault": "Standard",
+      "sortStatus": "Status"
+    },
+    "new": {
+      "titleLabel": "Titel",
+      "bodyLabel": "Beskrivning",
+      "title": "Rapportera ett fel"
+    },
+    "upload": {
+      "remove": "Ta bort"
+    },
+    "detail": {
+      "adminStatus": "Status",
+      "edit": "Redigera",
+      "saveEdit": "Spara ändringar",
+      "cancelEdit": "Avbryt",
+      "deleteWishlistCancel": "Avbryt",
+      "reclassifyToFeatureCancel": "Avbryt"
+    },
+    "tags": {
+      "vocabRemove": "Ta bort"
+    },
+    "status": {
+      "open": "Öppna"
+    },
+    "bugs": {
+      "report": "Rapportera ett fel"
+    }
+  },
+  "Edit": "Redigera",
+  "Add": "Lägg till",
+  "Date": "Datum",
+  "Time": "Tid",
+  "bots": {
+    "name": "Namn",
+    "edit": "Redigera",
+    "description": "Beskrivning",
+    "removeSupportedGame": "Ta bort"
+  },
+  "gameMove": {
+    "explore": {
+      "resetShort": "Tillbaka"
+    }
+  },
+  "Back": "Tillbaka",
+  "theme": {
+    "preview": {
+      "notifications": "Aviseringar"
+    }
+  },
+  "customize": {
+    "defaultSwatch": "Standard",
+    "strokeWeightDefault": "Standard",
+    "applyConfirmAction": "Verkställ"
+  },
+  "playerPicker": {
+    "searchLabel": "Sök"
+  },
+  "gamePicker": {
+    "searchLabel": "Sök"
+  },
+  "lab": {
+    "save": "Spara",
+    "saveNameLabel": "Namn",
+    "annotations": {
+      "clear": "Rensa"
+    }
+  },
+  "ToS": "Användarvillkor",
+  "AccountRegisterHaveAccount": "Har du redan ett konto?",
+  "CognitoError_Generic": "Något gick fel. Försök igen.",
+  "nav": {
+    "reportBug": "Rapportera ett fel"
+  },
+  "NumPlayers": "Antal spelare",
+  "stats": {
+    "siteStats": {
+      "numberOfPlayers": "Antal spelare"
+    }
+  },
+  "404": "404 hittades inte",
+  "AccountBackHome": "Tillbaka till startsidan",
+  "AccountLoginFieldsRequired": "Ange ditt inloggningsnamn och lösenord.",
+  "AccountLoginHostedUiFallback": "Föredrar du den tidigare inloggningen?",
+  "AccountLoginHostedUiLink": "Använd den webbaserade inloggningen",
+  "AccountLoginNameHelp": "Använd inloggningsnamnet du valde när du registrerade dig, inte ditt offentliga visningsnamn.",
+  "AccountLoginSubmitting": "Loggar in …",
+  "AccountLoginVerifiedNowSignIn": "Din e-postadress är verifierad. Logga in med ditt inloggningsnamn och lösenord.",
+  "AccountRegisterEmailConfirmLabel": "Bekräfta e-postadress",
+  "AccountRegisterEmailConfirmMismatch": "E-postadresserna stämmer inte överens.",
+  "AccountRegisterFieldsRequired": "Ange ett inloggningsnamn, en e-postadress, bekräfta e-postadressen och ange ett lösenord.",
+  "AccountRegisterRejected": "Registreringen kunde inte slutföras. Kontrollera dina uppgifter och försök igen.",
+  "AccountRegisterPasswordHint": "Använd minst 8 tecken med stora och små bokstäver, en siffra och en symbol.",
+  "AccountPasswordPolicyLegend": "Lösenordskrav",
+  "AccountPasswordRule_minLength": "Minst {{count}} tecken",
+  "AccountPasswordRule_uppercase": "En stor bokstav",
+  "AccountPasswordRule_lowercase": "En liten bokstav",
+  "AccountPasswordRule_number": "En siffra",
+  "AccountPasswordRule_symbol": "En symbol",
+  "AccountRegisterSubmitting": "Skapar konto …",
+  "AccountRegisterUsernameHint": "Ditt inloggningsnamn är permanent och används vid inloggning. Du väljer visningsnamn i nästa steg.",
+  "AccountVerifyCheckEmail": "Vi har skickat ett verifieringsmeddelande. Öppna länken eller ange koden nedan.",
+  "AccountVerifyForUser": "Verifierar kontot för inloggningsnamnet {{username}}.",
+  "AccountVerifyResend": "Skicka verifieringsmeddelandet igen",
+  "AccountVerifyResendSent": "Ett nytt verifieringsmeddelande skickades.",
+  "AccountVerifyResendWait": "Kan skickas igen om {{seconds}} s",
+  "AccountForgotPasswordIntro": "Ange ditt inloggningsnamn så skickar vi en återställningslänk med en kod via e-post.",
+  "AccountForgotPasswordSubmitting": "Skickar …",
+  "AccountForgotPasswordUsernameRequired": "Ange ditt inloggningsnamn.",
+  "AccountForgotUsernameEmailRequired": "Ange din e-postadress.",
+  "AccountForgotUsernameIntro": "Om din e-postadress matchar exakt ett bekräftat konto skickar vi ditt inloggningsnamn via e-post.",
+  "AccountForgotUsernameSubmitting": "Skickar …",
+  "AccountForgotUsernameSuccess": "Om vi hittade ett matchande konto får du snart ett e-postmeddelande.",
+  "AccountUnsubscribeEmailTitle": "E-postaviseringar",
+  "AccountUnsubscribeEmailWorking": "Stänger av e-postaviseringar …",
+  "AccountUnsubscribeEmailSuccess": "Alla e-postaviseringar från AbstractPlay är avstängda. Du kan när som helst aktivera enskilda typer igen i kontoinställningarna efter inloggning.",
+  "AccountUnsubscribeEmailInvalid": "Länken är ogiltig eller har gått ut. Logga in och öppna aviseringsinställningarna för att ändra dina e-postinställningar.",
+  "AccountResetPasswordCheckEmail": "Öppna återställningslänken i ditt e-postmeddelande eller ange koden nedan tillsammans med ett nytt lösenord.",
+  "AccountResetPasswordFieldsRequired": "Ange ditt inloggningsnamn, koden och ett nytt lösenord.",
+  "AccountResetPasswordIntro": "Använd inloggningsnamnet du valde när du registrerade dig.",
+  "AccountResetPasswordNew": "Nytt lösenord",
+  "AccountResetPasswordSubmitting": "Uppdaterar …",
+  "AccountConfirmAutoHint": "Om du öppnade en verifieringslänk bekräftar vi den automatiskt.",
+  "AccountConfirmCodeRequired": "Ange koden från ditt e-postmeddelande.",
+  "AccountConfirmEnterCodeInstead": "Ange kod i stället",
+  "AccountConfirmFailed": "Koden kunde inte bekräftas. Försök igen eller begär en ny kod.",
+  "AccountConfirmSuccess": "Bekräftat.",
+  "AccountConfirmUsernameRequired": "Ange ditt inloggningsnamn.",
+  "AccountConfirmEmailIntro": "Vi bekräftar e-postadressen du angav i användarinställningarna.",
+  "AccountConfirmEmailSignInRequired": "Logga in med ditt inloggningsnamn och lösenord för att slutföra verifieringen av din nya e-postadress.",
+  "AccountConfirmWorking": "Bekräftar …",
+  "AccountEmailChangeCheckInbox": "Vi har skickat ett verifieringsmeddelande. Öppna meddelandet och klicka på verifieringslänken för att slutföra bytet av e-postadress.",
+  "AccountPageConfirmEmail": "Bekräfta e-postadress",
+  "AccountPageForgotPassword": "Glömt lösenordet",
+  "AccountPageForgotUsername": "Glömt inloggningsnamnet",
+  "AccountPageRegister": "Skapa konto",
+  "AccountPageResetPassword": "Återställ lösenord",
+  "AccountPageVerify": "Verifiera e-postadress",
+  "AccountStubPhase0": "Kontoinloggningen uppgraderas. Fullständiga formulär kommer i nästa lanseringsfas.",
+  "CognitoError_CodeExpired": "Koden har gått ut. Begär en ny.",
+  "CognitoError_CodeMismatch": "Koden är felaktig.",
+  "CognitoError_InvalidParameter": "Kontrollera värdena du angav och försök igen.",
+  "CognitoError_InvalidPassword": "Lösenordet uppfyller inte kraven.",
+  "CognitoError_LimitExceeded": "För många försök. Vänta några minuter och försök igen.",
+  "CognitoError_NotAuthorized": "Inloggningsnamnet eller lösenordet är felaktigt.",
+  "CognitoError_TooManyRequests": "För många förfrågningar. Vänta några minuter och försök igen.",
+  "CognitoError_UserNotConfirmed": "Bekräfta din e-postadress innan du loggar in.",
+  "CognitoError_UserNotFound": "Vi kunde inte hitta ett konto med det inloggningsnamnet.",
+  "CognitoError_UsernameExists": "Inloggningsnamnet är redan upptaget.",
+  "LoginNameLabel": "Inloggningsnamn",
+  "LoginNameSettingsHelp": "Ditt inloggningsnamn kan inte ändras. Om du glömmer det när du är utloggad använder du Glömt inloggningsnamnet på inloggningssidan.",
+  "Accept": "Acceptera",
+  "Active": "Aktiv",
+  "AcceptDraw": "Acceptera remianbud",
+  "Accepted": "Accepterat!",
+  "AlternativeDisplays": "Alternativa visningsalternativ",
+  "and": "och",
+  "Annotate": "Visa markeringar för senaste draget",
+  "AnnotationLevel": "Var vill du tillämpa detta val?",
+  "AvailableGames": "Tillgängliga spel",
+  "BoardSettings": "Ändra spelbrädans inställningar",
+  "boardExport": {
+    "pngButton": "Hämta bild av spelbrädan (PNG)",
+    "gifButton": "Hämta animerad spelbräda (GIF)",
+    "gifTitle": "Exportera animerad GIF",
+    "gifHelp": "Exporterar spelbrädan längs den aktuella dragföljden, inklusive huvudlinjen och varianten du visar. Utfällda staplade kolumner ingår inte.",
+    "gifNoFrames": "Ingen dragföljd finns att exportera. Öppna ett parti med draghistorik längs den visade följden.",
+    "delayLabel": "Fördröjning mellan bildrutor (sekunder)",
+    "startLabel": "Startposition",
+    "endLabel": "Slutposition",
+    "export": "Exportera GIF",
+    "frameCount_one": "{{count}} bildruta",
+    "frameCount_other": "{{count}} bildrutor",
+    "pathInitial": "Ursprunglig position",
+    "pathMove": "Efter drag {{number}}: {{move}}",
+    "pathVariation": "Variant: {{move}}",
+    "pathVariationUnknown": "Variant",
+    "pathStep": "Steg {{number}}",
+    "pngSuccess": "Bilden av spelbrädan har hämtats.",
+    "gifSuccess": "Den animerade GIF-filen har hämtats.",
+    "progress": "Exporterar bildruta {{current}} av {{total}} …",
+    "failed": "Exporten misslyckades: {{error}}",
+    "frameCap": "För många bildrutor (högst {{max}}). Välj ett kortare intervall."
+  },
+  "CycleBoardDisplay": "Växla brädvisning",
+  "CanPie": "Den här spelaren kan välja att byta färg.",
+  "Challenge": "Utmaning",
+  "Challenge Details": "Utmaningsdetaljer",
+  "ChallengeClock": "Klockan börjar på {{start}} timmar och får {{inc}} timmar till efter varje drag, upp till högst {{max}} timmar.",
+  "ChallengeDescription": "Du skickade en utmaning i {{game}}",
+  "ChallengeDescriptionAccepter": "Du accepterade en utmaning från {{challenger}} i {{game}}",
+  "ChallengedNoOthers": "{{game}}, inga andra spelare ännu.",
+  "ChallengedOthers": "{{game}}, andra spelare: {{others}}",
+  "ChallengedTwoPlayers": "{{game}} mot {{other}}",
+  "ChallengeFrom": "Utmaning i {{game}} från {{challenger}}",
+  "ChallengeResponse": "Utmaningar som väntar på ditt svar",
+  "ChallengeResponseComment": "Kommentar",
+  "ChallengeResponseCommentHelp": "Kommentar till den som utmanade om ditt svar.",
+  "ChallengeRevokeCommentHelp": "Kommentar om att återkalla din utmaning.",
+  "ChallengeRevokeCommentHelp2": "Kommentar om att återkalla ditt tidigare godkännande.",
+  "ChallengeResponseDesc": "{{opp}} utmanade dig i [{{game}}](/games/{{meta}})",
+  "ChallengerFirst": "Utmanaren spelar först",
+  "ChallengerNotes": "Utmanarens kommentarer: ",
+  "ChallengerSecond": "Utmanaren spelar som nummer två",
+  "ChallengeType": "Typ av utmaning",
+  "ChallengeTypeOpenDescription": "Vem som helst kan acceptera denna utmaning.",
+  "ChallengeTypeTargeted": "Stängd",
+  "ChallengeTypeTargetedDescription": "Den första platsen måste ha en namngiven spelare. Övriga platser kan vara öppna för alla.",
+  "ChooseFirstOpponent": "Första motståndaren (obligatorisk)",
+  "ChooseOpponentSlot": "Motståndare {{slot}}",
+  "OpponentSlotAnyone": "Vem som helst kan ta platsen",
+  "OpponentSlotAnyoneHelp": "Platsen visas i listan över öppna utmaningar så att vem som helst kan acceptera den.",
+  "SelectFirstOpponent": "Välj den första motståndaren för utmaningen.",
+  "DuplicateOpponentInChallenge": "Varje spelare får bara anges en gång i en utmaning.",
+  "SelectOpponentOrAnyone": "Välj motståndare {{slot}} eller markera platsen som öppen för alla.",
+  "UseOpenChallengeForAllOpenSeats": "Använd en öppen utmaning om alla platser ska vara öppna.",
+  "LeaveMultiPlayerChallenge": "Lämna utmaningen",
+  "LeaveMultiPlayerChallengeHelp": "Andra spelare kan fortfarande gå med. Utmaningen fortsätter utan dig.",
+  "DeclineMultiPlayerInvitation": "Avböj inbjudan",
+  "DeclineMultiPlayerInvitationHelp": "Din plats kan öppnas för andra. Utmaningen fortsätter för de återstående spelarna.",
+  "ChallengeOpenSeats_one": "{{count}} plats öppen för alla.",
+  "ChallengeOpenSeats_other": "{{count}} platser öppna för alla.",
+  "StandingChallengeOpenSeats": "{{total}} ({{open}} öppna)",
+  "challenges": {
+    "loading": "Läser in utmaningar …",
+    "filters": {
+      "starredOnly": "Endast stjärnmarkerade spel",
+      "hardTimeOnly": "Endast hård tidsgräns",
+      "softTimeOnly": "Endast mjuk tidsgräns",
+      "ratedOnly": "Endast rankade",
+      "unratedOnly": "Endast orankade",
+      "matchLegend": "Matchens jämnhet",
+      "matchLabel": "Match:",
+      "matchAll": "Alla matcher",
+      "matchGood": "Bra matchning (35–65 %)",
+      "matchIdeal": "Idealisk matchning (45–55 %)",
+      "matchHint": "För rankade utmaningar används den förväntade vinstchansen mot utmanaren enligt Glicko-2 (per spel- och variantgrupp). Nya spelare i gruppen får standardrankningen (1200, RD 350)."
+    }
+  },
+  "recentGames": {
+    "loading": "Läser in senaste partier …",
+    "daysLabel": "Tidsintervall",
+    "daysOption": "Senaste {{count}} dagarna"
+  },
+  "seoHubEmpty": {
+    "openChallengesForGame": "Det finns inga öppna utmaningar för {{gameName}} just nu.",
+    "openChallengesSite": "Det finns inga öppna utmaningar just nu.",
+    "activeGamesForGame": "Det finns inga aktiva partier för {{gameName}} just nu.",
+    "completedGamesForGame": "Inga avslutade partier listas för {{gameName}} just nu.",
+    "ratingsForGame": "Inga rankade spelare listas för {{gameName}} just nu.",
+    "recentGamesForGame": "Inga nyligen avslutade partier för {{gameName}} inom detta tidsintervall.",
+    "recentGamesSite": "Inga nyligen avslutade partier inom detta tidsintervall."
+  },
+  "Change": "Ändra",
+  "ChangeRenderOptions": "Ändra brädets visningsalternativ",
+  "ChooseDisplay": "Välj hur spelbrädan ska visas",
+  "ChooseClockHard": "Hård tidsgräns?",
+  "ChooseClockIncrement": "Tillägg på klockan (timmar)",
+  "ChooseClockMax": "Maximal tid (timmar)",
+  "ChooseClockStart": "Starttid (timmar)",
+  "ChooseGame": "Välj ett spel",
+  "ChooseLimit": "Maximalt antal aktiva partier",
+  "ChooseMove": "Välj drag",
+  "ChooseNoExplore": "Inaktivera utforskning?",
+  "ChooseTeachingMode": "Undervisningsläge?",
+  "ChooseOpponent": "Välj en motståndare",
+  "challenge": {
+    "startPosition": {
+      "summary": "Denna utmaning börjar från positionen du valde (undervisningsläge, orankad).",
+      "seatingHint": "Välj platser så att du spelar den sida du avser. Brädpositionen roteras inte.",
+      "teachingLocked": "Undervisningsläge krävs för utmaningar från en position.",
+      "notEligible": "Detta spel eller denna variant kan inte användas för en positionsutmaning.",
+      "previewLabel": "Startposition",
+      "previewPlayer": "Spelare {{number}}",
+      "badge": "· förvald position",
+      "labButton": "Utmana från positionen",
+      "gameButton": "Undervisa med denna position"
+    }
+  },
+  "newChallenge": {
+    "opponentActivityHelp": "Begränsa motståndarlistan efter senaste aktivitet på webbplatsen.",
+    "opponentActivityAll": "Alla motståndare",
+    "opponentActivity7Days": "Aktiv de senaste 7 dagarna",
+    "opponentActivity30Days": "Aktiv de senaste 30 dagarna",
+    "matchFilterHelp": "Begränsa motståndare efter förväntad vinstchans för detta spel och dess varianter (Glicko-2), oavsett om utmaningen är markerad som rankad.",
+    "openChallengesDismiss": "Stäng",
+    "openChallengesLink": "Visa öppna utmaningar",
+    "openChallengesBannerMeta_one": "{{count}} öppen utmaning i {{gameName}} som går att gå med i.",
+    "openChallengesBannerMeta_other": "{{count}} öppna utmaningar i {{gameName}} som går att gå med i.",
+    "openChallengesBannerVariant_one": "{{count}} matchning för valt antal spelare och valda varianter.",
+    "openChallengesBannerVariant_other": "{{count}} matchningar för valt antal spelare och valda varianter."
+  },
+  "ChooseRated": "Rankad?",
+  "Claim": "Begär",
+  "ClaimTimeOut": "Begär vinst på tid",
+  "ClearMove": "Rensa draginmatning",
+  "ClickExpand": "Klicka för att expandera",
+  "Comment": "Kommentar",
+  "Comments": "Kommentarer",
+  "CommentTooLong": "Kommentarer får vara högst 4 000 tecken.",
+  "Completed": "Avslutade",
+  "CompletedGames": "Avslutade partier",
+  "CompletedGamesCount_one": "avslutat parti",
+  "CompletedGamesCount_other": "avslutade partier",
+  "CompletedGamesList": "Avslutade partier i {{name}}",
+  "CompletedGamesHelp": "För att översikten ska vara hanterbar försvinner partier från listan 7 dagar efter datumet då de senast visades. Klicka på Rensa för att ta bort ett parti direkt. Ny chatt gör att äldre partier visas igen och startar om sjudagarsperioden. Besök sidan Spel för att öppna äldre avslutade partier.",
+  "WatchedGames": "Bevakade partier",
+  "WatchedGamesHelp": "Partier som du bevakar som åskådare. Sluta bevaka för att ta bort dem från listan. Ny chatt eller nya drag uppdaterar posterna.",
+  "CompleteMove": "Slutför drag",
+  "Confirm": "Bekräfta",
+  "ConfirmDeleteSubtree": "Ta bort utforskningens underträd",
+  "ConfirmDeleteSubtreeDesc": "Detta tar bort det aktuella (utforskade) draget och dess underträd. Vill du verkligen ta bort underträdet?",
+  "ConfirmMove": "Bekräfta drag",
+  "ConfirmMoveDesc": "Vill du verkligen skicka detta drag?",
+  "ConfirmMoveHelp": "Om du inte vill bli tillfrågad kan du stänga av bekräftelsen i användarinställningarna.",
+  "ConfirmPie": "Byt spelarnas färger",
+  "ConfirmPieDesc": "Spelarnas färger byts omedelbart. Detta kan inte ångras.",
+  "ConfirmResign": "Bekräfta uppgivning",
+  "ConfirmResignDesc": "Vill du verkligen ge upp?",
+  "ConfirmDrawOffer": "Erbjud remi",
+  "ConfirmDrawOfferDesc": "Vill du verkligen erbjuda remi?",
+  "ConfirmTimeout": "Tiden är slut",
+  "ConfirmTimeoutDesc": "Din motståndares tid är slut. Vill du begära vinsten?",
+  "ConfirmPremove": "Ange fördrag",
+  "ConfirmPremoveDesc": "Detta drag skickas automatiskt när din motståndare gör det föregående draget. Vill du ange fördraget?",
+  "ConfirmPremoveChangeDesc": "Ett annat drag i denna position (eller dess underträd) är redan valt som fördrag. Byta till detta drag?",
+  "ClearPremove": "Rensa fördrag",
+  "Current": "Aktuella",
+  "CurrentGamesCount_one": "aktuellt parti",
+  "CurrentGamesCount_other": "aktuella partier",
+  "CurrentGamesList": "Aktuella partier i {{name}}",
+  "Custom": "Anpassad",
+  "CustomCSS": "Anpassa CSS",
+  "Customize": "Anpassa",
+  "DebugModal": "Felsökningsinformation",
+  "DefaultDisplay": "Standardvisning",
+  "DeleteSubtree": "Ta bort utforskningens underträd",
+  "DisableMoveConfirm": "Fråga efter bekräftelse innan ett drag skickas",
+  "DisablePush": "Pushaviseringar är aktiverade",
+  "NotificationSettingsPush": "Push (alla enheter)",
+  "NotificationSettingsPushHelp": "Kategorivalen gäller i alla webbläsare och på alla enheter där du aktiverar pushaviseringar. Aktivera dem först på denna enhet för att redigera valen här.",
+  "PushNotifyLabel-challenges": "Utmaningar",
+  "PushNotifyLabel-gameStart": "Partistart",
+  "PushNotifyLabel-gameEnd": "Partislut",
+  "PushNotifyLabel-yourturn": "Din tur (i realtid när en flik är öppen)",
+  "PushNotifyLabel-tournamentStart": "Turneringsstart",
+  "PushNotifyLabel-tournamentEnd": "Turneringsslut",
+  "PushNotifyLabel-eventEnd": "Organiserat evenemang avslutas",
+  "PushNotifyLabel-announcements": "Meddelanden från webbplatsen",
+  "PushOnThisDevice": "Aktivera pushaviseringar på denna enhet",
+  "PushOnThisDeviceEnabled": "Pushaviseringar är aktiverade på denna enhet",
+  "PushEnableFailed": "Kunde inte aktivera pushaviseringar på denna enhet.",
+  "PushServiceError": "Webbläsaren kunde inte registrera sig för pushaviseringar. Kontrollera att aviseringar tillåts för webbplatsen och att webbläsarens pushmeddelanden är aktiverade.",
+  "PushServiceErrorBrave": "Brave kunde inte registrera sig för pushaviseringar. Tillåt aviseringar för webbplatsen och aktivera sedan ”Use Google services for push messaging” i Brave Settings → Privacy. Försök igen.",
+  "PushDisableFailed": "Kunde inte inaktivera pushaviseringar på denna enhet.",
+  "PushUpdateFailed": "Kunde inte uppdatera inställningarna för pushaviseringar.",
+  "UnregisterAllDevices": "Avregistrera alla enheter",
+  "UnregisterAllDevicesConfirm": "Ta bort pushaviseringar från alla enheter som registrerats på ditt konto?",
+  "UnregisterAllDevicesSuccess": "Pushaviseringar togs bort från alla enheter.",
+  "DisplayName": "Visningsnamn",
+  "DisplayNameHelp": "Ditt visningsnamn är namnet andra ser. Det skiljer sig från användarnamnet du loggar in med. Visningsnamnet kan innehålla specialtecken som diakritiska tecken. Se användarvillkoren för regler om visningsnamn.",
+  "DisplayNameChange": "Det nya namnet används bara för nya partier, inte befintliga eller avslutade partier.",
+  "DisplayNameError": "{{name}} är inte tillgängligt. Välj ett annat namn.",
+  "DownloadCompletedGames": "Hämta alla rapporter för avslutade partier",
+  "Duration": "Varaktighet",
+  "DurationHelp_one": "Utmaningen upphör när den har accepterats första gången.",
+  "DurationHelp_other": "Utmaningen upphör efter att ha accepterats {{count}} gånger.",
+  "DurationHelpPersistent": "Utmaningen är tillgänglig tills du återkallar den.",
+  "EditTags": "Redigera taggar",
+  "EMailCode": "Kod från e-post",
+  "EMailCodeHelp": "Ange koden från e-postmeddelandet om länken inte fungerar.",
+  "EMailCodeInvalid": "Koden är ogiltig eller har gått ut. Försök igen.",
+  "EMailInUse": "E-postadressen är redan kopplad till ett annat konto.",
+  "EMailUpdateFailed": "Kunde inte uppdatera din e-postadress. Försök igen.",
+  "EMailVerifyFailed": "Kunde inte verifiera din e-postadress. Försök igen.",
+  "EnableMoveConfirm": "Fråga inte efter bekräftelse innan ett drag skickas",
+  "EnablePush": "Pushaviseringar är inaktiverade",
+  "EnterMove": "Ange/klicka på ett drag",
+  "Error": "Fel!",
+  "Events": {
+    "loading": "Läser in evenemang …",
+    "Description": "Organiserade evenemang sköts av enskilda personer. Systemet låter arrangörer skapa evenemang, spelare anmäla sig och arrangörer starta partier mellan de anmälda spelarna. Arrangören ansvarar för att följa resultaten, upprätthålla detaljerade tidsgränser och utse vinnare.",
+    "Name": "Organiserade evenemang",
+    "badge": "Evenemang",
+    "newEvent": "Nytt evenemang",
+    "draftEvents": "Evenemangsutkast",
+    "openForRegistration": "Öppet för anmälan",
+    "activeEvents": "Aktiva evenemang",
+    "completedEvents": "Avslutade evenemang",
+    "createEvent": "Skapa evenemang",
+    "createEventModalTitle": "Skapa nytt evenemang",
+    "createEventHelp": "Dessa värden kan ändras senare. Datum och tider måste anges i UTC.",
+    "createEventContact": "Kontakta någon av utvecklarna via <0>Discord</0> för att skapa ett evenemang.",
+    "noOpenRegistration": "Inga evenemang är öppna för anmälan just nu.",
+    "eventNameLabel": "Evenemangets namn",
+    "eventNameRequired": "Evenemanget måste ha ett namn.",
+    "maxPlayersLabel": "Maximalt antal spelare",
+    "maxPlayersHelp": "Värdet 0 innebär ingen gräns.",
+    "eventDateLabel": "Evenemangets datum",
+    "eventTimeLabel": "Evenemangets tid",
+    "dateTimeRequired": "Datum och tid krävs och måste ligga i framtiden.",
+    "admin": {
+      "statusLabel": "Status:",
+      "statusDraft": "Utkast. Bara arrangören och administratörer kan se evenemanget.",
+      "statusOpen": "Anmälan är öppen.",
+      "statusActive": "Evenemanget är aktivt. Anmälan är stängd.",
+      "statusComplete": "Evenemanget har avslutats.",
+      "maxPlayersLabel": "Maximalt antal spelare:",
+      "organizerLabel": "Arrangör:",
+      "startDateLabel": "Startdatum:",
+      "endDateLabel": "Slutdatum:",
+      "winnerLabel": "Vinnare:",
+      "descriptionLabel": "Beskrivning:",
+      "registrantsLabel": "Anmälda:",
+      "invitedLabel": "Inbjudna:",
+      "blockedLabel": "Blockerade:",
+      "gamesTitle": "Partier",
+      "gamesAsteriskNote": "En asterisk bredvid ett resultat betyder att arrangören har justerat det manuellt.",
+      "resultsTitle": "Resultat",
+      "resultsDisclaimer": "Dessa resultat är <0>inofficiella</0>. Se beskrivningen för arrangörens officiellt sammanställda resultat. Tabellen tar inte hänsyn till exempelvis frirond. Den sammanfattar bara resultaten från de parade partierna, inklusive domslut.",
+      "editorHelp1": "Evenemangsutkast kan publiceras om det är minst 24 timmar kvar till startdatumet och beskrivningen inte är tom.",
+      "editorHelp2": "Evenemang kan tas bort helt om de är utkast, öppna för anmälan eller aktiva innan några partier skapats.",
+      "editorHelp3": "Startdatumet kan ändras fram tills partier har skapats.",
+      "editorHelp4": "Namnet och beskrivningen kan uppdateras när som helst.",
+      "editorHelp5": "Ett aktivt evenemang med skapade partier kan när som helst markeras som avslutat och vinnare utses."
+    }
+  }
+}
