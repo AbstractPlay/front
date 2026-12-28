@@ -1346,16 +1346,115 @@
     "searchAliasTitle": "Söker med: {{alias}}",
     "noResults": "Inga spelare matchar din sökning.",
     "noEligible": "Inga spelare matchar dina filter. Prova att lätta på aktivitets- eller matchningsinställningarna.",
-    "loadingQuickPicks": "Läser in dina motståndare …"
+    "loadingQuickPicks": "Läser in dina motståndare …",
+    "matchCount": "{{count}} av {{total}} spelare",
+    "expectedWinRate": "Din förväntade vinstandel: {{percent}}",
+    "quickPicks": {
+      "mostPlayed": "Flest spel mot",
+      "recent": "Senaste motståndare"
+    }
   },
   "gamePicker": {
-    "searchLabel": "Sök"
+    "searchLabel": "Sök",
+    "allGames": "Alla spel",
+    "choose": "Välj ett spel …",
+    "searchPlaceholder": "Skriv för att filtrera spel …",
+    "noResults": "Inga spel matchar din sökning.",
+    "starredOnly": "Bara stjärnmärkta spel",
+    "loadingQuickPicks": "Läser in dina spel …",
+    "matchCount": "{{count}} av {{total}} spel",
+    "filterGoal": "Mål",
+    "filterBoard": "Spelbräde",
+    "filterAny": "Valfritt",
+    "quickPicks": {
+      "starred": "Stjärnmärkta",
+      "mostPlayed": "Mest spelade",
+      "topRated": "Högst rankade",
+      "recent": "Senast spelade",
+      "recommended": "Du kanske gillar"
+    },
+    "loadingRecommendations": "Läser in förslag …",
+    "showRecommendations": "Visa spelförslag",
+    "hideRecommendations": "Dölj"
   },
   "lab": {
     "save": "Spara",
     "saveNameLabel": "Namn",
     "annotations": {
-      "clear": "Rensa"
+      "clear": "Rensa",
+      "title": "Anteckningar",
+      "moveQuality": "Dragkvalitet",
+      "commentMarkdown": "Kommentar (Markdown)",
+      "commentPlaceholder": "Lägg till en kommentar i Markdown …",
+      "nothingToPreview": "Inget att förhandsgranska än."
+    },
+    "intro": "En lokal spelyta för att experimentera med spel. Inget här skickas till servern. Positioner och sparade spel finns bara i webbläsaren.",
+    "introLoggedIn": "Experimentera med spel på lekplatsen. Sparade positioner synkroniseras med ditt konto. Den aktuella sessionen sparas också på enheten så att du kan fortsätta efter en omladdning.",
+    "noSimultaneous": "Lekplatsen stöder bara spel där spelarna turas om. Samtidiga spel är inte tillgängliga.",
+    "seatPicker": {
+      "legend": "Aktiv plats",
+      "seat": "{{player}}"
+    },
+    "tabNew": "Nytt spel",
+    "feelingAdventurous": "Jag känner mig äventyrlig",
+    "tabPaste": "Klistra in tillstånd",
+    "tabSaved": "Läs in sparat",
+    "selectPlayerCount": "Välj antal spelare.",
+    "launchMetaGameInvalid": "Det spelet är inte tillgängligt på lekplatsen.",
+    "launch": "Starta",
+    "gameState": "Speltillstånd",
+    "pastePlaceholder": "Klistra in spelets serialiserade tillstånd här",
+    "pasteHelp": "Klistra in ett serialiserat tillstånd från en felsökningsdump av ett direktsänt spel, en export från lekplatsen eller någon annanstans. Speltypen läses in automatiskt från tillståndet. För samtidiga spel väljer du en plats efter inläsningen och anger en spelares drag per inskickning.",
+    "loadState": "Läs in tillstånd",
+    "noSavedGames": "Inga spel sparade på lekplatsen än.",
+    "savedAt": "Sparat",
+    "load": "Läs in",
+    "loading": "Läser in",
+    "importedSuffix": " (importerat)",
+    "playgroundSuffix": " (lekplats)",
+    "backToLauncher": "Tillbaka till startvyn",
+    "saveToPlayground": "Spara på lekplatsen",
+    "updateSave": "Uppdatera \"{{name}}\"",
+    "saveAsNew": "Spara som nytt …",
+    "copyOfName": "Kopia av {{name}}",
+    "savedToast": "Sparat.",
+    "importLocalBanner_one": "Du har en sparad lekplatsposition på den här enheten. Vill du kopiera den till ditt konto?",
+    "importLocalBanner_other": "Du har {{count}} sparade lekplatspositioner på den här enheten. Vill du kopiera dem till ditt konto?",
+    "importLocal": "Kopiera till konto",
+    "importLocalDismiss": "Inte nu",
+    "importLocalSuccess_one": "En sparad position kopierades till ditt konto.",
+    "importLocalSuccess_other": "{{count}} sparade positioner kopierades till ditt konto.",
+    "importLocalPartial": "Vissa sparade positioner kunde inte kopieras: {{names}}",
+    "onThisDevice": "På den här enheten",
+    "exitToLauncher": "Avsluta till startvyn",
+    "clearGame": "Rensa spelet",
+    "clearGameConfirmTitle": "Rensa spelet?",
+    "clearGameConfirmBody": "Börja om med samma spel och varianter. Ditt dragträd och dina utforskningsgrenar tas bort.",
+    "resetToImport": "Återställ till importerat tillstånd",
+    "resetToImportHelp": "Återställ positionen och dragträdet från när du öppnade lekplatsen från ett direktsänt spel eller en fullständig export.",
+    "savePrompt": "Namn på den sparade positionen:",
+    "savedAlert": "Sparat på lekplatsen.",
+    "designerOne": "Speldesigner: ",
+    "designersMany": "Speldesigners: ",
+    "coderOne": "Utvecklare: ",
+    "codersMany": "Utvecklare: ",
+    "titleSuffix": " – lekplats",
+    "launcherPageTitle": "Lekplats",
+    "hiddenView": {
+      "legend": "Dold information (vy)",
+      "god": "Gudläge",
+      "live": "Direktläge",
+      "hintGod": "Fullständigt tillstånd (inget har tagits bort).",
+      "hintLive": "Visar vyn för spelare {{player}} (aktuell spelare).",
+      "hintGameOver": "Spelet är slut – fullständigt tillstånd visas."
+    },
+    "debug": {
+      "copyPosition": "Kopiera position",
+      "copyPositionHelp": "Spelmotorns rådata för aktuell position (för felsökning).",
+      "copyGame": "Kopiera spel",
+      "copyGameHelp": "Fullständig export från lekplatsen, inklusive dragträd, fokus och anteckningar. Klistra in i lekplatsen för att dela.",
+      "copyRendererJson": "Kopiera renderarens JSON",
+      "copyRendererJsonHelp": "Indata till renderaren för den visade brädvyn (för anpassning eller felsökning)."
     }
   },
   "ToS": "Användarvillkor",
@@ -2662,5 +2761,43 @@
   },
   "Done": "Klart",
   "Preview": "Förhandsgranska",
-  "Unlimited": "Obegränsat"
+  "Unlimited": "Obegränsat",
+  "gameSearch": {
+    "placeholder": "Sök spel …"
+  },
+  "Wikipedia": "Wikipedia",
+  "profile": {
+    "avatar": {
+      "title": "Avatar",
+      "viewLarge": "Visa större avatar",
+      "current": "Aktuell",
+      "preview": "Förhandsgranska",
+      "styleLabel": "Stil",
+      "seedLabel": "Frö",
+      "seedHelp": "Ditt användar-id används som standard. Ändra fröet för att få en annan bild i samma stil.",
+      "randomize": "Slumpa frö",
+      "resetDefault": "Återställ till standard",
+      "save": "Spara avatar",
+      "saveSuccess": "Avataren sparades.",
+      "saveFailed": "Det gick inte att spara avataren.",
+      "licenseNote": "Avatarer skapas av DiceBear – se",
+      "style": {
+        "blobs": "Blobbar",
+        "glass": "Glas",
+        "rings": "Ringar",
+        "identicon": "Identikon",
+        "initial-face": "Initialansikte",
+        "patchwork": "Lapptyg",
+        "shape-grid": "Formrutnät",
+        "shapes": "Former",
+        "waves": "Vågor",
+        "cameo": "Kame",
+        "clay": "Lera",
+        "cutouts": "Urklipp",
+        "constellation": "Stjärnbild",
+        "landscape": "Landskap",
+        "planets": "Planeter"
+      }
+    }
+  }
 }
