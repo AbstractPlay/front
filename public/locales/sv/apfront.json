@@ -836,7 +836,23 @@
       "adminSuggestions": "Väntande taggförslag från inlägg: {{tags}}"
     },
     "status": {
-      "open": "Öppna"
+      "open": "Öppna",
+      "triaged_urgent": "Bedömt (äldre status)",
+      "triaged_normal": "Bedömt (äldre status)",
+      "triaged_low": "Bedömt (äldre status)",
+      "resolved": "Löst",
+      "closed": "Stängt",
+      "triaged": "Bedömt",
+      "monitoring": "Under bevakning",
+      "in_progress": "Pågår",
+      "under_review": "Under granskning",
+      "planned": "Planerat",
+      "shipped": "Levererat",
+      "declined": "Avböjt",
+      "requested": "Begärt",
+      "evaluating": "Utvärderas",
+      "in_development": "Under utveckling",
+      "available": "Tillgängligt"
     },
     "bugs": {
       "report": "Rapportera ett fel",
@@ -928,6 +944,61 @@
       "urgent": "Brådskande",
       "normal": "Normal",
       "low": "Låg"
+    },
+    "tag": {
+      "dashboard": "Instrumentpanel",
+      "games": "Spel och katalog",
+      "game_client": "Spelklient och varianter",
+      "tournaments": "Turneringar",
+      "players": "Spelare och profiler",
+      "stats": "Statistik och historik",
+      "challenges": "Utmaningar",
+      "chat": "Chatt",
+      "designer": "Speldesign och lekplats",
+      "themes": "Teman och anpassning",
+      "account": "Konto och inställningar",
+      "i18n": "Översättningar",
+      "accessibility": "Tillgänglighet och användarupplevelse",
+      "rules_engine": "Regler och spelmotor",
+      "tables": "Tabeller och layout",
+      "feedback": "Återkopplingssystem"
+    },
+    "tagDesc": {
+      "dashboard": "Startsida, evenemang och webbplatsnavigering",
+      "games": "Spelkatalog (/games), sökning och spelsidans gränssnitt",
+      "game_client": "Spelklient: rendering, varianter, poäng, rotation och spelgränssnitt",
+      "tournaments": "Turneringsscheman, rutnät, historik och turneringschatt",
+      "players": "Spelarprofiler, spelarförteckningen /players och profilstatistik",
+      "stats": "Filter, medelvärden och historik för spelstatistik",
+      "challenges": "Öppna utmaningar samt att skicka och återuppta utmaningar",
+      "chat": "Spelchatt, turneringschatt och länkar till loggar",
+      "designer": "Speldesign, lekplats och utforskningsnoder",
+      "themes": "Webbplatsens tema och färganpassning",
+      "account": "Kontoinställningar, semester och aviseringsinställningar",
+      "i18n": "Översättningar, språkversioner och språkspecifikt innehåll",
+      "accessibility": "Förbättringar av fokus, motorisk tillgänglighet och synlighet",
+      "rules_engine": "Tillåtna drag, identifiering av spelslut och spelmotorns loggning",
+      "tables": "HTML-tabellernas layout på spel- och statistiksidor",
+      "feedback": "Felrapporter, funktionsförslag, önskelista och tillhörande aviseringar"
+    },
+    "reviewers": {
+      "badge": "Granskare: {{names}}",
+      "badgePrefix": "Granskare:",
+      "badgeCompact_one": "1 granskare",
+      "badgeCompact_other": "{{count}} granskare",
+      "add": "Lägg till granskare",
+      "remove": "Ta bort {{name}}",
+      "empty": "Inga granskare har tilldelats.",
+      "hint": "Högst {{max}} granskare. Tillagda användare får en engångsavisering. Använd Bevaka för löpande uppdateringar.",
+      "divider": "────────────"
+    },
+    "meta": {
+      "comments_one": "{{count}} kommentar",
+      "comments_other": "{{count}} kommentarer",
+      "votes_one": "{{count}} röst",
+      "votes_other": "{{count}} röster",
+      "posted": "Publicerat",
+      "updated": "Uppdaterat"
     }
   },
   "Edit": "Redigera",
@@ -938,7 +1009,54 @@
     "name": "Namn",
     "edit": "Redigera",
     "description": "Beskrivning",
-    "removeSupportedGame": "Ta bort"
+    "removeSupportedGame": "Ta bort",
+    "manageTitle": "Hantera bottar",
+    "intro": "Bottar får spelaviseringar på en HTTPS-slutpunkt som du anger. När du skapar en bot får du ett klient-id och en hemlighet en enda gång. Förvara hemligheten säkert.",
+    "createTitle": "Skapa bot",
+    "httpsEndpoint": "HTTPS-slutpunkt",
+    "endpointPlaceholder": "https://example.com/bot",
+    "createBot": "Skapa bot",
+    "yourBots": "Dina bottar",
+    "noBotsYet": "Inga bottar än.",
+    "clientId": "Klient-id",
+    "clientSecret": "Klienthemlighet",
+    "rotationPending": "Byte väntar",
+    "credentialsTitle": "Botens inloggningsuppgifter",
+    "newSecretTitle": "Ny bothemlighet",
+    "editTitle": "Redigera bot: {{name}}",
+    "supportedGames": "Spel som stöds",
+    "supportedGamesHelp": "Kombinationer av spel och varianter som din bot accepterar. En tom lista innebär att boten inte anger några spel som stöds.",
+    "supportedGamesEmpty": "Inga spel som stöds har angetts.",
+    "addSupportedGame": "Lägg till spel som stöds",
+    "supportedNoVariants": "Standardvarianter",
+    "rotationInProgress": "Byte av hemlighet pågår. Lägg in den nya hemligheten i din bot, kontrollera att den fungerar och slutför sedan bytet.",
+    "rotateSecret": "Byt hemlighet",
+    "finalizeRotation": "Slutför bytet",
+    "deleteBot": "Ta bort bot",
+    "deleteTitle": "Ta bort bot",
+    "deleting": "Tar bort …",
+    "yesDelete": "Ja, ta bort den",
+    "noCancel": "Nej, avbryt",
+    "deleteConfirm": "Du är på väg att ta bort boten <0>{{name}}</0>. Det kopplar bort alla tidigare spelprotokoll från boten. Om du bara har förlorat klienthemligheten kan du skapa en ny med knappen ”Byt hemlighet”. Det går inte att ångra borttagningen! Vill du verkligen ta bort boten?",
+    "saving": "Sparar …",
+    "credentialsWarningBoth": "Inloggningsuppgifterna visas bara en gång. Kopiera klient-id och klienthemlighet och förvara dem säkert innan du stänger dialogrutan.",
+    "credentialsWarningSecretOnly": "Ditt klient-id är oförändrat. Den nya klienthemligheten visas bara en gång. Kopiera och förvara den säkert innan du stänger dialogrutan.",
+    "ackSecretStored": "Jag har kopierat och förvarat klienthemligheten säkert",
+    "noRobotEmoji": "Visningsnamn får inte innehålla robotemojin.",
+    "errors": {
+      "nameRequired": "Namn krävs.",
+      "httpsRequired": "Slutpunkten måste vara en giltig HTTPS-adress.",
+      "createFailed": "Det gick inte att skapa boten.",
+      "missingCredentials": "Serverns svar saknade botens inloggningsuppgifter.",
+      "refreshFailed": "Boten skapades men botlistan kunde inte uppdateras. Läs in inställningarna igen för att se den.",
+      "updateFailed": "Det gick inte att uppdatera boten.",
+      "deleteFailed": "Det gick inte att ta bort boten.",
+      "rotationBeginFailed": "Det gick inte att påbörja bytet av hemlighet.",
+      "noSecretReturned": "Servern returnerade ingen ny klienthemlighet.",
+      "rotationRefreshFailed": "Bytet av hemlighet startade men botens status kunde inte uppdateras.",
+      "finalizeFailed": "Det gick inte att slutföra bytet av hemlighet.",
+      "finalizeRefreshFailed": "Bytet slutfördes men botens status kunde inte uppdateras."
+    }
   },
   "gameMove": {
     "explore": {
@@ -2270,5 +2388,8 @@
       "attempts": "Försök",
       "date": "Bästa omgång"
     }
-  }
+  },
+  "Done": "Klart",
+  "Preview": "Förhandsgranska",
+  "Unlimited": "Obegränsat"
 }
