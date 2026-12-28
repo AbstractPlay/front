@@ -311,7 +311,7 @@
   },
   "Arena": {
     "refresh": "Uppdatera",
-    "emptySeat": "Öppna",
+    "emptySeat": "Öppen",
     "realtimeConnection": {
       "signIn": "Logga in",
       "connecting": "Ansluter till tjänsten för direktspel …",
@@ -321,7 +321,7 @@
       "reconnectNow": "Återanslut nu"
     },
     "lobbyState": {
-      "open": "Öppna",
+      "open": "Öppen",
       "seated": "På plats",
       "launching": "Startar …",
       "playing": "Pågår",
