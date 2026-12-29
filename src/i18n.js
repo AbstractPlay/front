@@ -15,14 +15,9 @@ import uiLanguages from "./lib/uiLanguages.json";
 
 export const SUPPORTED_LANGUAGES = uiLanguages;
 
-/** Footer UI locales not offered for email/push language (apback). */
-const COMMUNICATION_EXCLUDED_UI_CODES = new Set(["sv"]);
-
 /** Backend email/push locales (apback); may exceed UI footer languages. */
 export const COMMUNICATION_LANGUAGES = [
-  ...SUPPORTED_LANGUAGES.filter(
-    (language) => !COMMUNICATION_EXCLUDED_UI_CODES.has(language.code),
-  ),
+  ...SUPPORTED_LANGUAGES,
   { code: "pt", label: "Português" },
   { code: "ta", label: "தமிழ்" },
 ];
