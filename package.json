@@ -18,7 +18,7 @@
   },
   "packageManager": "npm@11.6.2",
   "dependencies": {
-    "@abstractplay/gameslib": "1.0.0-ci-52563209294.0",
+    "@abstractplay/gameslib": "1.0.0-ci-52568482702.0",
     "@abstractplay/renderer": "1.0.0-ci-52545085581.0",
     "@atlaskit/pragmatic-drag-and-drop": "^1.3.0",
     "@dicebear/core": "^10.6.0",
