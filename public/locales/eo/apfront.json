@@ -24,7 +24,7 @@
   "AccountLoginFieldsRequired": "Enigu vian salutnomon kaj pasvorton.",
   "AccountLoginHostedUiFallback": "Ĉu vi preferas la antaŭan ensalutan paĝon?",
   "AccountLoginHostedUiLink": "Uzi la gastigatan ensalutan paĝon",
-  "AccountLoginNameHelp": "Uzu la salutnomon, kiun vi elektis dum registrado, ne vian publikan montrotan nomon.",
+  "AccountLoginNameHelp": "Uzu la salutnomon, kiun vi elektis dum registrado, ne vian publikan montritan nomon.",
   "AccountLoginPassword": "Pasvorto",
   "AccountLoginSubmitting": "Ensalutante…",
   "AccountLoginVerifiedNowSignIn": "Via retpoŝtadreso estas kontrolita. Ensalutu per via salutnomo kaj pasvorto.",
@@ -41,7 +41,7 @@
   "AccountPasswordRule_number": "Cifero",
   "AccountPasswordRule_symbol": "Simbolo",
   "AccountRegisterSubmitting": "Kreante konton…",
-  "AccountRegisterUsernameHint": "Via salutnomo estas konstanta kaj servas por ensaluti; poste vi elektos montrotan nomon.",
+  "AccountRegisterUsernameHint": "Via salutnomo estas konstanta kaj servas por ensaluti; poste vi elektos montritan nomon.",
   "AccountVerifyCheckEmail": "Ni sendis kontrolan retmesaĝon. Malfermu la ligilon aŭ enigu la kodon sube.",
   "AccountVerifyForUser": "Kontrolante la konton kun salutnomo {{username}}.",
   "AccountVerifyResend": "Resendi kontrolan retmesaĝon",
@@ -1495,7 +1495,7 @@
       "showOnlyBlocked": "Montri nur blokitajn"
     },
     "loading": "Ŝargas ludantojn…",
-    "nameSearchHint": "Vi povas filtri per latinaj literoj por montrotaj nomoj skribitaj per nelatinaj literoj (ekzemple, <example>Иван / ivan</example>). Nomoj kun diakritaj signoj ankaŭ kongruas kiam oni skribas ilin sen tiuj signoj (José / jose). Vidu <anyAsciiLink>AnyAscii</anyAsciiLink> por antaŭrigardi kiel nomo estas proksimumigata."
+    "nameSearchHint": "Vi povas filtri per latinaj literoj por montritaj nomoj skribitaj per nelatinaj literoj (ekzemple, <example>Иван / ivan</example>). Nomoj kun diakritaj signoj ankaŭ kongruas kiam oni skribas ilin sen tiuj signoj (José / jose). Vidu <anyAsciiLink>AnyAscii</anyAsciiLink> por antaŭrigardi kiel nomo estas proksimumigata."
   },
   "player": {
     "underDevelopment": "La ludantoprofila paĝo estas tre \"konstruata\". Ĝi dependas de statistikoj tabeligitaj ĉiutage.",
@@ -1742,7 +1742,7 @@
       "narrativeName": "Rakonta",
       "liveName": "Rekta tempo",
       "stripDescription": "Elstara tabulo kun fiksa agadoko kaj langeta tirkesto",
-      "liveDescription": "Aranĝo, kiu prioritatas horloĝojn, por rekttempaj kaj arenaj ludoj",
+      "liveDescription": "Aranĝo, kiu donas prioritaton al horloĝoj, por rekttempaj kaj arenaj ludoj",
       "cardDescription": "Unuopa enirkesta karto optimumigita por sinsekve ludi el via atendovico",
       "narrativeDescription": "Rakonta kolumno kun la tabulo apud vi",
       "recentMoves": "Lastatempaj movoj",
@@ -1803,7 +1803,7 @@
   "Back": "Reiri",
   "theme": {
     "title": "Agordi la retejan etoson",
-    "pageIntro": "Adaptu la kolorojn de la reteja interfaco por la hela kaj la malhela reĝimoj. La ŝanĝoj validos post kiam vi konservos ilin. La antaŭrigardo uzas la samajn stilojn kiel la cetero de la retejo.",
+    "pageIntro": "Adaptu la kolorojn de la reteja interfaco por la hela reĝimo kaj la malhela reĝimo. La ŝanĝoj validos post kiam vi konservos ilin. La antaŭrigardo uzas la samajn stilojn kiel la cetero de la retejo.",
     "saved": "La reteja etoso estas konservita.",
     "lightMode": "Luma reĝimo",
     "darkMode": "Malhela reĝimo",
@@ -2648,8 +2648,8 @@
     "openChallengesLink": "Vidi malfermitajn defiojn",
     "openChallengesBannerMeta_one": "{{count}} aliĝebla malfermita defio por {{gameName}}.",
     "openChallengesBannerMeta_other": "{{count}} aliĝeblaj malfermitaj defioj por {{gameName}}.",
-    "openChallengesBannerVariant_one": "{{count}} kongruas kun la elektitaj nombro de ludantoj kaj variaĵoj.",
-    "openChallengesBannerVariant_other": "{{count}} kongruas kun la elektitaj nombro de ludantoj kaj variaĵoj."
+    "openChallengesBannerVariant_one": "{{count}} kongruas kun via elektita nombro de ludantoj kaj viaj elektitaj variaĵoj.",
+    "openChallengesBannerVariant_other": "{{count}} kongruas kun via elektita nombro de ludantoj kaj viaj elektitaj variaĵoj."
   },
   "InAppNotifyLabel-feedbackNew": "Novaj retrosciigoj",
   "ChooseFirstOpponent": "Unua kontraŭulo (deviga)",
